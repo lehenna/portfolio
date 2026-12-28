@@ -1,0 +1,5 @@
+minimumReleaseAgeExclude:
+  - '@astrojs/vite-plugin-astro@0.1.6'
+  - astro@7.5.1
+  # Sillar es mía: sus versiones se usan en cuanto se publican.
+  - '@lehenna/*'

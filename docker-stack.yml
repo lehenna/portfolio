@@ -1,0 +1,29 @@
+# Stack de producción `lehenna-portfolio` (Docker Swarm), desplegado por
+# .github/workflows/deploy.yml mediante scripts/deploy.sh.
+#
+# No publica puertos: Nginx Proxy Manager llega por proxy_net y termina TLS.
+# proxy_net la comparten otros stacks, así que NPM usa el nombre completo: lehenna-portfolio_web.
+
+services:
+  web:
+    # El healthcheck viene en la imagen: Swarm lo usa para aceptar o revertir la versión nueva.
+    image: ${IMAGE_REGISTRY:-ghcr.io/lehenna}/portfolio:${IMAGE_TAG:?set by the deploy}
+    networks:
+      - proxy_net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      replicas: 1
+      update_config:
+        order: start-first
+        failure_action: rollback
+        monitor: 15s
+      rollback_config:
+        order: stop-first
+
+networks:
+  proxy_net:
+    external: true

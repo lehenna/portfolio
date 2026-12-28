@@ -1,0 +1,122 @@
+/* Orden de capas: las utilidades de Tailwind ganan sobre Sillar. */
+@layer theme, base, sillar, components, utilities;
+
+@import "tailwindcss";
+/* Solo las partes de Sillar que usa el sitio. */
+@import "@lehenna/tokens/tokens.css";
+@import "@lehenna/styles/parts/base.css";
+@import "@lehenna/styles/parts/actions.css";
+@import "@lehenna/styles/parts/effects.css";
+@import "./sillar-theme.css";
+@import "./seasonal-atmosphere.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-signature: "Caveat", cursive;
+  --color-ink: #0f172a;
+  --color-steel: #6e83a1;
+  --color-lena: #4f81e8;
+  --color-lena-soft: #7aa7ff;
+  --color-paper: #f6f8fb;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scrollbar-width: thin;
+    scrollbar-color: #94a3b8 #e8eef5;
+  }
+
+  html.dark {
+    background-color: #0b1120;
+    color: #f1f5f9;
+    scrollbar-color: #475569 #0f172a;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  /* Custom scrollbar (WebKit / Chromium) */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #eef2f7;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 9999px;
+    border: 2px solid #eef2f7;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+  }
+
+  html.dark ::-webkit-scrollbar-track {
+    background: #0f172a;
+  }
+
+  html.dark ::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-color: #0f172a;
+  }
+
+  html.dark ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+/* Blueprint graph-paper background */
+.bg-grid {
+  background-color: #f6f8fb;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+}
+
+html.dark .bg-grid {
+  background-color: #0b1120;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+}
+
+/* Outlined watermark text behind LEHENNA */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(100, 116, 139, 0.28);
+}
+
+html.dark .text-outline {
+  -webkit-text-stroke: 1.5px rgba(148, 163, 184, 0.22);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide native cursor only when custom cursor is active on pointer:fine devices */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

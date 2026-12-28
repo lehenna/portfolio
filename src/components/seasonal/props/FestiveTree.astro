@@ -1,0 +1,58 @@
+---
+type Side = 'left' | 'right';
+
+interface Props {
+  side: Side;
+}
+
+const { side } = Astro.props;
+
+const trees = {
+  left: {
+    foliage: '50,8 78,48 66,48 88,84 72,84 96,124 4,124 28,84 12,84 34,48 22,48',
+    trunkY: 124,
+    trunkH: 28,
+    star: [50, 10] as const,
+    bulbs: [
+      ['a', 42, 56, 3.2],
+      ['b', 62, 68, 2.8],
+      ['c', 36, 92, 3],
+      ['d', 58, 100, 3.4],
+      ['a', 48, 78, 2.6],
+      ['b', 70, 110, 2.8],
+    ] as const,
+  },
+  right: {
+    foliage: '50,6 80,46 68,46 90,82 74,82 98,122 2,122 26,82 10,82 32,46 20,46',
+    trunkY: 122,
+    trunkH: 30,
+    star: [50, 8] as const,
+    bulbs: [
+      ['b', 40, 52, 3],
+      ['c', 64, 64, 3.2],
+      ['d', 34, 88, 2.8],
+      ['a', 56, 96, 3.4],
+      ['c', 46, 74, 2.6],
+      ['d', 72, 108, 2.8],
+    ] as const,
+  },
+} as const;
+
+const tree = trees[side];
+---
+
+<svg
+  class={`prop prop-xmas prop-xmas--${side}`}
+  viewBox="0 0 100 160"
+  preserveAspectRatio="xMidYMax meet"
+  aria-hidden="true"
+>
+  <polygon class="xmas-foliage" points={tree.foliage} />
+  <rect class="xmas-trunk" x="44" y={tree.trunkY} width="12" height={tree.trunkH} rx="2" />
+  <circle class="xmas-star" cx={tree.star[0]} cy={tree.star[1]} r="5" />
+  {
+    tree.bulbs.map(([tone, cx, cy, r]) => (
+      <circle class={`xmas-bulb xmas-bulb--${tone}`} cx={cx} cy={cy} r={r} />
+    ))
+  }
+</svg>

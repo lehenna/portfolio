@@ -1,0 +1,108 @@
+/*
+ * El tema del portfolio expresado en tokens de Sillar. Los tokens siguen a mi
+ * paleta, no al revés.
+ */
+:root {
+  --sl-color-bg: var(--color-paper);
+  --sl-color-surface: #ffffff;
+  --sl-color-surface-2: var(--color-slate-100);
+  --sl-color-text: var(--color-ink);
+  --sl-color-muted: var(--color-slate-600);
+  --sl-color-border: var(--color-slate-300);
+  --sl-color-accent: var(--color-lena);
+  --sl-color-on-accent: #ffffff;
+  --sl-color-primary: var(--color-slate-900);
+  --sl-color-on-primary: #ffffff;
+  --sl-font: var(--font-sans);
+  --sl-font-display: var(--font-sans);
+  --sl-font-mono: var(--font-mono);
+  --sl-font-signature: var(--font-signature);
+}
+
+:root[data-theme="dark"] {
+  --sl-color-bg: #0b1120;
+  --sl-color-surface: var(--color-slate-900);
+  --sl-color-surface-2: var(--color-slate-800);
+  --sl-color-text: var(--color-slate-100);
+  --sl-color-muted: var(--color-slate-300);
+  --sl-color-border: var(--color-slate-800);
+  --sl-color-accent: var(--color-lena-soft);
+  --sl-color-on-accent: #0b1120;
+  --sl-color-primary: #ffffff;
+  --sl-color-on-primary: var(--color-slate-900);
+}
+
+/*
+ * Aspecto de las piezas de Sillar. En la capa "components" ganan a Sillar y
+ * siguen perdiendo frente a las utilidades de cada elemento.
+ */
+@layer components {
+  body {
+    line-height: inherit;
+  }
+
+  .sl-button,
+  .sl-theme-toggle,
+  .sl-chip {
+    --sl-button-height: auto;
+    border-width: 0;
+    line-height: inherit;
+  }
+
+  /* El realce de cada botón lo ponen sus utilidades: sin brillo ni encogido extra. */
+  .sl-button:is(:hover, :active),
+  .sl-theme-toggle:is(:hover, :active) {
+    filter: none;
+    transform: none;
+  }
+
+  /* Sin globo de ayuda: el botón ya tiene su nombre accesible. */
+  .sl-theme-toggle[data-tip]::after {
+    content: none;
+  }
+
+  .sl-back-to-top .sl-ring {
+    stroke: currentColor;
+  }
+
+  .sl-back-to-top .sl-ring circle:first-child {
+    stroke-opacity: 0.18;
+  }
+
+  .sl-back-to-top .sl-ring circle + circle {
+    stroke: var(--sl-color-accent);
+  }
+
+  .sl-back-to-top > .sl-svg {
+    position: relative;
+    stroke-width: 2.2;
+  }
+
+  .sl-custom-cursor b {
+    background: var(--color-slate-900);
+  }
+
+  .sl-custom-cursor i {
+    border-color: color-mix(in oklab, var(--color-slate-900) 60%, transparent);
+    background: color-mix(in oklab, var(--color-steel) 10%, transparent);
+    transition-property: width, height, border-color, background-color;
+  }
+
+  .sl-custom-cursor[data-active] i {
+    border-color: color-mix(in oklab, var(--color-slate-900) 60%, transparent);
+    background: color-mix(in oklab, var(--color-steel) 20%, transparent);
+  }
+
+  :root[data-theme="dark"] .sl-custom-cursor b {
+    background: #ffffff;
+  }
+
+  :root[data-theme="dark"] .sl-custom-cursor i {
+    border-color: color-mix(in oklab, var(--color-slate-100) 65%, transparent);
+    background: color-mix(in oklab, var(--color-steel) 20%, transparent);
+  }
+
+  :root[data-theme="dark"] .sl-custom-cursor[data-active] i {
+    border-color: #ffffff;
+  }
+}

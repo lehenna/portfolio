@@ -1,0 +1,25 @@
+---
+/**
+ * Atmósfera estacional detrás del contenido.
+ * Preview: ?atmosphere=spring|summer|autumn|halloween|christmas|winter
+ */
+import SeasonalProps from './seasonal/SeasonalProps.astro';
+---
+
+<div
+  id="seasonal-atmosphere"
+  class="seasonal-atmosphere"
+  data-atmosphere=""
+  aria-hidden="true"
+>
+  <div class="seasonal-tint"></div>
+  <SeasonalProps />
+  <div class="seasonal-lights" data-layer="lights"></div>
+  <div class="seasonal-particles" data-layer="particles"></div>
+</div>
+
+<script>
+  import { applyAtmosphere } from '../lib/season/index';
+
+  applyAtmosphere();
+</script>

@@ -1,0 +1,237 @@
+---
+import Button from '@lehenna/astro/Button.astro';
+import { getPortfolioData, type Lang } from '../data/portfolio';
+import BrandIcon from './BrandIcon.astro';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const { profile, dossier } = getPortfolioData(lang);
+---
+
+<section id="experiencia" class="sl-reveal border-b-2 border-slate-300/80 dark:border-slate-800" data-sl="reveal">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+    <div class="mb-5 flex items-center justify-between gap-4">
+      <span class="font-mono text-xs font-semibold tracking-widest text-lena dark:text-lena-soft">
+        {dossier.code}
+      </span>
+      <span class="hidden font-mono text-[11px] tracking-wider text-slate-400 sm:inline dark:text-slate-500">
+        {dossier.tag}
+      </span>
+    </div>
+
+    <div class="overflow-hidden rounded-2xl border border-slate-300 bg-white/95 shadow-sm dark:border-slate-800 dark:bg-slate-900/95">
+      <!-- Dossier Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-300/80 bg-slate-50/90 px-6 py-4 dark:border-slate-800 dark:bg-slate-950/60">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="h-2.5 w-2.5 rounded-xs bg-lena dark:bg-lena-soft"></span>
+          <h2 class="text-sm font-extrabold tracking-wide text-slate-900 sm:text-base dark:text-white">
+            {dossier.header}
+          </h2>
+          <span class="rounded-full border border-slate-200 bg-white px-3 py-0.5 font-mono text-[11px] font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+            {profile.brand} · Dev
+          </span>
+          <span class="hidden text-xs tracking-widest text-lena sm:inline dark:text-lena-soft" aria-hidden="true">
+            ✦ ✦ ✦
+          </span>
+        </div>
+
+        <span class="rounded-full border border-slate-200 bg-white px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+          ROLE: FULL STACK DEVELOPER
+        </span>
+      </div>
+
+      <!-- Dossier Body -->
+      <div class="grid grid-cols-1 divide-y divide-slate-300/80 lg:grid-cols-12 lg:divide-x lg:divide-y-0 dark:divide-slate-800">
+        <!-- Left: Chronological Experience -->
+        <div class="p-6 sm:p-8 lg:col-span-6">
+          <div class="mb-6 flex items-center gap-2">
+            <span class="h-2 w-2 rounded-xs bg-steel"></span>
+            <h3 class="font-mono text-xs font-bold tracking-wider text-slate-700 dark:text-slate-300">
+              {dossier.timelineTitle}
+            </h3>
+          </div>
+
+          <ol class="relative space-y-6 border-l border-slate-200 pl-6 dark:border-slate-700">
+            {
+              dossier.experience.map((item, idx) => (
+                <li class="sl-reveal relative" data-sl="reveal" style={`--sl-delay: ${idx * 70}ms`}>
+                  <span
+                    class:list={[
+                      'absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-white ring-1 dark:border-slate-900',
+                      idx === 0
+                        ? 'bg-lena ring-lena/35 dark:bg-lena-soft dark:ring-lena-soft/35'
+                        : 'bg-steel ring-steel/30',
+                    ]}
+                  />
+                  <p class="font-mono text-xs font-semibold text-slate-900 dark:text-white">
+                    {item.period} <span class="text-slate-300 dark:text-slate-600">|</span> {item.role}
+                  </p>
+                  <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    {item.summary}
+                  </p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+
+        <!-- Right: Metrics, Stack, Education & CTA -->
+        <div class="flex flex-col gap-5 p-6 sm:p-8 lg:col-span-6">
+          <!-- Metrics -->
+          <div class="grid grid-cols-3 gap-3">
+            {
+              dossier.metrics.map((metric, idx) => (
+                <div
+                  data-sl="reveal"
+                  style={`--sl-delay: ${idx * 80}ms`}
+                  class="sl-reveal rounded-xl bg-steel px-3 py-4 text-center text-white shadow-2xs dark:bg-slate-800 dark:ring-1 dark:ring-slate-700"
+                >
+                  <p class="text-2xl font-extrabold tracking-tight sm:text-3xl">{metric.value}</p>
+                  <p class="mt-1 font-mono text-[10px] font-medium tracking-widest text-white/85 dark:text-slate-300">
+                    {metric.label}
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+
+          <!-- Certifications & Courses -->
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-950/50">
+            <div class="mb-3 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="h-2 w-2 rounded-xs bg-lena dark:bg-lena-soft"></span>
+                <h3 class="font-mono text-xs font-bold tracking-wider text-slate-700 dark:text-slate-300">
+                  {dossier.certificationsTitle}
+                </h3>
+              </div>
+              <span class="font-mono text-[10px] text-slate-400 dark:text-slate-500">
+                {profile.certifications.length} ITEMS
+              </span>
+            </div>
+
+            <ul class="divide-y divide-slate-200/80 dark:divide-slate-800">
+              {
+                profile.certifications.map((cert) => {
+                  const certTitle = lang === 'en' && cert.en?.title ? cert.en.title : cert.title;
+                  const certIssuer = lang === 'en' && cert.en?.issuer ? cert.en.issuer : cert.issuer;
+                  return (
+                    <li class="flex items-start justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
+                      <div class="min-w-0">
+                        {cert.url ? (
+                          <a
+                            href={cert.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            class="text-sm font-semibold text-slate-800 transition-colors hover:text-lena dark:text-slate-100 dark:hover:text-lena-soft"
+                          >
+                            {certTitle} ↗
+                          </a>
+                        ) : (
+                          <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                            {certTitle}
+                          </p>
+                        )}
+                        <p class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                          {certIssuer}
+                        </p>
+                      </div>
+                      <span class="shrink-0 rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+                        {cert.year}
+                      </span>
+                    </li>
+                  );
+                })
+              }
+            </ul>
+          </div>
+
+          <!-- Education + Interactive CTA -->
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/50">
+              <p class="font-mono text-[11px] font-bold tracking-wider text-slate-500 dark:text-slate-400">
+                {dossier.educationTitle}
+              </p>
+              <ul class="mt-2 space-y-1 text-sm font-medium text-slate-800 dark:text-slate-200">
+                {dossier.education.map((entry) => <li>{entry}</li>)}
+              </ul>
+            </div>
+
+            <div class="flex flex-col justify-between rounded-xl border border-dashed border-slate-300 bg-white p-4 text-center dark:border-slate-700 dark:bg-slate-950/40">
+              <p class="font-mono text-xs font-bold tracking-wider text-slate-800 dark:text-slate-100">
+                {dossier.ctaTitle}
+              </p>
+              <div class="mt-2.5 flex items-center justify-center gap-3 font-mono text-xs font-bold">
+                <Button
+                  href={`mailto:${profile.email}`}
+                  class="rounded-md bg-slate-900 px-3 py-1.5 font-mono text-xs font-bold text-white transition-colors hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+                >
+                  {dossier.ctaYes}
+                </Button>
+                <Button
+                  id="dossier-no-btn"
+                  class="rounded-md border border-slate-300 bg-transparent px-3 py-1.5 font-mono text-xs font-bold text-slate-600 transition-colors hover:border-slate-900 hover:text-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:border-white dark:hover:text-white"
+                >
+                  {dossier.ctaNo}
+                </Button>
+              </div>
+              <p id="dossier-no-msg" class="mt-2 hidden font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                {dossier.ctaNoMessage}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-width Stack & Tools Band (scales cleanly as stack grows) -->
+      <div class="border-t border-slate-300/80 bg-slate-50/70 p-6 sm:px-8 sm:py-6 dark:border-slate-800 dark:bg-slate-950/50">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="h-2 w-2 rounded-xs bg-lena dark:bg-lena-soft"></span>
+            <h3 class="font-mono text-xs font-bold tracking-wider text-slate-700 dark:text-slate-300">
+              {dossier.stackTitle}
+            </h3>
+            <span class="rounded-full bg-lena/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-lena dark:bg-lena/15 dark:text-lena-soft">
+              {profile.skills.length}
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="rounded-full bg-slate-200/80 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+              Active
+            </span>
+            <span class="rounded-full bg-slate-200/80 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+              Real-Time
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          {
+            profile.skills.map((skill) => (
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:border-lena hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-lena-soft dark:hover:text-white">
+                <BrandIcon name={skill} class="h-3.5 w-3.5 shrink-0" />
+                <span>{skill}</span>
+              </span>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const initDossierCta = () => {
+    const noBtn = document.getElementById('dossier-no-btn');
+    const msg = document.getElementById('dossier-no-msg');
+    if (!noBtn || !msg) return;
+
+    noBtn.addEventListener('click', () => {
+      msg.classList.remove('hidden');
+    });
+  };
+
+  initDossierCta();
+</script>

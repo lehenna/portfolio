@@ -1,0 +1,100 @@
+---
+import Button from '@lehenna/astro/Button.astro';
+import { getPortfolioData, type Lang } from '../data/portfolio';
+import BrandIcon from './BrandIcon.astro';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const { profile, hero } = getPortfolioData(lang);
+---
+
+<section id="inicio" class="relative overflow-hidden border-b-2 border-slate-300/80 dark:border-slate-800">
+  <div class="mx-auto grid max-w-6xl grid-cols-1 items-end gap-4 px-4 pt-10 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:pt-12">
+    <div class="relative z-10 pb-0 lg:col-span-6 lg:pb-20">
+      <div class="relative select-none">
+        <span
+          aria-hidden="true"
+          class="text-outline pointer-events-none block text-6xl leading-none font-extrabold tracking-tight sm:text-8xl lg:text-[6.5rem]"
+        >
+          {profile.brand}
+        </span>
+        <h1 class="-mt-7 text-5xl leading-none font-extrabold tracking-tight text-slate-900 sm:-mt-11 sm:text-7xl lg:-mt-12 lg:text-[5rem] dark:text-white">
+          {profile.brand}
+        </h1>
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center gap-3">
+        <p class="text-base font-bold text-slate-800 sm:text-lg dark:text-slate-100">
+          {profile.role}
+        </p>
+        <span class="inline-flex items-center gap-1.5 rounded-md border border-lena/35 bg-lena/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-lena dark:border-lena-soft/35 dark:bg-lena/15 dark:text-lena-soft">
+          <svg class="h-3 w-4 shrink-0 rounded-[2px]" viewBox="0 0 24 16" aria-hidden="true">
+            <rect width="8" height="16" fill="#006847" />
+            <rect x="8" width="8" height="16" fill="#FFFFFF" />
+            <rect x="16" width="8" height="16" fill="#CE1126" />
+            <circle cx="12" cy="8" r="1.7" fill="#7A4F2B" />
+          </svg>
+          <span>{hero.locationBadge}</span>
+        </span>
+      </div>
+
+      <p class="mt-4 max-w-lg text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+        {hero.pitch}
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <Button
+          href="#proyectos"
+          class="bg-slate-900 px-6 py-2.5 text-xs font-semibold tracking-wider text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+        >
+          {hero.ctaProjects}
+        </Button>
+        <Button
+          href={`mailto:${profile.email}`}
+          class="border border-slate-900 bg-white/90 px-6 py-2.5 text-xs font-semibold tracking-wider text-slate-900 transition-all hover:-translate-y-0.5 hover:bg-slate-900 hover:text-white dark:border-slate-300 dark:bg-transparent dark:text-slate-100 dark:hover:bg-white dark:hover:text-slate-900"
+        >
+          {hero.ctaContact}
+        </Button>
+
+        <div class="ml-auto hidden items-center sm:flex lg:ml-5">
+          <div class="-rotate-6 text-slate-800 dark:text-slate-200">
+            <span class="block text-4xl leading-none" style="font-family: var(--font-signature);">
+              {profile.signature}
+            </span>
+            <span class="block h-[1.5px] w-24 bg-slate-800/80 dark:bg-slate-200/80"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-2.5">
+        {
+          profile.socials.map((social) => (
+            <a
+              href={social.href}
+              target="_blank"
+              rel="noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white/90 px-2.5 py-1 font-mono text-xs text-slate-600 transition-colors hover:border-slate-900 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-300 dark:hover:border-white dark:hover:text-white"
+            >
+              <BrandIcon name={social.label} class="h-3.5 w-3.5 shrink-0" />
+              <span>{social.label}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="relative flex justify-center lg:col-span-6 lg:justify-end">
+      <img
+        src="/vladilena-milize.png"
+        alt={hero.imageAlt}
+        width="1570"
+        height="2070"
+        loading="eager"
+        class="relative z-10 h-auto w-full max-w-[360px] object-contain object-bottom sm:max-w-[440px] lg:max-w-[480px]"
+      />
+    </div>
+  </div>
+</section>

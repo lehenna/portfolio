@@ -1,0 +1,21 @@
+---
+interface Props {
+  side: 'left' | 'right';
+}
+
+const { side } = Astro.props;
+
+const trunk =
+  side === 'left'
+    ? 'M50 180 V70 M50 120 L28 90 M50 120 L72 88 M50 95 L32 68 M50 95 L70 62 M50 78 L40 48 M50 78 L64 44 M40 48 L30 36 M64 44 L74 32'
+    : 'M48 180 V68 M48 118 L26 86 M48 118 L74 84 M48 92 L30 64 M48 92 L68 58 M48 74 L38 44 M48 74 L62 40 M38 44 L28 30 M62 40 L76 28';
+---
+
+<svg
+  class={`prop prop-spooky prop-spooky--${side}`}
+  viewBox="0 0 100 180"
+  preserveAspectRatio="xMidYMax meet"
+  aria-hidden="true"
+>
+  <path class="spooky-trunk" d={trunk} />
+</svg>

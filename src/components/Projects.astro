@@ -1,0 +1,542 @@
+---
+import Chip from '@lehenna/astro/Chip.astro';
+import { portfolioConfig } from '../data/config';
+import { getPortfolioData, type Lang } from '../data/portfolio';
+import ProjectCard, { type ProjectItem } from './ProjectCard.astro';
+import BrandIcon from './BrandIcon.astro';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const labels = getPortfolioData(lang).projects;
+const projects = portfolioConfig.projects;
+
+const getCategory = (project: ProjectItem) =>
+  lang === 'en' && project.en?.category ? project.en.category : project.category;
+
+const categories = [labels.allLabel, ...new Set(projects.map(getCategory))];
+
+const modalProjects = projects.map((project) => {
+  const title = lang === 'en' && project.en?.title ? project.en.title : project.title;
+  const description =
+    lang === 'en' && project.en?.description ? project.en.description : project.description;
+  const category = getCategory(project);
+  const status = lang === 'en' && project.en?.status ? project.en.status : project.status;
+  const highlights =
+    lang === 'en' && project.en?.highlights ? project.en.highlights : (project.highlights ?? []);
+  const gallery = project.gallery?.length ? project.gallery : project.image ? [project.image] : [];
+  return {
+    id: project.id,
+    number: project.number,
+    title,
+    description,
+    category,
+    year: project.year,
+    status,
+    tags: project.tags,
+    gallery,
+    highlights,
+    repo: project.repo,
+    url: project.url,
+    imageAlt: project.imageAlt ?? title,
+  };
+});
+
+const modalPayload = JSON.stringify({
+  projects: modalProjects,
+  labels: {
+    close: labels.close,
+    prev: labels.prevImage,
+    next: labels.nextImage,
+    imageLabel: labels.imageLabel,
+    highlights: labels.highlightsLabel,
+    links: labels.linksLabel,
+    viewCode: labels.viewCode,
+    viewProject: labels.viewProject,
+    empty: lang === 'en' ? 'No images available for this project yet.' : 'Aún no hay imágenes para este proyecto.',
+  },
+});
+---
+
+<section
+  id="proyectos"
+  class="relative border-b-2 border-slate-300/80 bg-white/95 dark:border-slate-800 dark:bg-slate-950/95"
+>
+  <div id="projects-scroll-stage" class="relative">
+    <div
+      id="projects-sticky"
+      class="sticky top-0 flex min-h-screen flex-col justify-center overflow-hidden py-16 lg:py-20"
+    >
+      <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div class="sl-reveal flex flex-wrap items-end justify-between gap-4" data-sl="reveal">
+          <div>
+            <span class="font-mono text-xs font-semibold tracking-widest text-lena dark:text-lena-soft">
+              {labels.code}
+            </span>
+            <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+              {labels.title}
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label={lang === 'es' ? 'Filtrar proyectos' : 'Filter projects'}>
+            {
+              categories.map((category, idx) => (
+                <Chip
+                  selected={idx === 0}
+                  data-filter={category}
+                  data-all={idx === 0 ? 'true' : 'false'}
+                  class="border border-slate-300 bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-slate-600 transition-colors hover:border-slate-900 hover:text-slate-900 aria-pressed:border-slate-900 aria-pressed:bg-slate-900 aria-pressed:text-white dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-white dark:hover:text-white dark:aria-pressed:border-white dark:aria-pressed:bg-white dark:aria-pressed:text-slate-900"
+                >
+                  {category}
+                </Chip>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="mt-5 flex items-center justify-between gap-4 font-mono text-[11px] text-slate-400 dark:text-slate-500">
+          <span>{labels.desktopHint}</span>
+          <div class="h-1 w-28 overflow-hidden rounded-full bg-slate-200 sm:w-40 dark:bg-slate-800">
+            <div
+              id="projects-progress-bar"
+              class="h-full w-0 rounded-full bg-lena transition-[width] duration-75 dark:bg-lena-soft"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 w-full overflow-visible">
+        <div
+          id="projects-track"
+          class="flex w-max items-stretch gap-5 px-4 will-change-transform sm:gap-7 sm:px-6 lg:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]"
+        >
+          {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="project-modal"
+    class="fixed top-0 left-0 w-full h-full z-[80] hidden"
+    aria-hidden="true"
+  >
+    <div id="project-modal-backdrop" class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm"></div>
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="project-modal-title"
+      class="relative z-10 mx-auto mt-6 mb-6 max-h-[calc(100vh-3rem)] w-full max-w-6xl flex flex-col overflow-y-auto rounded-2xl border border-slate-300 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:mt-10 sm:mb-10"
+    >
+      <div class="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4 sm:px-6 dark:border-slate-800">
+        <div class="min-w-0">
+          <p id="project-modal-meta" class="font-mono text-[11px] font-semibold tracking-wider text-lena dark:text-lena-soft"></p>
+          <h3 id="project-modal-title" class="mt-1 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl dark:text-white"></h3>
+        </div>
+        <button
+          type="button"
+          id="project-modal-close"
+          class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-300 text-slate-600 transition-colors hover:border-slate-900 hover:text-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:border-white dark:hover:text-white"
+          aria-label={labels.close}
+        >
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="grid min-h-0 grid-cols-1 overflow-y-auto lg:grid-cols-12">
+        <div class="border-b border-slate-200 p-5 sm:p-6 lg:col-span-7 lg:border-r lg:border-b-0 dark:border-slate-800">
+          <div class="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-950">
+            <div class="flex aspect-[16/10] items-center justify-center">
+              <img
+                id="project-modal-image"
+                src=""
+                alt=""
+                class="hidden h-full w-full object-cover"
+                loading="lazy"
+              />
+              <div id="project-modal-image-empty" class="px-6 text-center font-mono text-sm text-slate-500 dark:text-slate-400">
+                {lang === 'en' ? 'No images available for this project yet.' : 'Aún no hay imágenes para este proyecto.'}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="project-modal-prev"
+              class="absolute left-3 top-1/2 hidden h-10 w-10 -translate-y-1/2 flex items-center justify-center rounded-full border border-slate-300 bg-white/95 text-slate-800 shadow-sm transition-colors hover:border-slate-900 dark:border-slate-700 dark:bg-slate-900/95 dark:text-slate-100 dark:hover:border-white"
+              aria-label={labels.prevImage}
+            >
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="project-modal-next"
+              class="absolute right-3 top-1/2 hidden h-10 w-10 -translate-y-1/2 flex items-center justify-center rounded-full border border-slate-300 bg-white/95 text-slate-800 shadow-sm transition-colors hover:border-slate-900 dark:border-slate-700 dark:bg-slate-900/95 dark:text-slate-100 dark:hover:border-white"
+              aria-label={labels.nextImage}
+            >
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+
+            <div
+              id="project-modal-counter"
+              class="absolute right-3 bottom-3 hidden rounded-full bg-slate-900/80 px-3 py-1 font-mono text-[11px] font-medium text-white"
+            >
+            </div>
+          </div>
+
+          <div id="project-modal-thumbs" class="mt-4 flex gap-3 overflow-x-auto pb-1"></div>
+        </div>
+
+        <div class="p-5 sm:p-6 lg:col-span-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="project-modal-status" class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[11px] font-medium text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+              <span id="project-modal-status-text"></span>
+            </span>
+            <span id="project-modal-year" class="rounded-full border border-slate-300 bg-slate-50 px-3 py-1 font-mono text-[11px] text-slate-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300"></span>
+          </div>
+
+          <p id="project-modal-description" class="mt-5 text-base leading-relaxed text-slate-600 dark:text-slate-300"></p>
+
+          <div class="mt-6">
+            <p class="font-mono text-[11px] font-semibold tracking-wider text-slate-400 dark:text-slate-500">{labels.highlightsLabel.toUpperCase()}</p>
+            <ul id="project-modal-highlights" class="mt-3 space-y-2.5 text-sm text-slate-700 dark:text-slate-300"></ul>
+          </div>
+
+          <div class="mt-6 border-t border-slate-200 pt-5 dark:border-slate-800">
+            <p class="font-mono text-[11px] font-semibold tracking-wider text-slate-400 dark:text-slate-500">STACK</p>
+            <div id="project-modal-tags" class="mt-3 flex flex-wrap gap-2">
+              {
+                modalProjects.map((project) =>
+                  project.tags.map((tag) => (
+                    <span
+                      data-modal-tags={project.id}
+                      class="inline-flex items-center gap-1.5 rounded-md border border-slate-300/80 bg-slate-50 px-3 py-1 font-mono text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300"
+                    >
+                      <BrandIcon name={tag} class="h-3.5 w-3.5 shrink-0" />
+                      <span>{tag}</span>
+                    </span>
+                  )),
+                )
+              }
+            </div>
+          </div>
+
+          <div id="project-modal-links-wrap" class="mt-6 border-t border-slate-200 pt-5 dark:border-slate-800">
+            <p class="font-mono text-[11px] font-semibold tracking-wider text-slate-400 dark:text-slate-500">{labels.linksLabel.toUpperCase()}</p>
+            <div id="project-modal-links" class="mt-3 flex flex-wrap gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="projects-modal-data" set:html={modalPayload}></script>
+</section>
+
+<script>
+  type ProjectModalItem = {
+    id: string;
+    number: string;
+    title: string;
+    description: string;
+    category: string;
+    year: string;
+    status: string;
+    tags: string[];
+    gallery: string[];
+    highlights: string[];
+    repo?: string;
+    url?: string;
+    imageAlt: string;
+  };
+
+  type ProjectModalPayload = {
+    projects: ProjectModalItem[];
+    labels: {
+      close: string;
+      prev: string;
+      next: string;
+      imageLabel: string;
+      highlights: string;
+      links: string;
+      viewCode: string;
+      viewProject: string;
+      empty: string;
+    };
+  };
+
+  const initProjectsHorizontalScroll = () => {
+    const stage = document.getElementById('projects-scroll-stage');
+    const track = document.getElementById('projects-track');
+    const progressBar = document.getElementById('projects-progress-bar');
+    const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'));
+
+    if (!stage || !track) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let maxTranslate = 0;
+
+    const recalcStage = () => {
+      if (reducedMotion.matches) {
+        stage.style.height = '';
+        track.style.transform = '';
+        if (progressBar) progressBar.style.width = '0%';
+        return;
+      }
+
+      const overflow = Math.max(track.scrollWidth - window.innerWidth, 0);
+      maxTranslate = overflow;
+      stage.style.height = overflow > 0 ? `${window.innerHeight + overflow}px` : '';
+      syncScroll();
+    };
+
+    const syncScroll = () => {
+      if (reducedMotion.matches || maxTranslate <= 0) return;
+
+      const rect = stage.getBoundingClientRect();
+      const scrollable = stage.offsetHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+
+      const progress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
+      track.style.transform = `translate3d(${-progress * maxTranslate}px, 0, 0)`;
+
+      if (progressBar) {
+        progressBar.style.width = `${progress * 100}%`;
+      }
+    };
+
+    const setActiveFilter = (selectedBtn: HTMLButtonElement) => {
+      const selected = selectedBtn.dataset.filter ?? '';
+      const isAll = selectedBtn.dataset.all === 'true';
+
+      // Sillar alterna el chip pulsado; aquí solo uno puede quedar activo.
+      for (const btn of filterButtons) {
+        btn.setAttribute('aria-pressed', String(btn === selectedBtn));
+      }
+
+      for (const card of cards) {
+        const match = isAll || card.dataset.category === selected;
+        card.classList.toggle('hidden', !match);
+      }
+
+      requestAnimationFrame(recalcStage);
+    };
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('sl-change', () => setActiveFilter(btn));
+    });
+
+    window.addEventListener('scroll', syncScroll, { passive: true });
+    window.addEventListener('resize', recalcStage, { passive: true });
+    recalcStage();
+  };
+
+  const initProjectModal = () => {
+    const dataEl = document.getElementById('projects-modal-data');
+    const modal = document.getElementById('project-modal');
+    const backdrop = document.getElementById('project-modal-backdrop');
+    const closeBtn = document.getElementById('project-modal-close');
+    const titleEl = document.getElementById('project-modal-title');
+    const metaEl = document.getElementById('project-modal-meta');
+    const descEl = document.getElementById('project-modal-description');
+    const statusTextEl = document.getElementById('project-modal-status-text');
+    const yearEl = document.getElementById('project-modal-year');
+    const highlightsEl = document.getElementById('project-modal-highlights');
+    const tagsEl = document.getElementById('project-modal-tags');
+    const linksWrap = document.getElementById('project-modal-links-wrap');
+    const linksEl = document.getElementById('project-modal-links');
+    const imageEl = document.getElementById('project-modal-image') as HTMLImageElement | null;
+    const imageEmptyEl = document.getElementById('project-modal-image-empty');
+    const prevBtn = document.getElementById('project-modal-prev') as HTMLButtonElement | null;
+    const nextBtn = document.getElementById('project-modal-next') as HTMLButtonElement | null;
+    const counterEl = document.getElementById('project-modal-counter');
+    const thumbsEl = document.getElementById('project-modal-thumbs');
+
+    if (
+      !dataEl || !modal || !backdrop || !closeBtn || !titleEl || !metaEl || !descEl ||
+      !statusTextEl || !yearEl || !highlightsEl || !tagsEl || !linksWrap || !linksEl ||
+      !imageEl || !imageEmptyEl || !prevBtn || !nextBtn || !counterEl || !thumbsEl
+    ) return;
+
+    let payload: ProjectModalPayload;
+    try {
+      payload = JSON.parse(dataEl.textContent || '{}') as ProjectModalPayload;
+    } catch {
+      return;
+    }
+
+    const projects = new Map((payload.projects || []).map((p) => [p.id, p]));
+    const labels = payload.labels;
+    let currentProject: ProjectModalItem | null = null;
+    let currentIndex = 0;
+    let lastFocused: HTMLElement | null = null;
+
+    const setImage = (index: number) => {
+      if (!currentProject) return;
+      const gallery = currentProject.gallery;
+      if (!gallery.length) {
+        imageEl.classList.add('hidden');
+        imageEl.removeAttribute('src');
+        imageEl.alt = '';
+        imageEmptyEl.classList.remove('hidden');
+        counterEl.classList.add('hidden');
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        thumbsEl.innerHTML = '';
+        return;
+      }
+
+      currentIndex = (index + gallery.length) % gallery.length;
+      const src = gallery[currentIndex];
+      imageEl.src = src;
+      imageEl.alt = `${currentProject.imageAlt} - ${labels.imageLabel} ${currentIndex + 1}`;
+      imageEl.classList.remove('hidden');
+      imageEmptyEl.classList.add('hidden');
+
+      const multi = gallery.length > 1;
+      counterEl.textContent = `${currentIndex + 1} / ${gallery.length}`;
+      counterEl.classList.toggle('hidden', !multi);
+      prevBtn.classList.toggle('hidden', !multi);
+      nextBtn.classList.toggle('hidden', !multi);
+
+      thumbsEl.innerHTML = '';
+      if (multi) {
+        gallery.forEach((thumbSrc, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border-2 transition-colors ' +
+            (i === currentIndex
+              ? 'border-lena dark:border-lena-soft'
+              : 'border-transparent opacity-70 hover:opacity-100');
+          btn.setAttribute('aria-label', `${labels.imageLabel} ${i + 1}`);
+          btn.setAttribute('aria-current', i === currentIndex ? 'true' : 'false');
+
+          const img = document.createElement('img');
+          img.src = thumbSrc;
+          img.alt = `${currentProject!.imageAlt} thumbnail ${i + 1}`;
+          img.loading = 'lazy';
+          img.className = 'h-full w-full object-cover';
+          btn.appendChild(img);
+          btn.addEventListener('click', () => setImage(i));
+          thumbsEl.appendChild(btn);
+        });
+      }
+    };
+
+    const renderProject = (project: ProjectModalItem) => {
+      currentProject = project;
+      currentIndex = 0;
+      titleEl.textContent = project.title;
+      metaEl.textContent = `${project.number} // ${project.category.toUpperCase()}`;
+      descEl.textContent = project.description;
+      statusTextEl.textContent = project.status;
+      yearEl.textContent = project.year;
+
+      highlightsEl.innerHTML = '';
+      const items = project.highlights.length ? project.highlights : [project.description];
+      items.forEach((item) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2.5';
+        li.innerHTML =
+          '<span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-steel"></span><span></span>';
+        (li.querySelector('span:last-child') as HTMLSpanElement).textContent = item;
+        highlightsEl.appendChild(li);
+      });
+
+      tagsEl.querySelectorAll<HTMLElement>('[data-modal-tags]').forEach((el) => {
+        const show = el.dataset.modalTags === project.id;
+        el.style.display = show ? 'inline-flex' : 'none';
+      });
+
+      linksEl.innerHTML = '';
+      const addLink = (href: string, label: string) => {
+        const a = document.createElement('a');
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noreferrer';
+        a.className =
+          'inline-flex items-center gap-1 font-mono text-xs font-bold tracking-wider text-slate-900 underline decoration-slate-400 underline-offset-4 hover:decoration-slate-900 dark:text-white dark:decoration-slate-600 dark:hover:decoration-white';
+        a.textContent = label;
+        linksEl.appendChild(a);
+      };
+      if (project.repo) addLink(project.repo, labels.viewCode);
+      if (project.url && project.url !== project.repo) addLink(project.url, labels.viewProject);
+      linksWrap.classList.toggle('hidden', linksEl.children.length === 0);
+
+      setImage(0);
+    };
+
+    const openModal = (projectId: string) => {
+      const project = projects.get(projectId);
+      if (!project) return;
+      lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      renderProject(project);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus({ preventScroll: true });
+    };
+
+    const closeModal = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocused) lastFocused.focus({ preventScroll: true });
+    };
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement | null;
+      if (!target) return;
+
+      const openTrigger = target.closest<HTMLElement>('[data-project-open]');
+      if (openTrigger) {
+        event.preventDefault();
+        event.stopPropagation();
+        const id = openTrigger.dataset.projectOpen;
+        if (id) openModal(id);
+        return;
+      }
+
+      const card = target.closest<HTMLElement>('[data-project-card]');
+      if (card && !target.closest('a, button')) {
+        const id = card.dataset.projectId;
+        if (id) openModal(id);
+      }
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', closeModal);
+    prevBtn.addEventListener('click', () => setImage(currentIndex - 1));
+    nextBtn.addEventListener('click', () => setImage(currentIndex + 1));
+
+    document.addEventListener('keydown', (event) => {
+      if (modal.classList.contains('hidden')) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeModal();
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        setImage(currentIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        setImage(currentIndex + 1);
+      }
+    });
+  };
+
+  initProjectsHorizontalScroll();
+  initProjectModal();
+</script>

@@ -1,0 +1,43 @@
+---
+interface Props {
+  side: 'left' | 'right';
+}
+
+const { side } = Astro.props;
+const compact = side === 'right';
+---
+
+<svg class={`prop prop-pumpkin prop-pumpkin--${side}`} viewBox="0 0 64 48" aria-hidden="true">
+  <ellipse
+    cx="32"
+    cy="30"
+    rx={compact ? 20 : 22}
+    ry={compact ? 13 : 14}
+    class="pumpkin-body"
+  />
+  <ellipse
+    cx={compact ? 23 : 22}
+    cy="30"
+    rx={compact ? 9 : 10}
+    ry={compact ? 11 : 12}
+    class="pumpkin-body pumpkin-body--side"
+  />
+  <ellipse
+    cx={compact ? 41 : 42}
+    cy="30"
+    rx={compact ? 9 : 10}
+    ry={compact ? 11 : 12}
+    class="pumpkin-body pumpkin-body--side"
+  />
+  <rect
+    x="29"
+    y={compact ? 13 : 12}
+    width={compact ? 5 : 6}
+    height={compact ? 9 : 10}
+    rx="2"
+    class="pumpkin-stem"
+  />
+  <circle cx="26" cy="28" r={compact ? 1.8 : 2} class="pumpkin-eye" />
+  <circle cx={compact ? 37 : 38} cy="28" r={compact ? 1.8 : 2} class="pumpkin-eye" />
+  <path d={compact ? 'M26 35 Q32 39 37 35' : 'M26 36 Q32 40 38 36'} class="pumpkin-mouth" />
+</svg>

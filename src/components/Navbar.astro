@@ -1,0 +1,170 @@
+---
+import Button from '@lehenna/astro/Button.astro';
+import ThemeToggle from '@lehenna/astro/ThemeToggle.astro';
+import { getPortfolioData, type Lang } from '../data/portfolio';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const { profile, nav } = getPortfolioData(lang);
+const nextLangHref = lang === 'es' ? '/en' : '/';
+const nextLangLabel = lang === 'es' ? 'EN' : 'ES';
+---
+
+<header class="sticky top-0 z-40 border-b border-slate-200/80 bg-[#f6f8fb]/90 backdrop-blur-md transition-colors dark:border-slate-800/90 dark:bg-[#0b1120]/90">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+    <a
+      href="#inicio"
+      class="inline-flex shrink-0 items-center font-extrabold tracking-tight text-slate-900 transition-opacity hover:opacity-80 dark:text-white"
+    >
+      <span class="text-base sm:text-lg">{profile.brand}</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Navegación principal" class="hidden items-center gap-1 md:flex">
+      {
+        nav.map((item, idx) => (
+          <a
+            href={item.href}
+            data-nav-link={item.href.replace('#', '')}
+            class:list={[
+              'whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wider transition-colors',
+              idx === 0
+                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                : 'text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <!-- Right Controls -->
+    <div class="flex shrink-0 items-center gap-2">
+      <Button
+        href={nextLangHref}
+        aria-label={lang === 'es' ? 'Switch to English' : 'Cambiar a Español'}
+        class="h-8 border border-slate-300 bg-white px-3 font-mono text-[11px] font-bold tracking-wider text-slate-700 transition-colors hover:border-slate-900 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-white dark:hover:text-white"
+      >
+        {nextLangLabel}
+      </Button>
+
+      <ThemeToggle
+        label={lang === 'es' ? 'Cambiar tema claro u oscuro' : 'Toggle light or dark theme'}
+        class="h-8 w-8 border border-slate-300 bg-white text-slate-700 transition-colors hover:border-slate-900 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-white dark:hover:text-white"
+      >
+        <svg class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4" />
+          <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+        </svg>
+      </ThemeToggle>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label={lang === 'es' ? 'Abrir menú' : 'Open menu'}
+        class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 transition-colors hover:border-slate-900 hover:text-slate-900 md:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-white dark:hover:text-white"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Navigation -->
+  <nav
+    id="mobile-nav"
+    aria-label="Navegación móvil"
+    class="hidden border-t border-slate-200/80 bg-[#f6f8fb]/95 px-4 py-3 md:hidden dark:border-slate-800 dark:bg-[#0b1120]/95"
+  >
+    <div class="flex flex-col gap-1">
+      {
+        nav.map((item, idx) => (
+          <a
+            href={item.href}
+            data-nav-link={item.href.replace('#', '')}
+            data-mobile-link
+            class:list={[
+              'rounded-xl px-3.5 py-2.5 text-xs font-semibold tracking-wider transition-colors',
+              idx === 0
+                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                : 'text-slate-700 hover:bg-slate-200/70 dark:text-slate-300 dark:hover:bg-slate-800',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </div>
+  </nav>
+</header>
+
+<script>
+  const initNavbar = () => {
+    const menuBtn = document.getElementById('mobile-menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (menuBtn && mobileNav) {
+      const closeMenu = () => {
+        mobileNav.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      };
+
+      menuBtn.addEventListener('click', () => {
+        const isOpen = !mobileNav.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      mobileNav.querySelectorAll('[data-mobile-link]').forEach((link) => {
+        link.addEventListener('click', closeMenu);
+      });
+    }
+
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+    if (!links.length) return;
+
+    const sectionIds = [...new Set(links.map((link) => link.dataset.navLink).filter(Boolean))];
+    const sections = sectionIds
+      .map((id) => document.getElementById(id ?? ''))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (!sections.length) return;
+
+    const setActive = (id: string) => {
+      for (const link of links) {
+        const active = link.dataset.navLink === id;
+        link.classList.toggle('bg-slate-900', active);
+        link.classList.toggle('text-white', active);
+        link.classList.toggle('dark:bg-white', active);
+        link.classList.toggle('dark:text-slate-900', active);
+        link.classList.toggle('text-slate-600', !active);
+        link.classList.toggle('dark:text-slate-300', !active);
+        link.classList.toggle('hover:bg-slate-200/70', !active);
+        link.classList.toggle('dark:hover:bg-slate-800', !active);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          setActive(entry.target.id);
+        }
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  };
+
+  initNavbar();
+</script>

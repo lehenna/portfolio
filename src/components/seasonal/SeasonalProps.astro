@@ -1,0 +1,37 @@
+---
+import Bush from './props/Bush.astro';
+import DeciduousTree from './props/DeciduousTree.astro';
+import FestiveTree from './props/FestiveTree.astro';
+import Pumpkin from './props/Pumpkin.astro';
+import SpookyTree from './props/SpookyTree.astro';
+---
+
+<div class="seasonal-props" data-layer="props">
+  <div class="prop prop-ground prop-ground--left"></div>
+  <div class="prop prop-ground prop-ground--right"></div>
+
+  <DeciduousTree variant="left" />
+  <DeciduousTree variant="right" />
+  <DeciduousTree variant="mid-left" />
+  <DeciduousTree variant="mid-right" />
+
+  <Bush side="left" />
+  <Bush side="right" />
+
+  <FestiveTree side="left" />
+  <FestiveTree side="right" />
+
+  <SpookyTree side="left" />
+  <SpookyTree side="right" />
+
+  <Pumpkin side="left" />
+  <Pumpkin side="right" />
+
+  <div class="prop prop-moon"></div>
+  <div class="prop prop-cloud prop-cloud--a"></div>
+  <div class="prop prop-cloud prop-cloud--b"></div>
+  <div class="prop prop-sun"></div>
+  <div class="prop prop-sun-rays"></div>
+  <div class="prop prop-pumpkin-glow prop-pumpkin-glow--left"></div>
+  <div class="prop prop-pumpkin-glow prop-pumpkin-glow--right"></div>
+</div>

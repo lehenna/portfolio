@@ -1,0 +1,29 @@
+---
+interface Props {
+  side: 'left' | 'right';
+}
+
+const { side } = Astro.props;
+
+const ellipses =
+  side === 'left'
+    ? [
+        [22, 26, 18, 12],
+        [42, 22, 20, 14],
+        [60, 28, 16, 11],
+      ]
+    : [
+        [20, 28, 16, 11],
+        [40, 22, 20, 14],
+        [58, 26, 18, 12],
+      ];
+---
+
+<svg
+  class={`prop prop-bush prop-bush--${side}`}
+  viewBox="0 0 80 40"
+  preserveAspectRatio="xMidYMax meet"
+  aria-hidden="true"
+>
+  {ellipses.map(([cx, cy, rx, ry]) => <ellipse cx={cx} cy={cy} rx={rx} ry={ry} />)}
+</svg>
