@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { lang = 'es' } = Astro.props;
-const { profile, nav } = getPortfolioData(lang);
+const { profile, nav, ui } = getPortfolioData(lang);
 const nextLangHref = lang === 'es' ? '/en' : '/';
 const nextLangLabel = lang === 'es' ? 'EN' : 'ES';
 ---
@@ -23,7 +23,7 @@ const nextLangLabel = lang === 'es' ? 'EN' : 'ES';
     </a>
 
     <!-- Desktop Navigation -->
-    <nav aria-label="Navegación principal" class="hidden items-center gap-1 md:flex">
+    <nav aria-label={ui.mainNav} class="hidden items-center gap-1 md:flex">
       {
         nav.map((item, idx) => (
           <a
@@ -46,14 +46,15 @@ const nextLangLabel = lang === 'es' ? 'EN' : 'ES';
     <div class="flex shrink-0 items-center gap-2">
       <Button
         href={nextLangHref}
-        aria-label={lang === 'es' ? 'Switch to English' : 'Cambiar a Español'}
+        aria-label={ui.switchLang}
+        hreflang={nextLangLabel.toLowerCase()}
         class="h-8 border border-slate-300 bg-white px-3 font-mono text-[11px] font-bold tracking-wider text-slate-700 transition-colors hover:border-slate-900 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-white dark:hover:text-white"
       >
         {nextLangLabel}
       </Button>
 
       <ThemeToggle
-        label={lang === 'es' ? 'Cambiar tema claro u oscuro' : 'Toggle light or dark theme'}
+        label={ui.toggleTheme}
         class="h-8 w-8 border border-slate-300 bg-white text-slate-700 transition-colors hover:border-slate-900 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-white dark:hover:text-white"
       >
         <svg class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -71,7 +72,7 @@ const nextLangLabel = lang === 'es' ? 'EN' : 'ES';
         type="button"
         aria-expanded="false"
         aria-controls="mobile-nav"
-        aria-label={lang === 'es' ? 'Abrir menú' : 'Open menu'}
+        aria-label={ui.openMenu}
         class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 transition-colors hover:border-slate-900 hover:text-slate-900 md:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-white dark:hover:text-white"
       >
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -84,7 +85,7 @@ const nextLangLabel = lang === 'es' ? 'EN' : 'ES';
   <!-- Mobile Dropdown Navigation -->
   <nav
     id="mobile-nav"
-    aria-label="Navegación móvil"
+    aria-label={ui.mobileNav}
     class="hidden border-t border-slate-200/80 bg-[#f6f8fb]/95 px-4 py-3 md:hidden dark:border-slate-800 dark:bg-[#0b1120]/95"
   >
     <div class="flex flex-col gap-1">
@@ -118,6 +119,12 @@ const nextLangLabel = lang === 'es' ? 'EN' : 'ES';
         mobileNav.classList.add('hidden');
         menuBtn.setAttribute('aria-expanded', 'false');
       };
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || mobileNav.classList.contains('hidden')) return;
+        closeMenu();
+        menuBtn.focus();
+      });
 
       menuBtn.addEventListener('click', () => {
         const isOpen = !mobileNav.classList.toggle('hidden');
