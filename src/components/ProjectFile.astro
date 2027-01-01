@@ -1,0 +1,27 @@
+---
+import type { ProjectStory } from '../data/config';
+
+interface Props {
+  story: ProjectStory;
+  labels: { whyLabel: string; challengeLabel: string; solutionLabel: string };
+  'data-modal-story'?: string;
+}
+
+const { story, labels, ...rest } = Astro.props;
+const entries = [
+  { label: labels.whyLabel, text: story.why },
+  { label: labels.challengeLabel, text: story.challenge },
+  { label: labels.solutionLabel, text: story.solution },
+];
+---
+
+<dl class="mt-6 space-y-4" {...rest}>
+  {
+    entries.map((entry) => (
+      <div class="border-l-2 border-lena pl-3.5 dark:border-lena-soft">
+        <dt class="font-mono text-[11px] font-semibold tracking-wider text-lena dark:text-lena-soft">{entry.label}</dt>
+        <dd class="mt-1 text-sm leading-relaxed text-slate-700 dark:text-slate-300">{entry.text}</dd>
+      </div>
+    ))
+  }
+</dl>

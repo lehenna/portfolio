@@ -2,7 +2,15 @@ export type Lang = 'es' | 'en';
 
 export type ProjectLayout = 'featured' | 'split' | 'compact' | 'minimal';
 
+/** El expediente de un proyecto: por qué existe, qué costó y cómo se resolvió. */
+export interface ProjectStory {
+  why: string;
+  challenge: string;
+  solution: string;
+}
+
 export interface ProjectItem {
+  story?: ProjectStory;
   id: string;
   number: string;
   title: string;
@@ -19,6 +27,7 @@ export interface ProjectItem {
   url?: string;
   repo?: string;
   en?: {
+    story?: ProjectStory;
     imageAlt?: string;
     title?: string;
     description?: string;
@@ -98,6 +107,12 @@ export const portfolioConfig = {
     'Docker Swarm',
     'Nginx',
     'Tailwind CSS',
+    'Bun',
+    'Drizzle ORM',
+    'Zod',
+    'BullMQ',
+    'Linux',
+    'Git',
   ],
 
   // Certificaciones y cursos
@@ -179,7 +194,23 @@ export const portfolioConfig = {
         'Autoarbitraje en Bancho por IRC y app de escritorio para referees',
         'API, tiempo real y trabajos en segundo plano como procesos separados',
       ],
+      story: {
+        why:
+          'Me encantan los torneos de osu!, y organizarlos suele ser saltar entre hojas de cálculo. Quise que inscripciones, mappools, brackets y arbitraje vivieran en un solo lugar.',
+        challenge:
+          'Arbitrar en Bancho por IRC: un solo socket por cuenta, aunque haya varias réplicas y varias partidas a la vez.',
+        solution:
+          'Un pool de sesiones con reservas en Redis y el árbitro como una máquina de estados aislada. API, tiempo real, trabajos y Bancho corren como procesos separados.',
+      },
       en: {
+        story: {
+          why:
+            'I love osu! tournaments, and running one usually means jumping between spreadsheets. I wanted sign-ups, mappools, brackets and refereeing to live in one place.',
+          challenge:
+            'Refereeing on Bancho over IRC: a single socket per account, even with several replicas and matches at once.',
+          solution:
+            'A session pool with Redis leases and the referee as an isolated state machine. API, real time, jobs and Bancho run as separate processes.',
+        },
         imageAlt: 'OsuTourney home page and tournament portal with bracket, mappools, matches and teams',
         title: 'OSUTOURNEY',
         description:
@@ -221,7 +252,23 @@ export const portfolioConfig = {
         'Cada app conectada recibe su usuario de base de datos, su red y su variable de conexión',
         'Inicio de sesión con GitHub, roles, auditoría y varios servidores',
       ],
+      story: {
+        why:
+          'Empecé desplegando en Heroku sin entender qué pasaba por debajo. Contraté un VPS para averiguarlo, y Dársena es a donde llegó esa curiosidad: un panel para desplegar en mis propios servidores.',
+        challenge:
+          'Publicar releases en Docker Swarm sin exponer el panel a internet ni mezclar los datos de una app con los de otra.',
+        solution:
+          'El panel solo escucha en Tailscale, los secretos se guardan cifrados y cada app conectada recibe su usuario, su red y su variable de conexión.',
+      },
       en: {
+        story: {
+          why:
+            'I started deploying on Heroku without understanding what happened underneath. I rented a VPS to find out, and Dársena is where that curiosity ended up: a panel to deploy on my own servers.',
+          challenge:
+            'Shipping releases to Docker Swarm without exposing the panel to the internet or mixing one app\'s data with another\'s.',
+          solution:
+            'The panel only listens on Tailscale, secrets are stored encrypted, and each connected app gets its own user, network and connection variable.',
+        },
         imageAlt: 'Dársena map with the databases and apps of an environment',
         title: 'DÁRSENA',
         description:
@@ -261,7 +308,23 @@ export const portfolioConfig = {
         'Publicado en crates.io y npm, con integraciones para React y Astro',
         'Seguro por defecto: valores escapados y listas de permitidos',
       ],
+      story: {
+        why:
+          'Muchísima gente ya sabe BBCode por los foros, pero se queda corto para plantillas con datos. Quise ampliarlo sin romper lo que ya existe.',
+        challenge:
+          'Agregar valores, condiciones y bucles, y que el HTML siga siendo seguro con contenido escrito por cualquiera.',
+        solution:
+          'Un parser en Rust compilado a WebAssembly, valores escapados y listas de permitidos, con el lenguaje separado del renderizado. Hoy OsuTourney lo usa.',
+      },
       en: {
+        story: {
+          why:
+            'Plenty of people already know BBCode from forums, but it falls short for templates with data. I wanted to extend it without breaking what exists.',
+          challenge:
+            'Adding values, conditions and loops while keeping the HTML safe with content written by anyone.',
+          solution:
+            'A Rust parser compiled to WebAssembly, escaped values and allow-lists, with the language separate from rendering. OsuTourney uses it today.',
+        },
         imageAlt: 'bbxlang playground with the editor and the preview of a template',
         title: 'BBXLANG',
         description:
@@ -300,7 +363,23 @@ export const portfolioConfig = {
         'Un solo proceso en Go, con SQLite o tu PostgreSQL; los archivos pasan sin guardarse en el servidor',
         'Compatible con cualquier S3 y con varios buckets a la vez',
       ],
+      story: {
+        why:
+          'Cuando varias apps usan S3 es fácil acabar repartiendo las credenciales del bucket. Quería que cada una tuviera su propia llave y viera solo lo suyo.',
+        challenge:
+          'Aislar cada app sin que el servidor se vuelva un cuello de botella ni se llene de archivos.',
+        solution:
+          'Un token con permisos por app, prefijos que no pueden solaparse y archivos que pasan en streaming sin guardarse en el servidor.',
+      },
       en: {
+        story: {
+          why:
+            'When several apps use S3 it is easy to end up handing the bucket credentials around. I wanted each one to have its own key and see only its own files.',
+          challenge:
+            'Isolating each app without turning the server into a bottleneck or filling it with files.',
+          solution:
+            'A token with per-app permissions, prefixes that cannot overlap, and files streamed through without being stored on the server.',
+        },
         imageAlt: 'Blobgate panel with the files of an application',
         title: 'BLOBGATE',
         description:
@@ -337,7 +416,23 @@ export const portfolioConfig = {
         '415 componentes con renderizado en servidor primero',
         'Paquetes @sillarui/* en npm: tokens, estilos, preferencias, i18n y sesiones',
       ],
+      story: {
+        why:
+          'Cada proyecto me pedía los mismos botones y diálogos otra vez, a veces en otro framework. Me cansé de repetirme.',
+        challenge:
+          'Que React, Vue y Astro se vean y se comporten igual sin mantener tres bibliotecas.',
+        solution:
+          'Cada componente se define una sola vez; los archivos de cada framework se generan y las pruebas revisan accesibilidad y contraste.',
+      },
       en: {
+        story: {
+          why:
+            'Every project asked me for the same buttons and dialogs again, sometimes in another framework. I got tired of repeating myself.',
+          challenge:
+            'Making React, Vue and Astro look and behave the same without maintaining three libraries.',
+          solution:
+            'Each component is defined once; the files for each framework are generated, and tests check accessibility and contrast.',
+        },
         imageAlt: 'Sillar UI website with its component catalog and theme editor',
         title: 'SILLAR UI',
         description:
@@ -368,7 +463,23 @@ export const portfolioConfig = {
       highlights: [
         'Componentes de Sillar UI y contenido centralizado en un solo archivo',
       ],
+      story: {
+        why:
+          'Quería un lugar que se pareciera a mí y que contara el porqué de las cosas, no solo una lista de logos.',
+        challenge:
+          'Que se sienta vivo sin perder velocidad ni dejar fuera a quien usa teclado o prefiere menos movimiento.',
+        solution:
+          'El contenido llega en el HTML, la atmósfera cambia con la temporada y las animaciones respetan lo que cada quien prefiere.',
+      },
       en: {
+        story: {
+          why:
+            'I wanted a place that looked like me and told the why behind things, not just a list of logos.',
+          challenge:
+            'Making it feel alive without losing speed or leaving out people who use a keyboard or prefer less motion.',
+          solution:
+            'The content arrives in the HTML, the atmosphere changes with the season, and animations respect what each person prefers.',
+        },
         imageAlt: 'Home page of Lehenna\'s portfolio',
         title: 'PORTFOLIO',
         description:
@@ -399,7 +510,23 @@ export const portfolioConfig = {
         'Rotación automática de host y comandos de chat dentro de la lobby',
         'Dashboard web con salas, cola de jugadores, chat en vivo y ajustes de la partida',
       ],
+      story: {
+        why:
+          'En una sala multijugador de osu! alguien tiene que ir pasando el host. Quise que se repartiera solo y verlo todo desde la web.',
+        challenge:
+          'Llevar la cola de jugadores y reaccionar al chat de BanchoBot en tiempo real.',
+        solution:
+          'Una cola con rotación de host, comandos dentro del chat y un panel con Socket.io. Vino antes de OsuTourney.',
+      },
       en: {
+        story: {
+          why:
+            'In an osu! multiplayer room someone has to keep passing the host around. I wanted it to rotate by itself and to watch it all from the web.',
+          challenge:
+            'Keeping the player queue and reacting to BanchoBot chat in real time.',
+          solution:
+            'A queue with host rotation, in-chat commands and a Socket.io dashboard. It came before OsuTourney.',
+        },
         imageAlt: 'Osu Autohost panel with osu! rooms, player queue and BanchoBot chat',
         title: 'OSU AUTOHOST',
         description:
@@ -421,7 +548,7 @@ export const portfolioConfig = {
       meta: {
         title: 'LEHENNA — Full Stack Developer',
         description:
-          'Portfolio de Alexis «Lehenna» González: plataformas web, APIs escalables y soluciones en tiempo real con WebSockets.',
+          'Alexis «Lehenna» González, desarrollador Full Stack en México: por qué hice cada proyecto, qué me costó y cómo lo resolví.',
       },
       nav: [
         { label: 'INICIO', href: '#inicio' },
@@ -439,27 +566,40 @@ export const portfolioConfig = {
       },
       hero: {
         locationBadge: 'MÉXICO',
-        roles: ['Full Stack Developer', 'APIs y tiempo real', 'Automatización'],
+        roles: ['Full Stack Developer', 'Resuelvo cosas con código', 'Quiero saber el porqué', 'Jugador de osu!'],
         pitch:
-          'Desarrollo plataformas web, APIs robustas y escalables, y soluciones en tiempo real con WebSockets. Trabajo con JavaScript, TypeScript, PHP y Go.',
+          'Empecé en pandemia, para que los negocios de gente cercana no dejaran de vender. Desde entonces, si algo nos complica la vida, le escribo código: plataformas web, APIs y tiempo real.',
         ctaProjects: 'VER PROYECTOS',
         ctaContact: 'CONTACTO',
         imageAlt: 'Ilustración de personaje en el portfolio de LEHENNA',
       },
       bio: {
-        code: '01 / BIOGRAFÍA',
+        code: '01 / ¿POR QUÉ CÓDIGO?',
         tag: 'PROFILE // MANIFESTO',
-        title: 'Código simple, sistemas que aguantan.',
+        title: '¿Y si lo resolvemos con código?',
         paragraphs: [
-          'Hola, soy Alexis González, aunque la mayoría de mis proyectos los firmo como Lehenna. Soy desarrollador Full Stack de 21 años y egresado de Ingeniería en Sistemas. Empecé a crear mis primeras aplicaciones a los 15 años por pura curiosidad y, desde entonces, he ido ampliando y puliendo mis habilidades.',
-          'Me gusta dar lo mejor de mí en cada tarea que asumo, ya sea construyendo interfaces o diseñando la infraestructura de un backend. Siempre busco la mejor solución, pensando en que el trabajo de hoy dé los mejores resultados mañana.',
+          'Hola, soy Alexis González, aunque casi todo lo firmo como Lehenna. Tengo 21 años, soy de México y egresé de Ingeniería en Sistemas.',
+          'Empecé a los 15, en pandemia. De pronto todo era digital y mucha gente conocida, con negocios pequeños o por su cuenta, no podía seguir vendiendo. Les hice chatbots sencillos de WhatsApp, landings para que les escribieran o llamaran y, lo más complejo de entonces, un sistema de citas para un barbero.',
+          'Luego mi mamá necesitó juntar los expedientes de sus alumnos. Me ofrecí a ayudar a la escuela: un formulario donde los padres subían los documentos, y de ahí yo renombraba archivos y sacaba los datos para armar cada expediente.',
+          'Y no me basta con que funcione: quiero saber por qué. Desplegaba en Heroku sin entender qué pasaba debajo, así que contraté un VPS y un dominio. Ahí conocí DNS, SSL y Let’s Encrypt, y terminé de entender Git.',
         ],
         principles: [
-          { label: 'ENFOQUE', value: 'Simplicidad sobre complejidad' },
+          { label: 'ENFOQUE', value: 'Entender el porqué antes que el cómo' },
           { label: 'ESPECIALIDAD', value: 'Web Apps, Real-Time & Automatización' },
+          { label: 'CÓMO ME DESCRIBEN', value: 'Confiable y responsable: si me lo encargas, sale bien' },
           { label: 'UBICACIÓN', value: 'Disponible remoto / LATAM' },
         ],
-        status: 'STATUS // ABIERTO A PROYECTOS Y COLABORACIONES',
+        status: 'STATUS // BUSCO COLABORAR · ESCUCHO OFERTAS',
+      },
+      offRecord: {
+        code: 'ARCHIVO PERSONAL // FUERA DE SERVICIO',
+        title: 'Cuando no estoy programando',
+        items: [
+          { label: 'LEO', value: 'Manga y novelas ligeras', note: 'Me encanta el anime, pero leer me gana.' },
+          { label: 'JUEGO', value: 'osu! y juegos de ritmo', note: 'Sobre todo lo competitivo: los torneos me pueden.' },
+          { label: 'ESCUCHO', value: 'J-Pop, más que nada', note: 'Sigo a Ado desde sus covers. Valoro el canto y el empeño.' },
+          { label: 'PERSONAJE', value: 'Vladilena Milize', note: 'De 86. Sí, es quien te recibió arriba.' },
+        ],
       },
       dossier: {
         code: '02 / EXPERIENCIA & STACK',
@@ -496,7 +636,7 @@ export const portfolioConfig = {
             period: '2020',
             role: 'PRIMEROS PASOS (15 años)',
             summary:
-              'Fundamentos de JS/TS, primeras APIs REST y sitios web funcionales para negocios familiares.',
+              'Pandemia: chatbots de WhatsApp, landings y un sistema de citas para un barbero, para que negocios cercanos siguieran vendiendo.',
           },
         ] as ExperienceItem[],
         metrics: [
@@ -507,8 +647,8 @@ export const portfolioConfig = {
         education: ['Ing. en Sistemas (Egresado)', 'Téc. en Administración'],
       },
       projects: {
-        code: '03 / PROYECTOS DESTACADOS',
-        title: 'Proyectos reales en producción y código abierto',
+        code: '03 / EXPEDIENTES',
+        title: 'Cada proyecto empezó con un problema',
         allLabel: 'Todos',
         desktopHint: 'HAZ SCROLL O ARRASTRA PARA EXPLORAR →',
         mobileHint: 'DESLIZA → PARA VER MÁS PROYECTOS',
@@ -516,7 +656,11 @@ export const portfolioConfig = {
         viewRepo: 'REPOSITORIO ↗',
         viewProject: 'VER PROYECTO ↗',
         openRepo: '[ ABRIR REPO ↗ ]',
-        viewDetails: 'VER DETALLES',
+        viewDetails: 'ABRIR EXPEDIENTE',
+        fileLabel: 'EXPEDIENTE',
+        whyLabel: 'EL PORQUÉ',
+        challengeLabel: 'EL RETO',
+        solutionLabel: 'CÓMO LO RESOLVÍ',
         close: 'Cerrar',
         prevImage: 'Imagen anterior',
         nextImage: 'Siguiente imagen',
@@ -567,7 +711,7 @@ export const portfolioConfig = {
       meta: {
         title: 'LEHENNA — Full Stack Developer',
         description:
-          'Portfolio of Alexis “Lehenna” González: web platforms, scalable APIs, and real-time solutions with WebSockets.',
+          'Alexis “Lehenna” González, Full Stack developer in Mexico: why I built each project, what was hard and how I solved it.',
       },
       nav: [
         { label: 'HOME', href: '#inicio' },
@@ -585,27 +729,40 @@ export const portfolioConfig = {
       },
       hero: {
         locationBadge: 'MEXICO',
-        roles: ['Full Stack Developer', 'APIs and real time', 'Automation'],
+        roles: ['Full Stack Developer', 'I fix things with code', 'I need to know why', 'osu! player'],
         pitch:
-          'I build web platforms, robust and scalable APIs, and real-time solutions with WebSockets. I work with JavaScript, TypeScript, PHP, and Go.',
+          'I started during the pandemic, so the small businesses of people close to me could keep selling. Since then, if something makes life harder, I write code for it: web platforms, APIs and real time.',
         ctaProjects: 'VIEW PROJECTS',
         ctaContact: 'CONTACT',
         imageAlt: 'Character illustration in LEHENNA portfolio',
       },
       bio: {
-        code: '01 / BIOGRAPHY',
+        code: '01 / WHY CODE?',
         tag: 'PROFILE // MANIFESTO',
-        title: 'Simple code, resilient systems.',
+        title: 'What if we solve it with code?',
         paragraphs: [
-          "Hi, I'm Alexis González, though I sign most of my projects as Lehenna. I'm a 21-year-old Full Stack Developer and Systems Engineering graduate. I started building my first apps at 15 out of pure curiosity, and I've been expanding and sharpening my skills ever since.",
-          "I like to give my best in every task I take on, whether I'm building interfaces or designing a backend's infrastructure. I always look for the best solution, making sure today's work delivers the best results tomorrow.",
+          "Hi, I'm Alexis González, though I sign almost everything as Lehenna. I'm 21, from Mexico, and a Systems Engineering graduate.",
+          'I started at 15, during the pandemic. Suddenly everything was digital and many people I knew, running small businesses or working on their own, could not keep selling. I built them simple WhatsApp chatbots, landing pages so customers could message or call and, the most complex back then, an appointment system for a barber.',
+          "Then my mom needed to collect her students' files. I offered to help the school: a form where parents uploaded the documents, and from there I renamed the files and pulled the data to put each record together.",
+          "And it is not enough for me that something works: I want to know why. I was deploying on Heroku without understanding what happened underneath, so I got a VPS and a domain. That is where I met DNS, SSL and Let's Encrypt, and finally understood Git.",
         ],
         principles: [
-          { label: 'MINDSET', value: 'Simplicity over complexity' },
+          { label: 'MINDSET', value: 'Understand the why before the how' },
           { label: 'FOCUS', value: 'Web Apps, Real-Time & Automation' },
+          { label: 'HOW PEOPLE SEE ME', value: 'Reliable and responsible: hand it to me and it gets done right' },
           { label: 'LOCATION', value: 'Available remote / LATAM' },
         ],
-        status: 'STATUS // OPEN TO PROJECTS & COLLABORATIONS',
+        status: 'STATUS // LOOKING TO COLLABORATE · OPEN TO OFFERS',
+      },
+      offRecord: {
+        code: 'PERSONAL FILE // OFF DUTY',
+        title: 'When I am not coding',
+        items: [
+          { label: 'READING', value: 'Manga and light novels', note: 'I love anime, but reading wins.' },
+          { label: 'PLAYING', value: 'osu! and rhythm games', note: 'Mostly competitive ones: tournaments get me.' },
+          { label: 'LISTENING', value: 'J-Pop, mostly', note: 'Following Ado since the covers. I value the singing and the effort.' },
+          { label: 'CHARACTER', value: 'Vladilena Milize', note: 'From 86. Yes, that is who greeted you up top.' },
+        ],
       },
       dossier: {
         code: '02 / EXPERIENCE & STACK',
@@ -642,7 +799,7 @@ export const portfolioConfig = {
             period: '2020',
             role: 'FIRST STEPS (Age 15)',
             summary:
-              'JavaScript/TypeScript fundamentals, first REST APIs, and functional websites for family businesses.',
+              'Pandemic: WhatsApp chatbots, landing pages and a barber appointment system, so nearby businesses could keep selling.',
           },
         ] as ExperienceItem[],
         metrics: [
@@ -653,8 +810,8 @@ export const portfolioConfig = {
         education: ['Systems Engineering (Graduate)', 'Administration Technician'],
       },
       projects: {
-        code: '03 / FEATURED PROJECTS',
-        title: 'Real projects in production and open source',
+        code: '03 / CASE FILES',
+        title: 'Every project started with a problem',
         allLabel: 'All',
         desktopHint: 'SCROLL OR DRAG TO EXPLORE →',
         mobileHint: 'SWIPE → TO EXPLORE MORE PROJECTS',
@@ -662,7 +819,11 @@ export const portfolioConfig = {
         viewRepo: 'REPOSITORY ↗',
         viewProject: 'VIEW PROJECT ↗',
         openRepo: '[ OPEN REPO ↗ ]',
-        viewDetails: 'VIEW DETAILS',
+        viewDetails: 'OPEN THE FILE',
+        fileLabel: 'FILE',
+        whyLabel: 'THE WHY',
+        challengeLabel: 'THE CHALLENGE',
+        solutionLabel: 'HOW I SOLVED IT',
         close: 'Close',
         prevImage: 'Previous image',
         nextImage: 'Next image',

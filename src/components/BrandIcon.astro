@@ -44,10 +44,13 @@ const brandColorMap: Record<string, string> = {
   sqlite: 'text-[#0f6a9c] dark:text-[#6cc4e8]',
   s3: 'text-[#c2571a] dark:text-[#ff9d4d]',
   css: 'text-[#663399] dark:text-[#b58ad9]',
+  git: 'text-[#d9411e] dark:text-[#f47560]',
   nginx: 'text-[#009639] dark:text-[#3fbf6f]',
 };
 
-const matchedColor = Object.entries(brandColorMap).find(([k]) => key.includes(k))?.[1] ?? '';
+// Primero el nombre exacto; «git» no debe teñir también a GitHub.
+const matchedColor =
+  brandColorMap[key] ?? Object.entries(brandColorMap).find(([k]) => k !== 'git' && key.includes(k))?.[1] ?? '';
 const iconClass = `${className} ${matchedColor}`.trim();
 ---
 
@@ -385,6 +388,17 @@ const iconClass = `${className} ${matchedColor}`.trim();
   key === 'css' && (
     <svg class={iconClass} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M4 3h16l-1.5 15L12 21l-6.5-3L4 3Zm4 5h8l-.5 7-3.5 1.2L8.5 15" />
+    </svg>
+  )
+}
+
+{
+  key === 'git' && (
+    <svg class={iconClass} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <circle cx="7" cy="5" r="2" />
+      <circle cx="7" cy="19" r="2" />
+      <circle cx="17" cy="9" r="2" />
+      <path d="M7 7v10M17 11c0 4-5 3-10 6" />
     </svg>
   )
 }
