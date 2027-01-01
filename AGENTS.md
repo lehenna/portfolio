@@ -32,23 +32,33 @@ Every visible text and accessible name exists in both `es` and `en`, in the same
 
 Follow Sillar UI's [UI rules](https://github.com/lehenna/sillarui/blob/main/docs/ui-rules.md).
 
+Sounds and ripple keep Sillar UI's defaults (on, medium volume). Visitors turn sounds off or change the volume in the
+navbar (`SoundSettings.astro`).
+
 ## Projects
 
 - A project's screenshot, link and description match what its repository publishes today. Check its README before editing them.
 - Take screenshots from the live website or its demo, never with real data.
 - A replaced screenshot gets a new file name, so no browser keeps showing the old one.
 
+## Theme
+
+- **Concept and motif:** not defined yet; the owner decides them. Do not invent one in a change.
+- **Palette:** ink and paper with a blue accent (`--color-lena`), in `src/styles/global.css`, mapped to Sillar in
+  `src/styles/sillar-theme.css`; light and dark.
+- **Atmosphere:** decoration follows the season and never gets in the way of reading.
+- A theme never changes the wording of errors, confirmations or security messages.
+
 ## Differences from the base
 
 - **Tailwind** is used here, next to Sillar UI.
-- The site is **silent**: Sillar UI's sounds and ripple stay off.
-- Identifiers and documentation are in English; **code comments are in Spanish**.
 - Texts live in `src/data/config.ts` in `es` and `en`, not in translation keys.
 - **A push to `main` publishes the site** ([docs/deploy.md](docs/deploy.md)).
 
 ## Before committing
 
 ```sh
+node scripts/check-standards.mjs   # shared rules: commits, versions, language, styling, lint
 pnpm build
 ```
 
