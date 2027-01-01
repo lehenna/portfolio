@@ -1,5 +1,6 @@
 minimumReleaseAgeExclude:
   - '@astrojs/vite-plugin-astro@0.1.6'
-  - astro@7.5.1
+  - astro@7.5.8
   # Sillar UI is mine: its versions are used as soon as they are published.
   - '@sillarui/*'
+  - '@astrojs/runtime@0.1.9'
