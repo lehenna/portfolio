@@ -1,5 +1,6 @@
 ---
 import Button from '@sillarui/astro/Button.astro';
+import Typewriter from '@sillarui/astro/Typewriter.astro';
 import { getPortfolioData, type Lang } from '../data/portfolio';
 import BrandIcon from './BrandIcon.astro';
 
@@ -14,7 +15,7 @@ const { profile, hero } = getPortfolioData(lang);
 <section id="inicio" class="relative overflow-hidden border-b-2 border-slate-300/80 dark:border-slate-800">
   <div class="mx-auto grid max-w-6xl grid-cols-1 items-end gap-4 px-4 pt-10 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:pt-12">
     <div class="relative z-10 pb-0 lg:col-span-6 lg:pb-20">
-      <div class="relative select-none">
+      <div class="relative select-none" data-animate="rise">
         <span
           aria-hidden="true"
           class="text-outline pointer-events-none block text-6xl leading-none font-extrabold tracking-tight sm:text-8xl lg:text-[6.5rem]"
@@ -26,9 +27,9 @@ const { profile, hero } = getPortfolioData(lang);
         </h1>
       </div>
 
-      <div class="mt-4 flex flex-wrap items-center gap-3">
-        <p class="text-base font-bold text-slate-800 sm:text-lg dark:text-slate-100">
-          {profile.role}
+      <div class="mt-4 flex flex-wrap items-center gap-3" data-animate="rise" style="--sl-delay: 100ms">
+        <p class="min-w-[17rem] text-base font-bold text-slate-800 sm:text-lg dark:text-slate-100">
+          <Typewriter words={[...hero.roles]} />
         </p>
         <span class="inline-flex items-center gap-1.5 rounded-md border border-lena/35 bg-lena/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-lena dark:border-lena-soft/35 dark:bg-lena/15 dark:text-lena-soft">
           <svg class="h-3 w-4 shrink-0 rounded-[2px]" viewBox="0 0 24 16" aria-hidden="true">
@@ -41,19 +42,22 @@ const { profile, hero } = getPortfolioData(lang);
         </span>
       </div>
 
-      <p class="mt-4 max-w-lg text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+      <p data-animate="rise" style="--sl-delay: 200ms" class="mt-4 max-w-lg text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
         {hero.pitch}
       </p>
 
-      <div class="mt-7 flex flex-wrap items-center gap-3">
+      <div class="mt-7 flex flex-wrap items-center gap-3" data-animate="rise" style="--sl-delay: 300ms">
         <Button
           href="#proyectos"
+          data-hover="shine"
+          data-press="squish"
           class="bg-slate-900 px-6 py-2.5 text-xs font-semibold tracking-wider text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
         >
           {hero.ctaProjects}
         </Button>
         <Button
           href={`mailto:${profile.email}`}
+          data-press="squish"
           class="border border-slate-900 bg-white/90 px-6 py-2.5 text-xs font-semibold tracking-wider text-slate-900 transition-all hover:-translate-y-0.5 hover:bg-slate-900 hover:text-white dark:border-slate-300 dark:bg-transparent dark:text-slate-100 dark:hover:bg-white dark:hover:text-slate-900"
         >
           {hero.ctaContact}
@@ -69,7 +73,7 @@ const { profile, hero } = getPortfolioData(lang);
         </div>
       </div>
 
-      <div class="mt-5 flex flex-wrap items-center gap-2.5">
+      <div class="mt-5 flex flex-wrap items-center gap-2.5" data-animate="rise" style="--sl-delay: 400ms">
         {
           profile.socials.map((social) => (
             <a
@@ -86,7 +90,7 @@ const { profile, hero } = getPortfolioData(lang);
       </div>
     </div>
 
-    <div class="relative flex justify-center lg:col-span-6 lg:justify-end">
+    <div class="relative flex justify-center lg:col-span-6 lg:justify-end" data-animate="right" style="--sl-distance: 48px; --sl-duration: 0.9s">
       <img
         src="/vladilena-milize.png"
         alt={hero.imageAlt}

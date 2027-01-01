@@ -1,0 +1,63 @@
+/* Movimiento propio del sitio, sobre las piezas de Sillar UI. Solo transform, opacity y el brillo del puntero. */
+
+/* Brillo que sigue al puntero dentro de cada tarjeta de proyecto. */
+@media (hover: hover) {
+  [data-project-card]:hover {
+    background-image: radial-gradient(
+      20rem circle at var(--sl-mx, 50%) var(--sl-my, 50%),
+      color-mix(in oklab, var(--sl-color-accent) 13%, transparent),
+      transparent 70%
+    );
+  }
+}
+
+/* Motivo del sitio: una hilera de sillares bajo cada título, que se traza al entrar. */
+.motif::after {
+  content: "";
+  display: block;
+  width: 6rem;
+  height: 6px;
+  margin-top: 0.6rem;
+  background: repeating-linear-gradient(90deg, var(--sl-color-accent) 0 18px, transparent 18px 22px);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .motif::after {
+      animation: motif-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+}
+
+@keyframes motif-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-animate],
+  .sl-marquee > div,
+  .sl-typewriter::after {
+    animation: none !important;
+  }
+
+  .sl-marquee > div + div {
+    display: none;
+  }
+
+  .sl-marquee {
+    flex-wrap: wrap;
+    mask-image: none;
+    white-space: normal;
+  }
+
+  .sl-marquee > div {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+}

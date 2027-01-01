@@ -439,6 +439,7 @@ export const portfolioConfig = {
       },
       hero: {
         locationBadge: 'MÉXICO',
+        roles: ['Full Stack Developer', 'APIs y tiempo real', 'Automatización'],
         pitch:
           'Desarrollo plataformas web, APIs robustas y escalables, y soluciones en tiempo real con WebSockets. Trabajo con JavaScript, TypeScript, PHP y Go.',
         ctaProjects: 'VER PROYECTOS',
@@ -584,6 +585,7 @@ export const portfolioConfig = {
       },
       hero: {
         locationBadge: 'MEXICO',
+        roles: ['Full Stack Developer', 'APIs and real time', 'Automation'],
         pitch:
           'I build web platforms, robust and scalable APIs, and real-time solutions with WebSockets. I work with JavaScript, TypeScript, PHP, and Go.',
         ctaProjects: 'VIEW PROJECTS',

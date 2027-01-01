@@ -1,0 +1,27 @@
+---
+import Marquee from '@sillarui/astro/Marquee.astro';
+import BrandIcon from './BrandIcon.astro';
+
+interface Props {
+  items: readonly string[];
+}
+
+const { items } = Astro.props;
+---
+
+<!-- Adorno: el stack completo se lee en la sección de experiencia. -->
+<div
+  aria-hidden="true"
+  class="border-b-2 border-slate-300/80 bg-white/90 py-4 font-mono text-sm font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-950/90 dark:text-slate-300"
+>
+  <Marquee seconds={60}>
+    {
+      items.map((item) => (
+        <span class="inline-flex items-center gap-2">
+          <BrandIcon name={item} class="h-4 w-4 shrink-0" />
+          <span>{item}</span>
+        </span>
+      ))
+    }
+  </Marquee>
+</div>

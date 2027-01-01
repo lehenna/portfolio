@@ -7,9 +7,12 @@
 @import "@sillarui/styles/parts/base.css";
 @import "@sillarui/styles/parts/actions.css";
 @import "@sillarui/styles/parts/effects.css";
+@import "@sillarui/styles/parts/feedback.css";
+@import "@sillarui/styles/parts/motion.css";
 @import "./sillar-theme.css";
 @import "./seasonal-atmosphere.css";
 @import "./projects.css";
+@import "./motion.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {

@@ -1,5 +1,6 @@
 ---
 import Button from '@sillarui/astro/Button.astro';
+import CountUp from '@sillarui/astro/CountUp.astro';
 import { getPortfolioData, type Lang } from '../data/portfolio';
 import BrandIcon from './BrandIcon.astro';
 
@@ -9,6 +10,12 @@ interface Props {
 
 const { lang = 'es' } = Astro.props;
 const { profile, dossier } = getPortfolioData(lang);
+
+// Las métricas que empiezan por un número cuentan hasta él; las demás se muestran tal cual.
+const metrics = dossier.metrics.map(({ value, label }) => {
+  const [, digits, suffix = ''] = value.match(/^(\d+)(\D*)$/) ?? [];
+  return { value, label, to: digits ? Number(digits) : undefined, suffix };
+});
 ---
 
 <section id="experiencia" class="sl-reveal border-b-2 border-slate-300/80 dark:border-slate-800" data-sl="reveal">
@@ -83,13 +90,15 @@ const { profile, dossier } = getPortfolioData(lang);
           <!-- Metrics -->
           <div class="grid grid-cols-3 gap-3">
             {
-              dossier.metrics.map((metric, idx) => (
+              metrics.map((metric, idx) => (
                 <div
                   data-sl="reveal"
                   style={`--sl-delay: ${idx * 80}ms`}
                   class="sl-reveal rounded-xl bg-steel px-3 py-4 text-center text-white shadow-2xs dark:bg-slate-800 dark:ring-1 dark:ring-slate-700"
                 >
-                  <p class="text-2xl font-extrabold tracking-tight sm:text-3xl">{metric.value}</p>
+                  <p class="text-2xl font-extrabold tracking-tight sm:text-3xl">
+                    {metric.to === undefined ? metric.value : <CountUp to={metric.to} suffix={metric.suffix} />}
+                  </p>
                   <p class="mt-1 font-mono text-[10px] font-medium tracking-widest text-white/85 dark:text-slate-300">
                     {metric.label}
                   </p>
@@ -210,7 +219,7 @@ const { profile, dossier } = getPortfolioData(lang);
         <div class="flex flex-wrap gap-2">
           {
             profile.skills.map((skill) => (
-              <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:border-lena hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-lena-soft dark:hover:text-white">
+              <span data-hover="lift" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:border-lena hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-lena-soft dark:hover:text-white">
                 <BrandIcon name={skill} class="h-3.5 w-3.5 shrink-0" />
                 <span>{skill}</span>
               </span>
