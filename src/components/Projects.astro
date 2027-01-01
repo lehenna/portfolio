@@ -4,6 +4,7 @@ import { portfolioConfig } from '../data/config';
 import { getPortfolioData, localizeProject, type Lang } from '../data/portfolio';
 import ProjectCard from './ProjectCard.astro';
 import TechTag from './TechTag.astro';
+import ProjectFile from './ProjectFile.astro';
 
 interface Props {
   lang?: Lang;
@@ -41,6 +42,7 @@ const modalPayload = JSON.stringify({
     imageLabel: labels.imageLabel,
     thumbnailLabel: labels.thumbnailLabel,
     highlights: labels.highlightsLabel,
+    file: labels.fileLabel,
     links: labels.linksLabel,
     viewCode: labels.viewCode,
     viewProject: labels.viewProject,
@@ -197,6 +199,13 @@ const modalPayload = JSON.stringify({
 
           <p id="project-modal-description" class="mt-5 text-base leading-relaxed text-slate-600 dark:text-slate-300"></p>
 
+          {
+            localized.map(
+              (project) =>
+                project.story && <ProjectFile story={project.story} labels={labels} data-modal-story={project.id} />,
+            )
+          }
+
           <div class="mt-6">
             <p class="font-mono text-[11px] font-semibold tracking-wider text-slate-400 dark:text-slate-500">{labels.highlightsLabel.toUpperCase()}</p>
             <ul id="project-modal-highlights" class="mt-3 space-y-2.5 text-sm text-slate-700 dark:text-slate-300"></ul>
@@ -253,6 +262,7 @@ const modalPayload = JSON.stringify({
       imageLabel: string;
       thumbnailLabel: string;
       highlights: string;
+      file: string;
       links: string;
       viewCode: string;
       viewProject: string;
@@ -356,7 +366,7 @@ const modalPayload = JSON.stringify({
       currentProject = project;
       currentIndex = 0;
       titleEl.textContent = project.title;
-      metaEl.textContent = `${project.number} // ${project.category.toUpperCase()}`;
+      metaEl.textContent = `${labels.file} ${project.number} // ${project.category.toUpperCase()}`;
       descEl.textContent = project.description;
       statusTextEl.textContent = project.status;
       yearEl.textContent = project.year;
@@ -375,6 +385,10 @@ const modalPayload = JSON.stringify({
       tagsEl.querySelectorAll<HTMLElement>('[data-modal-tags]').forEach((el) => {
         const show = el.dataset.modalTags === project.id;
         el.style.display = show ? 'inline-flex' : 'none';
+      });
+
+      document.querySelectorAll<HTMLElement>('[data-modal-story]').forEach((el) => {
+        el.hidden = el.dataset.modalStory !== project.id;
       });
 
       linksEl.innerHTML = '';
