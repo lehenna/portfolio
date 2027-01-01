@@ -164,13 +164,14 @@ export const portfolioConfig = {
       status: 'Producción',
       tags: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Redis', 'Tauri'],
       image: '/osutourney-home.jpg',
-      imageAlt: 'Panel web de OsuTourney con landing, ajustes de edición, mappools, bracket y comandos',
+      imageAlt: 'Portada de OsuTourney y su portal de torneo con bracket, mappools, partidas y equipos',
       gallery: [
         '/osutourney-home.jpg',
-        '/osutourney-bracket.png',
+        '/osutourney-portal.jpg',
+        '/osutourney-bracket.jpg',
         '/osutourney-mappools.jpg',
-        '/osutourney-settings.png',
-        '/osutourney-commands.jpg',
+        '/osutourney-matches.jpg',
+        '/osutourney-teams.jpg',
       ],
       highlights: [
         'Del registro al bracket en minutos: reglas, fechas y seedings en un mismo flujo',
@@ -179,6 +180,7 @@ export const portfolioConfig = {
         'API, tiempo real y trabajos en segundo plano como procesos separados',
       ],
       en: {
+        imageAlt: 'OsuTourney home page and tournament portal with bracket, mappools, matches and teams',
         title: 'OSUTOURNEY',
         description:
           'Platform to automate, organize, and manage osu! tournaments: replaces scattered spreadsheets with a single hub for sign-ups, screening, mappools, draft, brackets, refereeing, and a public portal for every edition.',
