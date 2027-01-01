@@ -1,0 +1,52 @@
+/* Fila de proyectos: desplazamiento nativo y, con data-pinned, sección fija (ver scroller.ts). */
+.projects-viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1rem;
+  scrollbar-width: none;
+}
+
+.projects-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.hint-pinned,
+[data-pinned] .hint-native {
+  display: none;
+}
+
+[data-pinned] .hint-pinned {
+  display: inline;
+}
+
+[data-pinned] #projects-sticky {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  justify-content: center;
+  overflow: hidden;
+}
+
+[data-pinned] .projects-viewport {
+  overflow: visible;
+  cursor: grab;
+}
+
+[data-pinned] .projects-viewport[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
+}
+
+@media (min-width: 640px) {
+  .projects-viewport {
+    scroll-padding-inline: 1.5rem;
+  }
+}
+
+/* El ajuste debe respetar el mismo margen que centra la fila. */
+@media (min-width: 1024px) {
+  .projects-viewport {
+    scroll-padding-inline: max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem));
+  }
+}
