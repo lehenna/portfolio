@@ -55,7 +55,7 @@ const modalPayload = JSON.stringify({
   <div id="projects-scroll-stage" class="relative">
     <div
       id="projects-sticky"
-      class="sticky top-0 flex min-h-screen flex-col justify-center overflow-hidden py-16 lg:py-20"
+      class="flex flex-col py-16 lg:py-20"
     >
       <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <div class="sl-reveal flex flex-wrap items-end justify-between gap-4" data-sl="reveal">
@@ -84,8 +84,9 @@ const modalPayload = JSON.stringify({
           </div>
         </div>
 
-        <div class="mt-5 flex items-center justify-between gap-4 font-mono text-[11px] text-slate-400 motion-reduce:hidden dark:text-slate-500">
-          <span>{labels.desktopHint}</span>
+        <div class="mt-5 flex items-center justify-between gap-4 font-mono text-[11px] text-slate-400 dark:text-slate-500">
+          <span class="hint-pinned">{labels.desktopHint}</span>
+          <span class="hint-native">{labels.mobileHint}</span>
           <div class="h-1 w-28 overflow-hidden rounded-full bg-slate-200 sm:w-40 dark:bg-slate-800">
             <div
               id="projects-progress-bar"
@@ -95,7 +96,7 @@ const modalPayload = JSON.stringify({
         </div>
       </div>
 
-      <div class="mt-8 w-full overflow-visible motion-reduce:overflow-x-auto motion-reduce:pb-3">
+      <div id="projects-viewport" class="projects-viewport mt-8 w-full">
         <div
           id="projects-track"
           class="flex w-max items-stretch gap-5 px-4 will-change-transform sm:gap-7 sm:px-6 lg:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]"
@@ -223,6 +224,8 @@ const modalPayload = JSON.stringify({
 </section>
 
 <script>
+  import { initProjectsScroller } from '../lib/projects/scroller';
+
   type ProjectModalItem = {
     id: string;
     number: string;
@@ -252,109 +255,6 @@ const modalPayload = JSON.stringify({
       viewCode: string;
       viewProject: string;
     };
-  };
-
-  const initProjectsHorizontalScroll = () => {
-    const stage = document.getElementById('projects-scroll-stage');
-    const track = document.getElementById('projects-track');
-    const progressBar = document.getElementById('projects-progress-bar');
-    const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'));
-
-    if (!stage || !track) return;
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let maxTranslate = 0;
-
-    const recalcStage = () => {
-      if (reducedMotion.matches) {
-        stage.style.height = '';
-        track.style.transform = '';
-        if (progressBar) progressBar.style.transform = '';
-        return;
-      }
-
-      const overflow = Math.max(track.scrollWidth - window.innerWidth, 0);
-      maxTranslate = overflow;
-      stage.style.height = overflow > 0 ? `${window.innerHeight + overflow}px` : '';
-      syncScroll();
-    };
-
-    const syncScroll = () => {
-      if (reducedMotion.matches) return;
-
-      // Si la fila ya cabe, se quita el desplazamiento que quedara de antes.
-      if (maxTranslate <= 0) {
-        track.style.transform = '';
-        if (progressBar) progressBar.style.transform = '';
-        return;
-      }
-
-      const rect = stage.getBoundingClientRect();
-      const scrollable = stage.offsetHeight - window.innerHeight;
-      if (scrollable <= 0) return;
-
-      const progress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
-      track.style.transform = `translate3d(${-progress * maxTranslate}px, 0, 0)`;
-
-      if (progressBar) {
-        progressBar.style.transform = `scaleX(${progress})`;
-      }
-    };
-
-    const setActiveFilter = (selectedBtn: HTMLButtonElement) => {
-      const selected = selectedBtn.dataset.filter ?? '';
-      const isAll = selectedBtn.dataset.all === 'true';
-
-      // Sillar alterna el chip pulsado; aquí solo uno puede quedar activo.
-      for (const btn of filterButtons) {
-        btn.setAttribute('aria-pressed', String(btn === selectedBtn));
-      }
-
-      for (const card of cards) {
-        const match = isAll || card.dataset.category === selected;
-        card.classList.toggle('hidden', !match);
-      }
-
-      // Con menos tarjetas la sección encoge: se vuelve a su inicio para no quedar fuera.
-      requestAnimationFrame(() => {
-        recalcStage();
-        if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ behavior: 'instant' });
-      });
-    };
-
-    // Al tabular hasta una tarjeta fuera de la vista, la página baja hasta mostrarla.
-    const revealFocused = (event: FocusEvent) => {
-      if (reducedMotion.matches || maxTranslate <= 0) return;
-
-      const target = event.target as HTMLElement;
-      if (!target.matches(':focus-visible')) return;
-
-      const card = target.closest<HTMLElement>('[data-project-card]');
-      if (!card) return;
-
-      const { left, right } = card.getBoundingClientRect();
-      if (left >= 0 && right <= window.innerWidth) return;
-
-      // El navegador mueve la sección al enfocar; solo debe desplazarse la página.
-      const sticky = document.getElementById('projects-sticky');
-      if (sticky) sticky.scrollLeft = 0;
-
-      const offset = card.offsetLeft - (cards.find((item) => !item.classList.contains('hidden'))?.offsetLeft ?? 0);
-      const progress = Math.min(offset / maxTranslate, 1);
-      const top = window.scrollY + stage.getBoundingClientRect().top;
-      window.scrollTo({ top: top + progress * (stage.offsetHeight - window.innerHeight), behavior: 'instant' });
-    };
-
-    track.addEventListener('focusin', revealFocused);
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('sl-change', () => setActiveFilter(btn));
-    });
-
-    window.addEventListener('scroll', syncScroll, { passive: true });
-    window.addEventListener('resize', recalcStage, { passive: true });
-    recalcStage();
   };
 
   const initProjectModal = () => {
@@ -563,6 +463,6 @@ const modalPayload = JSON.stringify({
     });
   };
 
-  initProjectsHorizontalScroll();
+  initProjectsScroller();
   initProjectModal();
 </script>

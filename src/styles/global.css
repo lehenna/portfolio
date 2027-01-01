@@ -9,6 +9,7 @@
 @import "@sillarui/styles/parts/effects.css";
 @import "./sillar-theme.css";
 @import "./seasonal-atmosphere.css";
+@import "./projects.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
