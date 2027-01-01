@@ -270,7 +270,7 @@ export const portfolioConfig = {
       layout: 'compact',
       year: '2026',
       status: 'Open Source',
-      tags: ['Astro', 'Tailwind CSS', 'TypeScript', 'Docker Swarm', 'Nginx'],
+      tags: ['Astro', 'Tailwind CSS', 'TypeScript'],
       image: '/portfolio-home.jpg',
       imageAlt: 'Portada del portfolio de Lehenna',
       highlights: [

@@ -76,8 +76,8 @@ página los scripts de todos los componentes.
 
 ## Despliegue
 
-Un push a `main` publica en producción (Docker Swarm detrás de Nginx Proxy Manager). Configuración,
-secretos y rollback: [`docs/deploy.md`](./docs/deploy.md).
+Un push a `main` publica el sitio en GitHub Pages ([lehenna.com](https://lehenna.com)). Ajustes, DNS y
+rollback: [`docs/deploy.md`](./docs/deploy.md).
 
 ---
 

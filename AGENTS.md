@@ -46,7 +46,7 @@ Follow Sillar's [UI rules](https://github.com/lehenna/sillar/blob/main/docs/ui-r
 - One logical change per commit, and a clean history: fold fixups in before they reach `main`.
 - A new version is committed as `chore(release): new version <version>`.
 - No `Co-Authored-By` lines and no session or tool links. Author and committer are the owner.
-- Work happens on a branch. **A push to `main` deploys to production** ([docs/deploy.md](docs/deploy.md)): no merge, push or tag without the owner asking.
+- Work happens on a branch. **A push to `main` publishes the site** on GitHub Pages ([docs/deploy.md](docs/deploy.md)): no merge, push or tag without the owner asking.
 - Never ask for secrets in a chat, print them or commit them.
 
 ## Before committing
