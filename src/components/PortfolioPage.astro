@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from './Navbar.astro';
 import Hero from './Hero.astro';
+import TechMarquee from './TechMarquee.astro';
 import Bio from './Bio.astro';
 import Dossier from './Dossier.astro';
 import Projects from './Projects.astro';
@@ -22,6 +23,7 @@ const { profile } = getPortfolioData(lang);
 
   <main>
     <Hero lang={lang} />
+    <TechMarquee items={profile.skills} />
     <Bio lang={lang} />
     <Dossier lang={lang} />
     <Projects lang={lang} />

@@ -63,7 +63,7 @@ const modalPayload = JSON.stringify({
             <span class="font-mono text-xs font-semibold tracking-widest text-lena dark:text-lena-soft">
               {labels.code}
             </span>
-            <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+            <h2 class="motif mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
               {labels.title}
             </h2>
           </div>
@@ -115,6 +115,8 @@ const modalPayload = JSON.stringify({
     <div id="project-modal-backdrop" class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm"></div>
     <div
       role="dialog"
+      data-animate="zoom"
+      style="--sl-scale: 0.96; --sl-duration: 0.25s"
       aria-modal="true"
       aria-labelledby="project-modal-title"
       class="relative z-10 mx-auto mt-6 mb-6 max-h-[calc(100vh-3rem)] w-full max-w-6xl flex flex-col overflow-y-auto rounded-2xl border border-slate-300 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:mt-10 sm:mb-10"
