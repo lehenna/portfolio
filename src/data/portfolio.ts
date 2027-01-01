@@ -5,10 +5,9 @@ import {
   type Lang,
   type MetricItem,
   type ProjectItem,
-  type TestimonialItem,
 } from './config';
 
-export type { CertificationItem, ExperienceItem, Lang, MetricItem, ProjectItem, TestimonialItem };
+export type { CertificationItem, ExperienceItem, Lang, MetricItem, ProjectItem };
 
 /** El proyecto con sus textos en el idioma pedido; lo que no se traduce queda igual. */
 export function localizeProject(project: ProjectItem, lang: Lang): ProjectItem {

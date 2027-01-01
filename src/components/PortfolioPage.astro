@@ -7,7 +7,6 @@ import Bio from './Bio.astro';
 import OffRecord from './OffRecord.astro';
 import Dossier from './Dossier.astro';
 import Projects from './Projects.astro';
-import Testimonials from './Testimonials.astro';
 import BrandIcon from './BrandIcon.astro';
 import { getPortfolioData, type Lang } from '../data/portfolio';
 
@@ -29,7 +28,6 @@ const { profile } = getPortfolioData(lang);
     <OffRecord lang={lang} />
     <Dossier lang={lang} />
     <Projects lang={lang} />
-    <Testimonials lang={lang} />
   </main>
 
   <footer class="bg-white dark:bg-slate-950">
