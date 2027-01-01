@@ -44,7 +44,7 @@ const pages = { es: absolute('/'), en: absolute('/en/') };
     <meta property="og:image" content={absolute('/portfolio-cover.jpg')} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Pasa la elección guardada en localStorage a la cookie que lee Sillar UI, una sola vez. -->
+    <!-- Moves the choice saved in localStorage to the cookie Sillar UI reads, once. -->
     <script is:inline>
       (() => {
         try {
@@ -54,12 +54,13 @@ const pages = { es: absolute('/'), en: absolute('/en/') };
             document.cookie = `prefs=theme.${stored}; Path=/; Max-Age=31536000; SameSite=Lax`;
           }
           localStorage.removeItem('theme');
-        } catch {
-          // Almacenamiento bloqueado: se sigue el tema del sistema.
+        } catch (error) {
+          // Blocked storage: the system theme applies.
+          console.warn('Saved theme not migrated', error);
         }
       })();
     </script>
-    <!-- Pone el tema antes del primer pintado. -->
+    <!-- Sets the theme and preferences before the first paint. -->
     <ThemeScript />
   </head>
   <body class="bg-grid text-slate-900 antialiased transition-colors duration-200 selection:bg-slate-900 selection:text-white dark:text-slate-100 dark:selection:bg-white dark:selection:text-slate-900">
@@ -75,11 +76,12 @@ const pages = { es: absolute('/'), en: absolute('/en/') };
     <CustomCursor />
 
     <script>
+      // Keeps Sillar UI defaults: sounds (medium volume) and ripple on.
       import '@sillarui/core/auto';
-      import { configureFeedback } from '@sillarui/core/feedback';
+      import { redirectLegacyAnchor } from '../lib/legacy-anchors';
 
-      // El sitio es silencioso: sin los sonidos ni el ripple que Sillar UI trae encendidos.
-      configureFeedback({ sounds: false, ripple: false });
+      redirectLegacyAnchor();
+      window.addEventListener('hashchange', redirectLegacyAnchor);
     </script>
   </body>
 </html>

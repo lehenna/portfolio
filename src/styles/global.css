@@ -1,13 +1,14 @@
-/* Orden de capas: las utilidades de Tailwind ganan sobre Sillar UI. */
+/* Layer order: Tailwind utilities win over Sillar UI. */
 @layer theme, base, sillarui, components, utilities;
 
 @import "tailwindcss";
-/* Solo las partes de Sillar UI que usa el sitio. */
+/* Only the Sillar UI parts the site uses. */
 @import "@sillarui/tokens/tokens.css";
 @import "@sillarui/styles/parts/base.css";
 @import "@sillarui/styles/parts/actions.css";
 @import "@sillarui/styles/parts/effects.css";
 @import "@sillarui/styles/parts/feedback.css";
+@import "@sillarui/styles/parts/forms.css";
 @import "@sillarui/styles/parts/motion.css";
 @import "./sillar-theme.css";
 @import "./seasonal-atmosphere.css";
@@ -120,14 +121,13 @@ html.dark .text-outline {
   display: none;
 }
 
-/* Hide native cursor only when custom cursor is active on pointer:fine devices */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 }
 
-/* Con un proyecto abierto, el botón de volver arriba quedaría encima del diálogo. */
+/* With a project open, the back-to-top button would sit on top of the dialog. */
 body:has(#project-modal[aria-hidden="false"]) .sl-back-to-top {
   display: none;
 }

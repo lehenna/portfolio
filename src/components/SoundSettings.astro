@@ -1,0 +1,45 @@
+---
+import ChoiceItem from '@sillarui/astro/ChoiceItem.astro';
+import Icon from '@sillarui/astro/Icon.astro';
+import PopoverContent from '@sillarui/astro/PopoverContent.astro';
+import PopoverRoot from '@sillarui/astro/PopoverRoot.astro';
+import PopoverTrigger from '@sillarui/astro/PopoverTrigger.astro';
+import SegmentedRoot from '@sillarui/astro/SegmentedRoot.astro';
+import Switch from '@sillarui/astro/Switch.astro';
+import { getPortfolioData, type Lang } from '../data/portfolio';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const { ui } = getPortfolioData(lang);
+const volumes = [
+  { value: 'low', label: ui.volumeLow },
+  { value: 'medium', label: ui.volumeMedium },
+  { value: 'high', label: ui.volumeHigh },
+];
+---
+
+<!-- data-sl="preferences" and data-pref are Sillar UI's contract: it saves and applies the choice. -->
+<PopoverRoot>
+  <PopoverTrigger
+    target="sound-settings"
+    aria-label={ui.soundSettings}
+    class="h-8 w-8 border border-slate-300 bg-white px-0 text-slate-700 transition-colors hover:border-slate-900 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-white dark:hover:text-white"
+  >
+    <Icon name="volume" size={16} />
+  </PopoverTrigger>
+  <PopoverContent id="sound-settings" aria-label={ui.soundSettings}>
+    <div data-sl="preferences" class="flex flex-col items-start gap-3">
+      <Switch label={ui.sounds} data-pref="sound" value="on" data-off="off" checked />
+      <SegmentedRoot legend={ui.volume}>
+        {
+          volumes.map(({ value, label }) => (
+            <ChoiceItem name="volume" value={value} label={label} checked={value === 'medium'} data-pref="volume" />
+          ))
+        }
+      </SegmentedRoot>
+    </div>
+  </PopoverContent>
+</PopoverRoot>

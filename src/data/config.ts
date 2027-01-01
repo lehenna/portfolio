@@ -2,7 +2,7 @@ export type Lang = 'es' | 'en';
 
 export type ProjectLayout = 'featured' | 'split' | 'compact' | 'minimal';
 
-/** El expediente de un proyecto: por qué existe, qué costó y cómo se resolvió. */
+/** A project's case file: why it exists, what was hard and how it was solved. */
 export interface OffRecordItem {
   kind: 'rhythm' | 'books' | 'music' | 'character';
   label: string;
@@ -63,14 +63,15 @@ export interface CertificationItem {
   en?: {
     title?: string;
     issuer?: string;
+    year?: string;
   };
 }
 
 /**
- * Archivo central de configuración del portfolio.
- * Edita aquí textos, títulos, botones, redes sociales, experiencia,
- * certificaciones, proyectos, y tecnologías extra (en español e inglés).
- * Los `tags` de `projects` se fusionan automáticamente con `extraSkills` sin duplicados.
+ * Central configuration of the portfolio.
+ * Edit texts, titles, buttons, social links, experience, certifications,
+ * projects and extra technologies here (in Spanish and English).
+ * The `tags` of `projects` are merged with `extraSkills` without duplicates.
  */
 export const portfolioConfig = {
   profile: {
@@ -84,7 +85,7 @@ export const portfolioConfig = {
     ],
   },
 
-  // Tecnologías extra (se fusionan con los tags de projects.json)
+  // Extra technologies (merged with the project tags below)
   extraSkills: [
     'TypeScript',
     'JavaScript',
@@ -113,7 +114,7 @@ export const portfolioConfig = {
     'Git',
   ],
 
-  // Certificaciones y cursos
+  // Certifications and courses
   certifications: [
     {
       title: 'Scrum esencial',
@@ -122,6 +123,7 @@ export const portfolioConfig = {
       en: {
         title: 'Scrum Essentials',
         issuer: 'LinkedIn',
+        year: 'Apr 2025',
       },
     },
     {
@@ -131,6 +133,7 @@ export const portfolioConfig = {
       en: {
         title: 'Master Python: FastAPI',
         issuer: 'LinkedIn',
+        year: 'Apr 2025',
       },
     },
     {
@@ -140,17 +143,24 @@ export const portfolioConfig = {
       en: {
         title: 'Python Essentials',
         issuer: 'LinkedIn',
+        year: 'Apr 2025',
       },
     },
     {
       title: 'System Administration and IT Infrastructure Services',
       issuer: 'Coursera',
       year: 'jun. 2026',
+      en: {
+        year: 'Jun 2026',
+      },
     },
     {
       title: 'Trees and Graphs: Basics',
       issuer: 'University of Colorado Boulder · Coursera',
       year: 'jun. 2026',
+      en: {
+        year: 'Jun 2026',
+      },
     },
     {
       title: 'Desarrollo de Aplicaciones Mobile Multiplataforma con Nativescript, Angular y Redux',
@@ -159,11 +169,12 @@ export const portfolioConfig = {
       en: {
         title: 'Multiplatform Mobile App Development with NativeScript, Angular & Redux',
         issuer: 'Universidad Austral · Coursera',
+        year: 'Sep 2026',
       },
     },
   ] as CertificationItem[],
 
-  // Proyectos (layouts disponibles: 'featured' | 'split' | 'compact' | 'minimal')
+  // Projects (available layouts: 'featured' | 'split' | 'compact' | 'minimal')
   projects: [
     {
       id: 'osutourney',
@@ -540,7 +551,7 @@ export const portfolioConfig = {
     },
   ] as ProjectItem[],
 
-  // Textos, títulos, botones y contenido por idioma
+  // Texts, titles, buttons and content per language
   content: {
     es: {
       meta: {
@@ -549,16 +560,22 @@ export const portfolioConfig = {
           'Alexis «Lehenna» González, desarrollador Full Stack en México: por qué hice cada proyecto, qué me costó y cómo lo resolví.',
       },
       nav: [
-        { label: 'INICIO', href: '#inicio' },
-        { label: 'BIOGRAFÍA', href: '#biografia' },
-        { label: 'EXPERIENCIA', href: '#experiencia' },
-        { label: 'PROYECTOS', href: '#proyectos' },
+        { label: 'INICIO', href: '#home' },
+        { label: 'BIOGRAFÍA', href: '#bio' },
+        { label: 'EXPERIENCIA', href: '#experience' },
+        { label: 'PROYECTOS', href: '#projects' },
       ],
       ui: {
         mainNav: 'Navegación principal',
         mobileNav: 'Navegación móvil',
         openMenu: 'Abrir menú',
         toggleTheme: 'Cambiar tema claro u oscuro',
+        soundSettings: 'Ajustes de sonido',
+        sounds: 'Sonidos',
+        volume: 'Volumen',
+        volumeLow: 'Bajo',
+        volumeMedium: 'Medio',
+        volumeHigh: 'Alto',
         switchLang: 'Switch to English',
       },
       hero: {
@@ -612,6 +629,9 @@ export const portfolioConfig = {
         ctaYes: '[ SÍ ]',
         ctaNo: '[ NO ]',
         ctaNoMessage: 'Sin problema, sigo por aquí :)',
+        roleBadge: 'ROL: FULL STACK DEVELOPER',
+        itemsLabel: 'ELEMENTOS',
+        stackBadges: ['Activo', 'Tiempo real'],
         experience: [
           {
             period: '2025 – Actualidad',
@@ -679,16 +699,22 @@ export const portfolioConfig = {
           'Alexis “Lehenna” González, Full Stack developer in Mexico: why I built each project, what was hard and how I solved it.',
       },
       nav: [
-        { label: 'HOME', href: '#inicio' },
-        { label: 'BIO', href: '#biografia' },
-        { label: 'EXPERIENCE', href: '#experiencia' },
-        { label: 'PROJECTS', href: '#proyectos' },
+        { label: 'HOME', href: '#home' },
+        { label: 'BIO', href: '#bio' },
+        { label: 'EXPERIENCE', href: '#experience' },
+        { label: 'PROJECTS', href: '#projects' },
       ],
       ui: {
         mainNav: 'Main navigation',
         mobileNav: 'Mobile navigation',
         openMenu: 'Open menu',
         toggleTheme: 'Toggle light or dark theme',
+        soundSettings: 'Sound settings',
+        sounds: 'Sounds',
+        volume: 'Volume',
+        volumeLow: 'Low',
+        volumeMedium: 'Medium',
+        volumeHigh: 'High',
         switchLang: 'Cambiar a español',
       },
       hero: {
@@ -742,6 +768,9 @@ export const portfolioConfig = {
         ctaYes: '[ YES ]',
         ctaNo: '[ NO ]',
         ctaNoMessage: 'No worries, still around :)',
+        roleBadge: 'ROLE: FULL STACK DEVELOPER',
+        itemsLabel: 'ITEMS',
+        stackBadges: ['Active', 'Real-Time'],
         experience: [
           {
             period: '2025 – Present',
