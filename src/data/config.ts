@@ -59,19 +59,10 @@ export interface CertificationItem {
   };
 }
 
-export interface TestimonialItem {
-  id: string;
-  author: string;
-  role: string;
-  relation: string;
-  quote: string;
-  tag: string;
-}
-
 /**
  * Archivo central de configuración del portfolio.
  * Edita aquí textos, títulos, botones, redes sociales, experiencia,
- * certificaciones, proyectos, comentarios y tecnologías extra (en español e inglés).
+ * certificaciones, proyectos, y tecnologías extra (en español e inglés).
  * Los `tags` de `projects` se fusionan automáticamente con `extraSkills` sin duplicados.
  */
 export const portfolioConfig = {
@@ -555,7 +546,6 @@ export const portfolioConfig = {
         { label: 'BIOGRAFÍA', href: '#biografia' },
         { label: 'EXPERIENCIA', href: '#experiencia' },
         { label: 'PROYECTOS', href: '#proyectos' },
-        { label: 'COMENTARIOS', href: '#comentarios' },
       ],
       ui: {
         mainNav: 'Navegación principal',
@@ -671,40 +661,6 @@ export const portfolioConfig = {
         highlightsLabel: 'Puntos clave',
         linksLabel: 'Enlaces',
       },
-      testimonials: {
-        code: '04 / COMENTARIOS',
-        title: 'Lo que dicen con quienes he trabajado',
-        tag: 'FEEDBACK // VERIFIED NOTES',
-        items: [
-          {
-            id: 't-01',
-            author: 'Lorem Ipsum',
-            role: 'Dolor sit amet',
-            relation: 'Placeholder',
-            quote:
-              'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
-            tag: 'NOTA',
-          },
-          {
-            id: 't-02',
-            author: 'Lorem Ipsum',
-            role: 'Consectetur adipiscing',
-            relation: 'Placeholder',
-            quote:
-              'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
-            tag: 'NOTA',
-          },
-          {
-            id: 't-03',
-            author: 'Lorem Ipsum',
-            role: 'Sed do eiusmod',
-            relation: 'Placeholder',
-            quote:
-              'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam eaque ipsa quae ab illo inventore veritatis.',
-            tag: 'NOTA',
-          },
-        ] as TestimonialItem[],
-      },
       backToTop: 'Volver arriba',
     },
     en: {
@@ -718,7 +674,6 @@ export const portfolioConfig = {
         { label: 'BIO', href: '#biografia' },
         { label: 'EXPERIENCE', href: '#experiencia' },
         { label: 'PROJECTS', href: '#proyectos' },
-        { label: 'NOTES', href: '#comentarios' },
       ],
       ui: {
         mainNav: 'Main navigation',
@@ -833,40 +788,6 @@ export const portfolioConfig = {
         filterLabel: 'Filter projects',
         highlightsLabel: 'Highlights',
         linksLabel: 'Links',
-      },
-      testimonials: {
-        code: '04 / NOTES',
-        title: 'What people I worked with say',
-        tag: 'FEEDBACK // VERIFIED NOTES',
-        items: [
-          {
-            id: 't-01',
-            author: 'Lorem Ipsum',
-            role: 'Dolor sit amet',
-            relation: 'Placeholder',
-            quote:
-              'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
-            tag: 'NOTE',
-          },
-          {
-            id: 't-02',
-            author: 'Lorem Ipsum',
-            role: 'Consectetur adipiscing',
-            relation: 'Placeholder',
-            quote:
-              'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.',
-            tag: 'NOTE',
-          },
-          {
-            id: 't-03',
-            author: 'Lorem Ipsum',
-            role: 'Sed do eiusmod',
-            relation: 'Placeholder',
-            quote:
-              'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam eaque ipsa quae ab illo inventore veritatis.',
-            tag: 'NOTE',
-          },
-        ] as TestimonialItem[],
       },
       backToTop: 'Back to top',
     },
