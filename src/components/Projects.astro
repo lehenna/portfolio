@@ -51,7 +51,7 @@ const modalPayload = JSON.stringify({
 ---
 
 <section
-  id="proyectos"
+  id="projects"
   class="relative border-b-2 border-slate-300/80 bg-white/95 dark:border-slate-800 dark:bg-slate-950/95"
 >
   <div id="projects-scroll-stage" class="relative">
@@ -235,6 +235,7 @@ const modalPayload = JSON.stringify({
 </section>
 
 <script>
+  import { playSound } from '@sillarui/core';
   import { initProjectsScroller } from '../lib/projects/scroller';
 
   type ProjectModalItem = {
@@ -296,12 +297,8 @@ const modalPayload = JSON.stringify({
       !imageEl || !imageEmptyEl || !prevBtn || !nextBtn || !counterEl || !thumbsEl
     ) return;
 
-    let payload: ProjectModalPayload;
-    try {
-      payload = JSON.parse(dataEl.textContent || '{}') as ProjectModalPayload;
-    } catch {
-      return;
-    }
+    // Written by this component at build time: a parse failure is a bug and must surface.
+    const payload = JSON.parse(dataEl.textContent || '{}') as ProjectModalPayload;
 
     const projects = new Map((payload.projects || []).map((p) => [p.id, p]));
     const labels = payload.labels;
@@ -419,6 +416,7 @@ const modalPayload = JSON.stringify({
       modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
       closeBtn.focus({ preventScroll: true });
+      playSound('dialog-open');
     };
 
     const closeModal = () => {
@@ -427,6 +425,7 @@ const modalPayload = JSON.stringify({
       modal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
       if (lastFocused) lastFocused.focus({ preventScroll: true });
+      playSound('dialog-close');
     };
 
     document.addEventListener('click', (event) => {

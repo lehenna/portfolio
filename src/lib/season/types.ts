@@ -16,8 +16,6 @@ export type ParticleProfile = {
 };
 
 export type AtmosphereMeta = {
-  labelEs: string;
-  labelEn: string;
   particles: ParticleProfile;
   lights?: boolean;
 };

@@ -1,4 +1,4 @@
-/* Retrato del inicio (ver HeroPortrait.astro). */
+/* Home portrait (see HeroPortrait.astro). */
 .hero-file {
   position: relative;
   width: 100%;
@@ -6,7 +6,7 @@
   margin: 0;
 }
 
-/* La hoja empieza más abajo que el personaje, que asoma por arriba. */
+/* The sheet starts below the character, who peeks out above it. */
 .hero-file-sheet {
   position: absolute;
   inset: 14% 0 0;
@@ -20,7 +20,7 @@
   background-size: 24px 24px;
 }
 
-/* Marcas de encuadre, como en un plano. */
+/* Framing marks, like on a blueprint. */
 .hero-file-sheet::before,
 .hero-file-sheet::after {
   content: "";
@@ -64,7 +64,7 @@
   height: auto;
 }
 
-/* Copia en gris teñida con el acento; se desvanece para dejar ver los colores. */
+/* Grey copy tinted with the accent; it fades to reveal the colors. */
 .hero-file-tint {
   position: absolute;
   inset: 0;

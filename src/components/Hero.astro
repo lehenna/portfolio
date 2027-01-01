@@ -13,7 +13,7 @@ const { lang = 'es' } = Astro.props;
 const { profile, hero } = getPortfolioData(lang);
 ---
 
-<section id="inicio" class="relative overflow-hidden border-b-2 border-slate-300/80 dark:border-slate-800">
+<section id="home" class="relative overflow-hidden border-b-2 border-slate-300/80 dark:border-slate-800">
   <div class="mx-auto grid max-w-6xl grid-cols-1 items-end gap-4 px-4 pt-10 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:pt-12">
     <div class="relative z-10 pb-0 lg:col-span-6 lg:pb-20">
       <div class="relative select-none" data-animate="rise">
@@ -49,7 +49,7 @@ const { profile, hero } = getPortfolioData(lang);
 
       <div class="mt-7 flex flex-wrap items-center gap-3" data-animate="rise" style="--sl-delay: 300ms">
         <Button
-          href="#proyectos"
+          href="#projects"
           data-hover="shine"
           data-press="squish"
           class="bg-slate-900 px-6 py-2.5 text-xs font-semibold tracking-wider text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"

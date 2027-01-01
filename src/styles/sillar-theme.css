@@ -1,6 +1,6 @@
 /*
- * El tema del portfolio expresado en tokens de Sillar UI. Los tokens siguen a mi
- * paleta, no al revés.
+ * The portfolio theme expressed in Sillar UI tokens. The tokens follow my palette,
+ * not the other way around.
  */
 :root {
   --sl-color-bg: var(--color-paper);
@@ -33,8 +33,8 @@
 }
 
 /*
- * Aspecto de las piezas de Sillar UI. En la capa "components" ganan a Sillar UI y
- * siguen perdiendo frente a las utilidades de cada elemento.
+ * Look of the Sillar UI pieces. In the "components" layer they win over Sillar UI
+ * and still lose to each element's utilities.
  */
 @layer components {
   body {
@@ -49,14 +49,14 @@
     line-height: inherit;
   }
 
-  /* El realce de cada botón lo ponen sus utilidades: sin brillo ni encogido extra. */
+  /* Each button gets its highlight from its utilities: no extra glow or shrink. */
   .sl-button:is(:hover, :active),
   .sl-theme-toggle:is(:hover, :active) {
     filter: none;
     transform: none;
   }
 
-  /* Sin globo de ayuda: el botón ya tiene su nombre accesible. */
+  /* No tooltip bubble: the button already has its accessible name. */
   .sl-theme-toggle[data-tip]::after {
     content: none;
   }

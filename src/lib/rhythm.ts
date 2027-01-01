@@ -1,6 +1,6 @@
 /*
- * Minijuego de un solo círculo: el aro se cierra y hay que pulsar cuando toca el
- * borde. Sin pulsaciones se detiene solo tras unas vueltas.
+ * One-circle minigame: the ring closes in and you press when it touches the edge.
+ * Without presses it stops on its own after a few rounds.
  */
 const BEAT_MS = 900;
 const BEATS = 4;
@@ -36,7 +36,7 @@ export function initRhythm(root: HTMLElement) {
   };
 
   const hit = () => {
-    // Sin movimiento no hay ritmo que seguir: cada pulsación cuenta.
+    // With reduced motion there is no rhythm to follow: every press counts.
     if (calm.matches) return show(root.dataset.great ?? '', streak + 1);
     if (beat?.playState !== 'running') return start();
 
@@ -48,7 +48,7 @@ export function initRhythm(root: HTMLElement) {
     show(root.dataset.miss ?? '', 0);
   };
 
-  // pointerdown responde en el momento del toque; el clic queda para el teclado.
+  // pointerdown answers at the moment of the tap; click is left for the keyboard.
   button.addEventListener('pointerdown', hit);
   button.addEventListener('click', (event) => {
     if (event.detail === 0) hit();

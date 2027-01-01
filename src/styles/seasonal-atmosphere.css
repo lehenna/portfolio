@@ -386,7 +386,7 @@
     display: none;
   }
 
-  /* —— Primavera —— */
+  /* —— Spring —— */
   .seasonal-atmosphere[data-atmosphere='spring'] .seasonal-tint {
     background:
       radial-gradient(ellipse 75% 55% at 12% 0%, rgba(255, 162, 199, 0.38), transparent 62%),
@@ -425,7 +425,7 @@
     animation-name: sakura-fall;
   }
 
-  /* —— Verano —— */
+  /* —— Summer —— */
   .seasonal-atmosphere[data-atmosphere='summer'] .seasonal-tint {
     background:
       radial-gradient(ellipse 85% 60% at 88% -8%, rgba(251, 191, 36, 0.36), transparent 58%),
@@ -475,7 +475,7 @@
     animation-name: mote-drift;
   }
 
-  /* —— Otoño —— */
+  /* —— Autumn —— */
   .seasonal-atmosphere[data-atmosphere='autumn'] .seasonal-tint {
     background:
       radial-gradient(ellipse 70% 50% at 18% 0%, rgba(251, 146, 60, 0.3), transparent 58%),
@@ -554,7 +554,7 @@
     opacity: 0.45;
   }
 
-  /* —— Navidad —— */
+  /* —— Christmas —— */
   .seasonal-atmosphere[data-atmosphere='christmas'] .seasonal-tint {
     background:
       radial-gradient(ellipse 65% 45% at 12% 0%, rgba(220, 38, 38, 0.18), transparent 55%),
@@ -577,7 +577,7 @@
     display: block;
   }
 
-  /* Luces solo cerca de los árboles / laterales, nunca sobre el navbar */
+  /* Lights only near the trees and sides, never over the navbar */
   .seasonal-atmosphere[data-atmosphere='christmas'] .seasonal-light {
     position: absolute;
     top: var(--y, 70%);
@@ -593,7 +593,7 @@
     opacity: 0.85;
   }
 
-  /* Nieve tema claro: copos slate oscuros (contraste real sobre paper) */
+  /* Light theme snow: dark slate flakes (real contrast on paper) */
   .seasonal-atmosphere[data-atmosphere='christmas'] .seasonal-particle,
   .seasonal-atmosphere[data-atmosphere='winter'] .seasonal-particle {
     border-radius: 9999px;
@@ -626,7 +626,7 @@
     filter: none;
   }
 
-  /* —— Invierno —— */
+  /* —— Winter —— */
   .seasonal-atmosphere[data-atmosphere='winter'] .seasonal-tint {
     background:
       radial-gradient(ellipse 75% 50% at 50% 0%, rgba(147, 197, 253, 0.35), transparent 58%),

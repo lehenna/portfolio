@@ -1,4 +1,4 @@
-/* Sección personal: un mosaico donde cada gusto tiene su propio dibujo. */
+/* Personal section: a mosaic where each taste has its own drawing. */
 .off-grid {
   display: grid;
   gap: 1rem;
@@ -113,7 +113,7 @@
   transform-origin: bottom;
 }
 
-/* Suena solo mientras el puntero está encima. */
+/* Plays only while the pointer is over it. */
 .off-card:hover .equalizer i {
   animation: equalize 0.7s ease-in-out var(--beat) infinite alternate;
 }

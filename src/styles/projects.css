@@ -1,4 +1,4 @@
-/* Fila de proyectos: desplazamiento nativo y, con data-pinned, sección fija (ver scroller.ts). */
+/* Project row: native scrolling and, with data-pinned, a pinned section (see scroller.ts). */
 .projects-viewport {
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -44,7 +44,7 @@
   }
 }
 
-/* El ajuste debe respetar el mismo margen que centra la fila. */
+/* Snapping must respect the same margin that centers the row. */
 @media (min-width: 1024px) {
   .projects-viewport {
     scroll-padding-inline: max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem));

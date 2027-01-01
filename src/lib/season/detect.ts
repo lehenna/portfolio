@@ -6,12 +6,12 @@ export function isAtmosphereId(value: string | null | undefined): value is Atmos
   return ATMOSPHERE_IDS.includes(value as AtmosphereId);
 }
 
-/** Las fechas de cada atmósfera son las reglas por omisión de Sillar UI. */
+/** Each atmosphere's dates are Sillar UI's default rules. */
 export function detectAtmosphere(date: Date = new Date()): AtmosphereId {
   return (detectSeason(date) as AtmosphereId | undefined) ?? 'winter';
 }
 
-/** Override: `?atmosphere=` o `localStorage.atmosphere-override`. */
+/** Override: `?atmosphere=` or `localStorage.atmosphere-override`. */
 export function resolveAtmosphere(date: Date = new Date()): AtmosphereId {
   if (typeof window === 'undefined') return detectAtmosphere(date);
 

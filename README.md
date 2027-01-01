@@ -3,90 +3,91 @@
 ```text
 STATUS  // personal portfolio
 STACK   // Astro · TypeScript · Tailwind · Sillar UI
-FOCUS   // código simple, sistemas que aguantan
-ORIGIN  // México
+FOCUS   // simple code, systems that hold up
+ORIGIN  // Mexico
 ```
 
-Portfolio de **Alexis González** — Full Stack Developer.
+Portfolio of **Alexis González** — Full Stack Developer.
 
-Diseño limpio, tipado estricto y cero teatro. Si algo se puede leer en 30 segundos
-y mantener en seis meses, va. Si no, sobra.
+Clean design, strict typing and zero theater. If something can be read in 30 seconds
+and maintained in six months, it goes in. If not, it is surplus.
 
 ---
 
-## Qué es esto
+## What this is
 
-Una landing / dossier técnico en Astro:
+A landing page / technical dossier in Astro:
 
 - ES / EN
-- tema claro / oscuro
-- atmósfera estacional automática (sakura, verano, otoño, Halloween, Navidad, invierno)
-- contenido centralizado en `src/data/config.ts`
+- light / dark theme
+- automatic seasonal atmosphere (sakura, summer, autumn, Halloween, Christmas, winter)
+- sounds you can turn off or make louder or quieter
+- content centralized in `src/data/config.ts`
 
-No es un template genérico. Es mi carta de presentación.
+It is not a generic template. It is my cover letter.
 
 ---
 
-## Arranque
+## Getting started
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-| Comando         | Qué hace                          |
-| --------------- | --------------------------------- |
-| `pnpm dev`      | Dev server (`localhost:4321`)     |
-| `pnpm build`    | Build de producción → `dist/`     |
-| `pnpm preview`  | Preview del build                 |
+| Command         | What it does                   |
+| --------------- | ------------------------------ |
+| `pnpm dev`      | Dev server (`localhost:4321`)  |
+| `pnpm build`    | Production build → `dist/`     |
+| `pnpm preview`  | Preview of the build           |
 
-> En este repo el dev server en background se maneja con `astro dev --background`
-> (ver `AGENTS.md`).
+> In this repository the background dev server is managed with `astro dev --background`
+> (see `AGENTS.md`).
 
 ---
 
-## Estructura
+## Structure
 
 ```text
 src/
-├── components/          # UI + atmósfera estacional
-│   └── seasonal/        # props SVG reutilizables
-├── data/                # config.ts = fuente de verdad del contenido
+├── components/          # UI + seasonal atmosphere
+│   └── seasonal/        # reusable SVG props
+├── data/                # config.ts = source of truth for the content
 ├── layouts/
-├── lib/season/          # detección + runtime de atmósfera
-├── pages/               # / y /en
-└── styles/              # global + tema de Sillar UI + seasonal-atmosphere
+├── lib/season/          # atmosphere detection + runtime
+├── pages/               # / and /en
+└── styles/              # global + Sillar UI theme + seasonal-atmosphere
 ```
 
-Edita textos, proyectos y redes en **`src/data/config.ts`**.  
-No hardcodees copy en los componentes si puedes evitarlo.
+Edit texts, projects and social links in **`src/data/config.ts`**.  
+Do not hardcode copy in components if you can avoid it.
 
 ---
 
 ## Sillar UI
 
-Los botones, los filtros, el tema claro/oscuro, el botón de volver arriba y la aparición al hacer scroll
-vienen de [Sillar UI](https://github.com/lehenna/sillarui) (`@sillarui/*`). Mi paleta se expresa en sus tokens en
+The buttons, filters, light/dark theme, sound settings, back-to-top button and reveal on scroll come from
+[Sillar UI](https://github.com/lehenna/sillarui) (`@sillarui/*`). My palette is expressed in its tokens in
 `src/styles/sillar-theme.css`.
 
-Se importa cada componente por su archivo (`@sillarui/astro/Button.astro`): el índice del paquete mete en la
-página los scripts de todos los componentes.
+Each component is imported by its file (`@sillarui/astro/Button.astro`): the package index puts the scripts of
+every component into the page.
 
 ---
 
-## Despliegue
+## Deployment
 
-Un push a `main` publica el sitio en GitHub Pages ([lehenna.com](https://lehenna.com)). Ajustes, DNS y
+A push to `main` publishes the site on GitHub Pages ([lehenna.com](https://lehenna.com)). Settings, DNS and
 rollback: [`docs/deploy.md`](./docs/deploy.md).
 
 ---
 
-## Atmósfera estacional
+## Seasonal atmosphere
 
-Se resuelve en cliente según la fecha (hemisferio norte).  
-Festividades ganan a la estación.
+It is resolved on the client from the date (northern hemisphere).  
+Holidays win over the season.
 
-Preview manual:
+Manual preview:
 
 ```text
 /?atmosphere=spring
@@ -99,30 +100,30 @@ Preview manual:
 
 ---
 
-## Principios
+## Principles
 
-1. **Simplicidad sobre complejidad**
-2. Early returns, nombres claros, componentes chicos
-3. Reutilizar antes de inventar
-4. Comentarios mínimos — el código debe hablar solo
-5. Si el diseño no lo pide, no lo construyas
-
----
-
-## Licencia
-
-Ver [`LICENSE`](./LICENSE).
-
-Puedes mirar el código para aprender.  
-No copies el portfolio y digas que es tuyo. Pedir permiso cuesta menos que explicar después.
+1. **Simplicity over complexity**
+2. Early returns, clear names, small components
+3. Reuse before inventing
+4. Minimal comments — the code should speak for itself
+5. If the design does not ask for it, do not build it
 
 ---
 
-## Contacto
+## License
+
+See [`LICENSE`](./LICENSE).
+
+You may read the code to learn.  
+Do not copy the portfolio and call it yours. Asking for permission costs less than explaining later.
+
+---
+
+## Contact
 
 - **mail** → [hello@lehenna.com](mailto:hello@lehenna.com)
 - **github** → [github.com/lehenna](https://github.com/lehenna)
 
 ```text
-// fin del dossier
+// end of dossier
 ```

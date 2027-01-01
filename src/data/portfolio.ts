@@ -9,7 +9,7 @@ import {
 
 export type { CertificationItem, ExperienceItem, Lang, MetricItem, ProjectItem };
 
-/** El proyecto con sus textos en el idioma pedido; lo que no se traduce queda igual. */
+/** The project with its texts in the requested language; untranslated fields stay. */
 export function localizeProject(project: ProjectItem, lang: Lang): ProjectItem {
   if (lang !== 'en') return project;
   return { ...project, ...project.en };

@@ -1,6 +1,6 @@
 name: Site
 
-# Publica el sitio en GitHub Pages con cada cambio de main. Dominio y DNS: docs/deploy.md.
+# Publishes the site to GitHub Pages on every change to main. Domain and DNS: docs/deploy.md.
 on:
   push:
     branches: [main]

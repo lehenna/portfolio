@@ -11,14 +11,14 @@ interface Props {
 const { lang = 'es' } = Astro.props;
 const { profile, dossier } = getPortfolioData(lang);
 
-// Las métricas que empiezan por un número cuentan hasta él; las demás se muestran tal cual.
+// Metrics that start with a number count up to it; the others are shown as they are.
 const metrics = dossier.metrics.map(({ value, label }) => {
   const [, digits, suffix = ''] = value.match(/^(\d+)(\D*)$/) ?? [];
   return { value, label, to: digits ? Number(digits) : undefined, suffix };
 });
 ---
 
-<section id="experiencia" class="sl-reveal border-b-2 border-slate-300/80 dark:border-slate-800" data-sl="reveal">
+<section id="experience" class="sl-reveal border-b-2 border-slate-300/80 dark:border-slate-800" data-sl="reveal">
   <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
     <div class="mb-5 flex items-center justify-between gap-4">
       <span class="font-mono text-xs font-semibold tracking-widest text-lena dark:text-lena-soft">
@@ -46,7 +46,7 @@ const metrics = dossier.metrics.map(({ value, label }) => {
         </div>
 
         <span class="rounded-full border border-slate-200 bg-white px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
-          ROLE: FULL STACK DEVELOPER
+          {dossier.roleBadge}
         </span>
       </div>
 
@@ -117,7 +117,7 @@ const metrics = dossier.metrics.map(({ value, label }) => {
                 </h3>
               </div>
               <span class="font-mono text-[10px] text-slate-400 dark:text-slate-500">
-                {profile.certifications.length} ITEMS
+                {profile.certifications.length} {dossier.itemsLabel}
               </span>
             </div>
 
@@ -126,6 +126,7 @@ const metrics = dossier.metrics.map(({ value, label }) => {
                 profile.certifications.map((cert) => {
                   const certTitle = lang === 'en' && cert.en?.title ? cert.en.title : cert.title;
                   const certIssuer = lang === 'en' && cert.en?.issuer ? cert.en.issuer : cert.issuer;
+                  const certYear = lang === 'en' && cert.en?.year ? cert.en.year : cert.year;
                   return (
                     <li class="flex items-start justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
                       <div class="min-w-0">
@@ -148,7 +149,7 @@ const metrics = dossier.metrics.map(({ value, label }) => {
                         </p>
                       </div>
                       <span class="shrink-0 rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
-                        {cert.year}
+                        {certYear}
                       </span>
                     </li>
                   );
@@ -207,12 +208,13 @@ const metrics = dossier.metrics.map(({ value, label }) => {
             </span>
           </div>
           <div class="flex items-center gap-1.5">
-            <span class="rounded-full bg-slate-200/80 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-              Active
-            </span>
-            <span class="rounded-full bg-slate-200/80 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-              Real-Time
-            </span>
+            {
+              dossier.stackBadges.map((badge) => (
+                <span class="rounded-full bg-slate-200/80 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                  {badge}
+                </span>
+              ))
+            }
           </div>
         </div>
 

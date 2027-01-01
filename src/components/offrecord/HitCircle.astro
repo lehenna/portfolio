@@ -6,7 +6,7 @@ interface Props {
 const { labels } = Astro.props;
 ---
 
-<!-- Un círculo propio al estilo de los juegos de ritmo. No se mueve hasta que alguien juega. -->
+<!-- Our own rhythm game circle. It doesn't move until someone plays. -->
 <div class="rhythm" data-rhythm data-great={labels.great} data-good={labels.good} data-miss={labels.miss}>
   <button type="button" class="rhythm-circle" aria-label={labels.play} data-hit>
     <span class="rhythm-ring" aria-hidden="true" data-ring></span>

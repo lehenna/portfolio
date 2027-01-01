@@ -1,7 +1,7 @@
 /*
- * La fila de proyectos tiene dos modos. Por omisión se desplaza de lado con el
- * gesto nativo, también sin JavaScript. Con ratón y pantalla ancha la sección se
- * fija: bajar por la página, arrastrar o la rueda horizontal mueven la fila.
+ * The project row has two modes. By default it scrolls sideways with the native
+ * gesture, even without JavaScript. With a mouse and a wide screen the section is
+ * pinned: scrolling down the page, dragging or the horizontal wheel move the row.
  */
 const PINNED_QUERY = '(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
 const DRAG_THRESHOLD = 6;
@@ -61,21 +61,21 @@ export function initProjectsScroller() {
   };
 
   const filter = (selected: HTMLButtonElement) => {
-    // Sillar UI alterna el chip pulsado; aquí solo uno puede quedar activo.
+    // Sillar UI toggles the pressed chip; here only one can stay active.
     for (const button of filters) button.setAttribute('aria-pressed', String(button === selected));
     for (const card of cards) {
       const match = selected.dataset.all === 'true' || card.dataset.category === selected.dataset.filter;
       card.classList.toggle('hidden', !match);
     }
     viewport.scrollLeft = 0;
-    // Con menos tarjetas la sección encoge: se vuelve a su inicio para no quedar fuera.
+    // With fewer cards the section shrinks: go back to its start so we are not left outside.
     requestAnimationFrame(() => {
       layout();
       if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ behavior: 'instant' });
     });
   };
 
-  // Al tabular hasta una tarjeta fuera de la vista, la página baja hasta mostrarla.
+  // Tabbing to a card that is out of view scrolls the page until it shows.
   const revealFocused = (event: FocusEvent) => {
     if (!pinned() || overflow <= 0) return;
 
@@ -88,7 +88,7 @@ export function initProjectsScroller() {
     const { left, right } = card.getBoundingClientRect();
     if (left >= 0 && right <= window.innerWidth) return;
 
-    // El navegador mueve la sección al enfocar; solo debe desplazarse la página.
+    // The browser moves the section on focus; only the page should scroll.
     sticky.scrollLeft = 0;
     viewport.scrollLeft = 0;
     const first = cards.find((item) => !item.classList.contains('hidden'));
@@ -97,7 +97,7 @@ export function initProjectsScroller() {
     window.scrollTo({ top: top + progress * overflow, behavior: 'instant' });
   };
 
-  // Arrastrar con el ratón equivale a desplazar la página lo mismo.
+  // Dragging with the mouse equals scrolling the page by the same amount.
   let dragFrom: number | null = null;
   let dragged = false;
 
@@ -122,7 +122,7 @@ export function initProjectsScroller() {
     viewport.removeAttribute('data-dragging');
   };
 
-  // Soltar tras arrastrar no debe abrir la tarjeta ni seguir un enlace.
+  // Releasing after a drag must not open the card or follow a link.
   const swallowClick = (event: MouseEvent) => {
     if (!dragged) return;
     dragged = false;

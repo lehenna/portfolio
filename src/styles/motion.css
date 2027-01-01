@@ -1,6 +1,6 @@
-/* Movimiento propio del sitio, sobre las piezas de Sillar UI. Solo transform, opacity y el brillo del puntero. */
+/* The site's own motion, on top of Sillar UI. Only transform, opacity and the pointer glow. */
 
-/* Brillo que sigue al puntero dentro de cada tarjeta de proyecto. */
+/* Glow that follows the pointer inside each project card. */
 @media (hover: hover) {
   [data-project-card]:hover {
     background-image: radial-gradient(
@@ -11,7 +11,7 @@
   }
 }
 
-/* Motivo del sitio: una hilera de sillares bajo cada título, que se traza al entrar. */
+/* Site motif: a row of ashlar blocks under each title, drawn as it enters. */
 .motif::after {
   content: "";
   display: block;

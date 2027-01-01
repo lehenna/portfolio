@@ -48,7 +48,7 @@ const brandColorMap: Record<string, string> = {
   nginx: 'text-[#009639] dark:text-[#3fbf6f]',
 };
 
-// Primero el nombre exacto; «git» no debe teñir también a GitHub.
+// Exact name first; "git" must not tint GitHub as well.
 const matchedColor =
   brandColorMap[key] ?? Object.entries(brandColorMap).find(([k]) => k !== 'git' && key.includes(k))?.[1] ?? '';
 const iconClass = `${className} ${matchedColor}`.trim();
