@@ -1,6 +1,32 @@
-import type { ProjectItem } from '../components/ProjectCard.astro';
-
 export type Lang = 'es' | 'en';
+
+export type ProjectLayout = 'featured' | 'split' | 'compact' | 'minimal';
+
+export interface ProjectItem {
+  id: string;
+  number: string;
+  title: string;
+  description: string;
+  category: string;
+  layout: ProjectLayout;
+  year: string;
+  status: string;
+  tags: string[];
+  image?: string;
+  imageAlt?: string;
+  gallery?: string[];
+  highlights?: string[];
+  url?: string;
+  repo?: string;
+  en?: {
+    imageAlt?: string;
+    title?: string;
+    description?: string;
+    category?: string;
+    status?: string;
+    highlights?: string[];
+  };
+}
 
 export interface ExperienceItem {
   period: string;
@@ -169,8 +195,50 @@ export const portfolioConfig = {
       repo: 'https://github.com/osutourney/osutourney',
     },
     {
-      id: 'bbxlang',
+      id: 'darsena',
       number: '02',
+      title: 'DÁRSENA',
+      description:
+        'Panel autoalojado para desplegar tus apps en Docker Swarm desde releases de GitHub, sobre Tailscale: bases de datos listas para usar y un mapa de lo que está corriendo.',
+      category: 'Infraestructura',
+      layout: 'compact',
+      year: '2026',
+      status: 'Open Source',
+      tags: ['TypeScript', 'React', 'Node.js', 'SQLite', 'Docker Swarm'],
+      image: '/darsena-map.jpg',
+      imageAlt: 'Mapa de Dársena con las bases de datos y las apps de un entorno',
+      gallery: [
+        '/darsena-map.jpg',
+        '/darsena-app.jpg',
+        '/darsena-resources.jpg',
+        '/darsena-site.jpg',
+      ],
+      highlights: [
+        'Un mapa por entorno: qué está corriendo, en qué estado y quién usa qué',
+        'PostgreSQL, MySQL, MariaDB, MongoDB, Redis y Blobgate listos para usar',
+        'Cada app conectada recibe su usuario de base de datos, su red y su variable de conexión',
+        'Inicio de sesión con GitHub, roles, auditoría y varios servidores',
+      ],
+      en: {
+        imageAlt: 'Dársena map with the databases and apps of an environment',
+        title: 'DÁRSENA',
+        description:
+          'Self-hosted panel to deploy your apps on Docker Swarm from GitHub releases, over Tailscale: ready-to-use databases and a map of what is running.',
+        category: 'Infrastructure',
+        status: 'Open Source',
+        highlights: [
+          'A map per environment: what runs, its state, and who uses what',
+          'PostgreSQL, MySQL, MariaDB, MongoDB, Redis and Blobgate ready to use',
+          'Each connected app gets its own database user, network, and connection variable',
+          'GitHub sign-in, roles, audit log, and several servers',
+        ],
+      },
+      url: 'https://darsena.lehenna.com/',
+      repo: 'https://github.com/lehenna/darsena',
+    },
+    {
+      id: 'bbxlang',
+      number: '03',
       title: 'BBXLANG',
       description:
         'Lenguaje de marcado basado en BBCode, con parser, checker, linter, formateador y renderizador HTML seguro. Escrito en Rust y compilado a WebAssembly para usarlo desde JavaScript.',
@@ -179,14 +247,20 @@ export const portfolioConfig = {
       year: '2026',
       status: 'Open Source',
       tags: ['Rust', 'WebAssembly', 'TypeScript', 'React', 'Astro'],
-      image: '/bbxlang-playground.png',
+      image: '/bbxlang-playground.jpg',
       imageAlt: 'Playground de bbxlang con el editor y la vista previa de una plantilla',
+      gallery: [
+        '/bbxlang-playground.jpg',
+        '/bbxlang-site.jpg',
+        '/bbxlang-docs.jpg',
+      ],
       highlights: [
         'Todo BBCode existente ya es un documento válido',
         'Publicado en crates.io y npm, con integraciones para React y Astro',
         'Seguro por defecto: valores escapados y listas de permitidos',
       ],
       en: {
+        imageAlt: 'bbxlang playground with the editor and the preview of a template',
         title: 'BBXLANG',
         description:
           'Markup language built on BBCode, with a parser, checker, linter, formatter, and safe HTML renderer. Written in Rust and compiled to WebAssembly for use from JavaScript.',
@@ -198,12 +272,12 @@ export const portfolioConfig = {
           'Safe by default: escaped values and allow-lists',
         ],
       },
-      url: 'https://lehenna.github.io/bbxlang/',
+      url: 'https://bbxlang.lehenna.com/',
       repo: 'https://github.com/lehenna/bbxlang',
     },
     {
       id: 'blobgate',
-      number: '03',
+      number: '04',
       title: 'BLOBGATE',
       description:
         'Puerta entre tus aplicaciones y tu almacenamiento S3: cada app usa su propio token, solo llega a su espacio y nunca ve las credenciales del bucket. Incluye API REST, panel web y CDN público.',
@@ -211,29 +285,38 @@ export const portfolioConfig = {
       layout: 'compact',
       year: '2026',
       status: 'Open Source',
-      tags: ['Go', 'SQLite', 'React', 'S3', 'Docker'],
-      image: '/blobgate-panel.jpg',
+      tags: ['Go', 'SQLite', 'PostgreSQL', 'React', 'S3', 'Docker'],
+      image: '/blobgate-files.jpg',
       imageAlt: 'Panel de Blobgate con los archivos de una aplicación',
+      gallery: [
+        '/blobgate-files.jpg',
+        '/blobgate-site.jpg',
+        '/blobgate-users.jpg',
+        '/blobgate-cdn.jpg',
+      ],
       highlights: [
-        'Un solo proceso en Go con SQLite; los archivos pasan sin guardarse en el servidor',
+        'Un solo proceso en Go, con SQLite o tu PostgreSQL; los archivos pasan sin guardarse en el servidor',
+        'Compatible con cualquier S3 y con varios buckets a la vez',
       ],
       en: {
+        imageAlt: 'Blobgate panel with the files of an application',
         title: 'BLOBGATE',
         description:
           'A gate between your applications and your S3 storage: each app uses its own token, only reaches its own space, and never sees the bucket credentials. Ships with a REST API, web panel, and public CDN.',
         category: 'Infrastructure',
         status: 'Open Source',
         highlights: [
-          'A single Go process with SQLite; files stream through without being stored on the server',
+          'A single Go process, with SQLite or your own PostgreSQL; files stream through without being stored on the server',
+          'Works with any S3, and several buckets at once',
         ],
       },
-      url: 'https://lehenna.github.io/blobgate/',
+      url: 'https://blobgate.lehenna.com/',
       repo: 'https://github.com/lehenna/blobgate',
     },
     {
       id: 'sillar',
-      number: '04',
-      title: 'SILLAR (DEV KIT)',
+      number: '05',
+      title: 'SILLAR UI',
       description:
         'Mi biblioteca de componentes para React, Vue y Astro: cada componente se define una sola vez y se ve y se comporta igual en los tres. Es la base de este portfolio.',
       category: 'Dev Kit',
@@ -242,27 +325,34 @@ export const portfolioConfig = {
       status: 'Open Source',
       tags: ['TypeScript', 'React', 'Vue', 'Astro', 'CSS'],
       image: '/sillar-showcase.jpg',
-      imageAlt: 'Catálogo de componentes de Sillar',
+      imageAlt: 'Sitio de Sillar UI con su catálogo de componentes y el editor de temas',
+      gallery: [
+        '/sillar-showcase.jpg',
+        '/sillar-charts.jpg',
+        '/sillar-data.jpg',
+      ],
       highlights: [
-        '166 componentes con renderizado en servidor primero',
+        '415 componentes con renderizado en servidor primero',
         'Paquetes @sillarui/* en npm: tokens, estilos, preferencias, i18n y sesiones',
       ],
       en: {
-        title: 'SILLAR (DEV KIT)',
+        imageAlt: 'Sillar UI website with its component catalog and theme editor',
+        title: 'SILLAR UI',
         description:
           'My component library for React, Vue, and Astro: each component is defined once and looks and behaves the same in all three. This portfolio is built on it.',
         category: 'Dev Kit',
         status: 'Open Source',
         highlights: [
-          '166 components, server rendering first',
+          '415 components, server rendering first',
           '@sillarui/* packages on npm: tokens, styles, preferences, i18n, and sessions',
         ],
       },
-      repo: 'https://github.com/lehenna/sillar',
+      url: 'https://lehenna.github.io/sillarui/',
+      repo: 'https://github.com/lehenna/sillarui',
     },
     {
       id: 'portfolio',
-      number: '05',
+      number: '06',
       title: 'PORTFOLIO',
       description:
         'Este sitio: estático, en español e inglés, con tema claro y oscuro y atmósferas que cambian según la temporada. Se lee completo sin JavaScript.',
@@ -274,23 +364,25 @@ export const portfolioConfig = {
       image: '/portfolio-home.jpg',
       imageAlt: 'Portada del portfolio de Lehenna',
       highlights: [
-        'Componentes de Sillar y contenido centralizado en un solo archivo',
+        'Componentes de Sillar UI y contenido centralizado en un solo archivo',
       ],
       en: {
+        imageAlt: 'Home page of Lehenna\'s portfolio',
         title: 'PORTFOLIO',
         description:
           'This site: static, in Spanish and English, with light and dark themes and atmospheres that change with the season. Fully readable without JavaScript.',
         category: 'Web',
         status: 'Open Source',
         highlights: [
-          'Sillar components and content centralized in a single file',
+          'Sillar UI components and content centralized in a single file',
         ],
       },
+      url: 'https://lehenna.com',
       repo: 'https://github.com/lehenna/portfolio',
     },
     {
       id: 'osu-autohost',
-      number: '06',
+      number: '07',
       title: 'OSU AUTOHOST',
       description:
         'Proyecto open source para crear y administrar salas multijugador de osu! desde una interfaz web: rotación automática de host, comandos de chat con BanchoBot, cola de jugadores y ficha de cada sala con beatmap, estrellas y ajustes. Sin despliegue activo.',
@@ -306,6 +398,7 @@ export const portfolioConfig = {
         'Dashboard web con salas, cola de jugadores, chat en vivo y ajustes de la partida',
       ],
       en: {
+        imageAlt: 'Osu Autohost panel with osu! rooms, player queue and BanchoBot chat',
         title: 'OSU AUTOHOST',
         description:
           'Open-source project to create and manage osu! multiplayer rooms from a web interface: automatic host rotation, BanchoBot chat commands, a player queue, and a room card with beatmap, stars, and match settings. Kept as code only, with no active deployment.',
@@ -335,6 +428,13 @@ export const portfolioConfig = {
         { label: 'PROYECTOS', href: '#proyectos' },
         { label: 'COMENTARIOS', href: '#comentarios' },
       ],
+      ui: {
+        mainNav: 'Navegación principal',
+        mobileNav: 'Navegación móvil',
+        openMenu: 'Abrir menú',
+        toggleTheme: 'Cambiar tema claro u oscuro',
+        switchLang: 'Switch to English',
+      },
       hero: {
         locationBadge: 'MÉXICO',
         pitch:
@@ -408,7 +508,6 @@ export const portfolioConfig = {
         title: 'Proyectos reales en producción y código abierto',
         allLabel: 'Todos',
         desktopHint: 'SCROLL ↓ PARA EXPLORAR HORIZONTALMENTE →',
-        mobileHint: 'DESLIZA → PARA VER MÁS PROYECTOS',
         viewCode: 'VER CÓDIGO ↗',
         viewRepo: 'REPOSITORIO ↗',
         viewProject: 'VER PROYECTO ↗',
@@ -418,6 +517,9 @@ export const portfolioConfig = {
         prevImage: 'Imagen anterior',
         nextImage: 'Siguiente imagen',
         imageLabel: 'Imagen',
+        thumbnailLabel: 'Miniatura',
+        noImages: 'Aún no hay imágenes para este proyecto.',
+        filterLabel: 'Filtrar proyectos',
         highlightsLabel: 'Puntos clave',
         linksLabel: 'Enlaces',
       },
@@ -470,6 +572,13 @@ export const portfolioConfig = {
         { label: 'PROJECTS', href: '#proyectos' },
         { label: 'NOTES', href: '#comentarios' },
       ],
+      ui: {
+        mainNav: 'Main navigation',
+        mobileNav: 'Mobile navigation',
+        openMenu: 'Open menu',
+        toggleTheme: 'Toggle light or dark theme',
+        switchLang: 'Cambiar a español',
+      },
       hero: {
         locationBadge: 'MEXICO',
         pitch:
@@ -543,7 +652,6 @@ export const portfolioConfig = {
         title: 'Real projects in production and open source',
         allLabel: 'All',
         desktopHint: 'SCROLL ↓ TO EXPLORE HORIZONTALLY →',
-        mobileHint: 'SWIPE → TO EXPLORE MORE PROJECTS',
         viewCode: 'VIEW CODE ↗',
         viewRepo: 'REPOSITORY ↗',
         viewProject: 'VIEW PROJECT ↗',
@@ -553,6 +661,9 @@ export const portfolioConfig = {
         prevImage: 'Previous image',
         nextImage: 'Next image',
         imageLabel: 'Image',
+        thumbnailLabel: 'Thumbnail',
+        noImages: 'No images available for this project yet.',
+        filterLabel: 'Filter projects',
         highlightsLabel: 'Highlights',
         linksLabel: 'Links',
       },

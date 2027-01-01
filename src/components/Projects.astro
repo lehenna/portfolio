@@ -1,9 +1,9 @@
 ---
 import Chip from '@sillarui/astro/Chip.astro';
 import { portfolioConfig } from '../data/config';
-import { getPortfolioData, type Lang } from '../data/portfolio';
-import ProjectCard, { type ProjectItem } from './ProjectCard.astro';
-import BrandIcon from './BrandIcon.astro';
+import { getPortfolioData, localizeProject, type Lang } from '../data/portfolio';
+import ProjectCard from './ProjectCard.astro';
+import TechTag from './TechTag.astro';
 
 interface Props {
   lang?: Lang;
@@ -12,37 +12,25 @@ interface Props {
 const { lang = 'es' } = Astro.props;
 const labels = getPortfolioData(lang).projects;
 const projects = portfolioConfig.projects;
+const localized = projects.map((project) => localizeProject(project, lang));
 
-const getCategory = (project: ProjectItem) =>
-  lang === 'en' && project.en?.category ? project.en.category : project.category;
+const categories = [labels.allLabel, ...new Set(localized.map((project) => project.category))];
 
-const categories = [labels.allLabel, ...new Set(projects.map(getCategory))];
-
-const modalProjects = projects.map((project) => {
-  const title = lang === 'en' && project.en?.title ? project.en.title : project.title;
-  const description =
-    lang === 'en' && project.en?.description ? project.en.description : project.description;
-  const category = getCategory(project);
-  const status = lang === 'en' && project.en?.status ? project.en.status : project.status;
-  const highlights =
-    lang === 'en' && project.en?.highlights ? project.en.highlights : (project.highlights ?? []);
-  const gallery = project.gallery?.length ? project.gallery : project.image ? [project.image] : [];
-  return {
-    id: project.id,
-    number: project.number,
-    title,
-    description,
-    category,
-    year: project.year,
-    status,
-    tags: project.tags,
-    gallery,
-    highlights,
-    repo: project.repo,
-    url: project.url,
-    imageAlt: project.imageAlt ?? title,
-  };
-});
+const modalProjects = localized.map((project) => ({
+  id: project.id,
+  number: project.number,
+  title: project.title,
+  description: project.description,
+  category: project.category,
+  year: project.year,
+  status: project.status,
+  tags: project.tags,
+  gallery: project.gallery ?? (project.image ? [project.image] : []),
+  highlights: project.highlights ?? [],
+  repo: project.repo,
+  url: project.url,
+  imageAlt: project.imageAlt ?? project.title,
+}));
 
 const modalPayload = JSON.stringify({
   projects: modalProjects,
@@ -51,11 +39,11 @@ const modalPayload = JSON.stringify({
     prev: labels.prevImage,
     next: labels.nextImage,
     imageLabel: labels.imageLabel,
+    thumbnailLabel: labels.thumbnailLabel,
     highlights: labels.highlightsLabel,
     links: labels.linksLabel,
     viewCode: labels.viewCode,
     viewProject: labels.viewProject,
-    empty: lang === 'en' ? 'No images available for this project yet.' : 'Aún no hay imágenes para este proyecto.',
   },
 });
 ---
@@ -80,7 +68,7 @@ const modalPayload = JSON.stringify({
             </h2>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2" role="group" aria-label={lang === 'es' ? 'Filtrar proyectos' : 'Filter projects'}>
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label={labels.filterLabel}>
             {
               categories.map((category, idx) => (
                 <Chip
@@ -96,18 +84,18 @@ const modalPayload = JSON.stringify({
           </div>
         </div>
 
-        <div class="mt-5 flex items-center justify-between gap-4 font-mono text-[11px] text-slate-400 dark:text-slate-500">
+        <div class="mt-5 flex items-center justify-between gap-4 font-mono text-[11px] text-slate-400 motion-reduce:hidden dark:text-slate-500">
           <span>{labels.desktopHint}</span>
           <div class="h-1 w-28 overflow-hidden rounded-full bg-slate-200 sm:w-40 dark:bg-slate-800">
             <div
               id="projects-progress-bar"
-              class="h-full w-0 rounded-full bg-lena transition-[width] duration-75 dark:bg-lena-soft"
+              class="h-full origin-left scale-x-0 rounded-full bg-lena transition-transform duration-75 dark:bg-lena-soft"
             />
           </div>
         </div>
       </div>
 
-      <div class="mt-8 w-full overflow-visible">
+      <div class="mt-8 w-full overflow-visible motion-reduce:overflow-x-auto motion-reduce:pb-3">
         <div
           id="projects-track"
           class="flex w-max items-stretch gap-5 px-4 will-change-transform sm:gap-7 sm:px-6 lg:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]"
@@ -160,7 +148,7 @@ const modalPayload = JSON.stringify({
                 loading="lazy"
               />
               <div id="project-modal-image-empty" class="px-6 text-center font-mono text-sm text-slate-500 dark:text-slate-400">
-                {lang === 'en' ? 'No images available for this project yet.' : 'Aún no hay imágenes para este proyecto.'}
+                {labels.noImages}
               </div>
             </div>
 
@@ -216,15 +204,7 @@ const modalPayload = JSON.stringify({
             <div id="project-modal-tags" class="mt-3 flex flex-wrap gap-2">
               {
                 modalProjects.map((project) =>
-                  project.tags.map((tag) => (
-                    <span
-                      data-modal-tags={project.id}
-                      class="inline-flex items-center gap-1.5 rounded-md border border-slate-300/80 bg-slate-50 px-3 py-1 font-mono text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300"
-                    >
-                      <BrandIcon name={tag} class="h-3.5 w-3.5 shrink-0" />
-                      <span>{tag}</span>
-                    </span>
-                  )),
+                  project.tags.map((tag) => <TechTag name={tag} data-modal-tags={project.id} />),
                 )
               }
             </div>
@@ -266,11 +246,11 @@ const modalPayload = JSON.stringify({
       prev: string;
       next: string;
       imageLabel: string;
+      thumbnailLabel: string;
       highlights: string;
       links: string;
       viewCode: string;
       viewProject: string;
-      empty: string;
     };
   };
 
@@ -290,7 +270,7 @@ const modalPayload = JSON.stringify({
       if (reducedMotion.matches) {
         stage.style.height = '';
         track.style.transform = '';
-        if (progressBar) progressBar.style.width = '0%';
+        if (progressBar) progressBar.style.transform = '';
         return;
       }
 
@@ -301,7 +281,14 @@ const modalPayload = JSON.stringify({
     };
 
     const syncScroll = () => {
-      if (reducedMotion.matches || maxTranslate <= 0) return;
+      if (reducedMotion.matches) return;
+
+      // Si la fila ya cabe, se quita el desplazamiento que quedara de antes.
+      if (maxTranslate <= 0) {
+        track.style.transform = '';
+        if (progressBar) progressBar.style.transform = '';
+        return;
+      }
 
       const rect = stage.getBoundingClientRect();
       const scrollable = stage.offsetHeight - window.innerHeight;
@@ -311,7 +298,7 @@ const modalPayload = JSON.stringify({
       track.style.transform = `translate3d(${-progress * maxTranslate}px, 0, 0)`;
 
       if (progressBar) {
-        progressBar.style.width = `${progress * 100}%`;
+        progressBar.style.transform = `scaleX(${progress})`;
       }
     };
 
@@ -329,8 +316,37 @@ const modalPayload = JSON.stringify({
         card.classList.toggle('hidden', !match);
       }
 
-      requestAnimationFrame(recalcStage);
+      // Con menos tarjetas la sección encoge: se vuelve a su inicio para no quedar fuera.
+      requestAnimationFrame(() => {
+        recalcStage();
+        if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ behavior: 'instant' });
+      });
     };
+
+    // Al tabular hasta una tarjeta fuera de la vista, la página baja hasta mostrarla.
+    const revealFocused = (event: FocusEvent) => {
+      if (reducedMotion.matches || maxTranslate <= 0) return;
+
+      const target = event.target as HTMLElement;
+      if (!target.matches(':focus-visible')) return;
+
+      const card = target.closest<HTMLElement>('[data-project-card]');
+      if (!card) return;
+
+      const { left, right } = card.getBoundingClientRect();
+      if (left >= 0 && right <= window.innerWidth) return;
+
+      // El navegador mueve la sección al enfocar; solo debe desplazarse la página.
+      const sticky = document.getElementById('projects-sticky');
+      if (sticky) sticky.scrollLeft = 0;
+
+      const offset = card.offsetLeft - (cards.find((item) => !item.classList.contains('hidden'))?.offsetLeft ?? 0);
+      const progress = Math.min(offset / maxTranslate, 1);
+      const top = window.scrollY + stage.getBoundingClientRect().top;
+      window.scrollTo({ top: top + progress * (stage.offsetHeight - window.innerHeight), behavior: 'instant' });
+    };
+
+    track.addEventListener('focusin', revealFocused);
 
     filterButtons.forEach((btn) => {
       btn.addEventListener('sl-change', () => setActiveFilter(btn));
@@ -424,7 +440,7 @@ const modalPayload = JSON.stringify({
 
           const img = document.createElement('img');
           img.src = thumbSrc;
-          img.alt = `${currentProject!.imageAlt} thumbnail ${i + 1}`;
+          img.alt = `${labels.thumbnailLabel} ${i + 1}`;
           img.loading = 'lazy';
           img.className = 'h-full w-full object-cover';
           btn.appendChild(img);
@@ -524,7 +540,17 @@ const modalPayload = JSON.stringify({
 
     document.addEventListener('keydown', (event) => {
       if (modal.classList.contains('hidden')) return;
-      if (event.key === 'Escape') {
+      if (event.key === 'Tab') {
+        const focusable = Array.from(modal.querySelectorAll<HTMLElement>('a[href], button')).filter(
+          (el) => el.offsetParent !== null,
+        );
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const edge = event.shiftKey ? first : last;
+        if (document.activeElement !== edge && modal.contains(document.activeElement)) return;
+        event.preventDefault();
+        (event.shiftKey ? last : first)?.focus();
+      } else if (event.key === 'Escape') {
         event.preventDefault();
         closeModal();
       } else if (event.key === 'ArrowLeft') {

@@ -1,0 +1,18 @@
+---
+import BrandIcon from './BrandIcon.astro';
+
+interface Props {
+  name: string;
+  'data-modal-tags'?: string;
+}
+
+const { name, ...rest } = Astro.props;
+---
+
+<span
+  class="inline-flex items-center gap-1.5 rounded-md border border-slate-300/80 bg-slate-50 px-3 py-1 font-mono text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300"
+  {...rest}
+>
+  <BrandIcon name={name} class="h-3.5 w-3.5 shrink-0" />
+  <span>{name}</span>
+</span>
