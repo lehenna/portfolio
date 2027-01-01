@@ -19,8 +19,9 @@ and maintained in six months, it goes in. If not, it is surplus.
 A landing page / technical dossier in Astro:
 
 - ES / EN
-- light / dark theme
-- automatic seasonal atmosphere (sakura, summer, autumn, Halloween, Christmas, winter)
+- system, light or dark theme
+- a seasonal ambiance that restyles the whole page (sakura, summer, autumn, Halloween, Christmas, winter): by date,
+  picked by the visitor, or none
 - sounds you can turn off or make louder or quieter
 - content centralized in `src/data/config.ts`
 
@@ -29,6 +30,8 @@ It is not a generic template. It is my cover letter.
 ---
 
 ## Getting started
+
+Needs Node 26 (`.node-version`) and pnpm 12 (`packageManager`).
 
 ```bash
 pnpm install
@@ -51,12 +54,12 @@ pnpm dev
 ```text
 src/
 ├── components/          # UI + seasonal atmosphere
-│   └── seasonal/        # reusable SVG props
+│   └── seasonal/        # SVG props, hero art per season
 ├── data/                # config.ts = source of truth for the content
 ├── layouts/
 ├── lib/season/          # atmosphere detection + runtime
 ├── pages/               # / and /en
-└── styles/              # global + Sillar UI theme + seasonal-atmosphere
+└── styles/              # global + Sillar UI theme + season styles
 ```
 
 Edit texts, projects and social links in **`src/data/config.ts`**.  
@@ -66,7 +69,7 @@ Do not hardcode copy in components if you can avoid it.
 
 ## Sillar UI
 
-The buttons, filters, light/dark theme, sound settings, back-to-top button and reveal on scroll come from
+The buttons, filters, theme and ambiance menu, sound settings, back-to-top button and reveal on scroll come from
 [Sillar UI](https://github.com/lehenna/sillarui) (`@sillarui/*`). My palette is expressed in its tokens in
 `src/styles/sillar-theme.css`.
 
@@ -84,8 +87,8 @@ rollback: [`docs/deploy.md`](./docs/deploy.md).
 
 ## Seasonal atmosphere
 
-It is resolved on the client from the date (northern hemisphere).  
-Holidays win over the season.
+It is resolved before the first paint from the date (northern hemisphere).  
+Holidays win over the season. The menu in the navbar picks the theme and the ambiance, and remembers them.
 
 Manual preview:
 
@@ -96,6 +99,7 @@ Manual preview:
 /?atmosphere=halloween
 /?atmosphere=christmas
 /?atmosphere=winter
+/?atmosphere=none
 ```
 
 ---

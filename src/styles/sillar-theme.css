@@ -20,14 +20,14 @@
 }
 
 :root[data-theme="dark"] {
-  --sl-color-bg: #0b1120;
+  --sl-color-bg: var(--color-night);
   --sl-color-surface: var(--color-slate-900);
   --sl-color-surface-2: var(--color-slate-800);
   --sl-color-text: var(--color-slate-100);
   --sl-color-muted: var(--color-slate-300);
   --sl-color-border: var(--color-slate-800);
   --sl-color-accent: var(--color-lena-soft);
-  --sl-color-on-accent: #0b1120;
+  --sl-color-on-accent: var(--color-night);
   --sl-color-primary: #ffffff;
   --sl-color-on-primary: var(--color-slate-900);
 }
@@ -42,7 +42,6 @@
   }
 
   .sl-button,
-  .sl-theme-toggle,
   .sl-chip {
     --sl-button-height: auto;
     border-width: 0;
@@ -50,15 +49,9 @@
   }
 
   /* Each button gets its highlight from its utilities: no extra glow or shrink. */
-  .sl-button:is(:hover, :active),
-  .sl-theme-toggle:is(:hover, :active) {
+  .sl-button:is(:hover, :active) {
     filter: none;
     transform: none;
-  }
-
-  /* No tooltip bubble: the button already has its accessible name. */
-  .sl-theme-toggle[data-tip]::after {
-    content: none;
   }
 
   .sl-back-to-top .sl-ring {

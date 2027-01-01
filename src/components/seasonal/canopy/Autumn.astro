@@ -1,0 +1,28 @@
+---
+import Leaf from '../Leaf.astro';
+
+// [x, y, size, turn]
+const leaves = [
+  [35, 58, 56, -25], [105, 38, 38, 30], [160, 88, 64, 10], [240, 52, 40, -40], [305, 92, 44, 55],
+  [375, 44, 30, -10], [455, 60, 26, 25], [565, 24, 24, 80], [760, 40, 30, -30], [835, 72, 48, 20],
+  [920, 46, 34, -55], [990, 96, 70, -8], [1070, 56, 42, 45], [1140, 108, 54, 22], [1185, 50, 46, -35],
+];
+const colors = ['#ea580c', '#b91c1c', '#d97706', '#c2410c', '#eab308'];
+---
+
+<svg viewBox="0 0 1200 180" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+  <g fill="none" stroke="#7c4a2d" stroke-linecap="round" stroke-width="8">
+    <path d="M-10 6C90 44 190 24 260 52s130 2 210 12M150 30c0 30 5 45 12 55M270 55c20 10 30 22 36 36" />
+    <path d="M1210 10C1110 52 1030 26 940 46s-130 0-200-10M1060 36c20 30 50 55 82 68M985 42c0 25 2 40 6 50" />
+  </g>
+  {leaves.map(([x, y, size, turn], i) => (
+    <g class="canopy-sway" style={`--beat: ${3 + (i % 4)}s`}>
+      <Leaf season="autumn" x={x!} y={y!} size={size!} turn={turn} fill={colors[i % colors.length]!} />
+    </g>
+  ))}
+  {[[500, 120], [640, 66], [720, 145], [420, 150]].map(([x, y], i) => (
+    <g class="canopy-bob" style={`--beat: ${3 + i}s`}>
+      <Leaf season="autumn" x={x!} y={y!} size={24} turn={i * 70} fill={colors[i]!} />
+    </g>
+  ))}
+</svg>

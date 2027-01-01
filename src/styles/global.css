@@ -12,6 +12,8 @@
 @import "@sillarui/styles/parts/motion.css";
 @import "./sillar-theme.css";
 @import "./seasonal-atmosphere.css";
+@import "./seasons.css";
+@import "./season-canopy.css";
 @import "./projects.css";
 @import "./motion.css";
 @import "./off-record.css";
@@ -27,6 +29,7 @@
   --color-lena: #4f81e8;
   --color-lena-soft: #7aa7ff;
   --color-paper: #f6f8fb;
+  --color-night: #0b1120;
 }
 
 @layer base {
@@ -40,7 +43,7 @@
   }
 
   html.dark {
-    background-color: #0b1120;
+    background-color: var(--color-night);
     color: #f1f5f9;
     scrollbar-color: #475569 #0f172a;
   }
@@ -85,7 +88,7 @@
 
 /* Blueprint graph-paper background */
 .bg-grid {
-  background-color: #f6f8fb;
+  background-color: var(--color-paper);
   background-image:
     linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
@@ -95,7 +98,7 @@
 }
 
 html.dark .bg-grid {
-  background-color: #0b1120;
+  background-color: var(--color-night);
   background-image:
     linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px),

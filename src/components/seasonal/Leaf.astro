@@ -1,0 +1,22 @@
+---
+/** The season's motif placed inside an SVG drawing. */
+import { leafShapes } from '../../lib/season/leaves';
+import type { AtmosphereId } from '../../lib/season';
+
+interface Props {
+  season: AtmosphereId;
+  x: number;
+  y: number;
+  size: number;
+  fill: string;
+  turn?: number;
+  class?: string;
+  beat?: number;
+}
+
+const { season, x, y, size, fill, turn = 0, class: className, beat } = Astro.props;
+---
+
+<g transform={`translate(${x} ${y}) rotate(${turn}) scale(${size / 24}) translate(-12 -12)`}>
+  <g fill={fill} class={className} style={beat ? `--beat: ${beat}s` : undefined} set:html={leafShapes[season].replaceAll('stroke="#000"', `stroke="${fill}"`)} />
+</g>

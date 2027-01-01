@@ -1,0 +1,19 @@
+---
+/** The hero art of every season; CSS shows the active one (season-canopy.css). */
+import Autumn from './canopy/Autumn.astro';
+import Christmas from './canopy/Christmas.astro';
+import Halloween from './canopy/Halloween.astro';
+import Spring from './canopy/Spring.astro';
+import Summer from './canopy/Summer.astro';
+import Winter from './canopy/Winter.astro';
+
+const art = { spring: Spring, summer: Summer, autumn: Autumn, halloween: Halloween, christmas: Christmas, winter: Winter };
+---
+
+<div class="season-canopy" data-season-canopy aria-hidden="true">
+  {Object.entries(art).map(([season, Art]) => (
+    <div data-season={season} class="season-canopy-art h-full">
+      <Art />
+    </div>
+  ))}
+</div>

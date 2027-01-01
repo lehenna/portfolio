@@ -11,16 +11,16 @@ export const ATMOSPHERE_IDS: AtmosphereId[] = [
 
 export const atmosphereMeta: Record<AtmosphereId, AtmosphereMeta> = {
   spring: {
-    particles: { count: 42, sizeMin: 9, sizeRange: 13, driftSpan: 140, opacityMin: 0.58, opacityRange: 0.38 },
+    particles: { count: 46, sizeMin: 12, sizeRange: 16, driftSpan: 140, opacityMin: 0.58, opacityRange: 0.38 },
   },
   summer: {
     particles: { count: 34, sizeMin: 9, sizeRange: 13, driftSpan: 140, opacityMin: 0.58, opacityRange: 0.38 },
   },
   autumn: {
-    particles: { count: 38, sizeMin: 9, sizeRange: 13, driftSpan: 140, opacityMin: 0.58, opacityRange: 0.38 },
+    particles: { count: 42, sizeMin: 14, sizeRange: 18, driftSpan: 140, opacityMin: 0.58, opacityRange: 0.38 },
   },
   halloween: {
-    particles: { count: 26, sizeMin: 14, sizeRange: 16, driftSpan: 140, opacityMin: 0.58, opacityRange: 0.38 },
+    particles: { count: 22, sizeMin: 22, sizeRange: 20, driftSpan: 140, opacityMin: 0.58, opacityRange: 0.38 },
   },
   christmas: {
     particles: { count: 56, sizeMin: 12, sizeRange: 16, driftSpan: 100, opacityMin: 0.78, opacityRange: 0.22 },
@@ -44,7 +44,3 @@ export const LIGHT_CLUSTERS: LightCluster[] = [
 ];
 
 export const LIGHT_COUNT = 16;
-
-export function isSnowAtmosphere(id: AtmosphereId): boolean {
-  return id === 'christmas' || id === 'winter';
-}

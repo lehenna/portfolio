@@ -4,18 +4,24 @@ import Typewriter from '@sillarui/astro/Typewriter.astro';
 import { getPortfolioData, type Lang } from '../data/portfolio';
 import BrandIcon from './BrandIcon.astro';
 import HeroPortrait from './HeroPortrait.astro';
+import SeasonCanopy from './seasonal/SeasonCanopy.astro';
 
 interface Props {
   lang?: Lang;
 }
 
 const { lang = 'es' } = Astro.props;
-const { profile, hero } = getPortfolioData(lang);
+const { profile, hero, ui } = getPortfolioData(lang);
 ---
 
 <section id="home" class="relative overflow-hidden border-b-2 border-slate-300/80 dark:border-slate-800">
-  <div class="mx-auto grid max-w-6xl grid-cols-1 items-end gap-4 px-4 pt-10 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:pt-12">
+  <SeasonCanopy />
+  <div class="hero-grid relative mx-auto grid max-w-6xl grid-cols-1 items-end gap-4 px-4 pt-10 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:pt-12">
     <div class="relative z-10 pb-0 lg:col-span-6 lg:pb-20">
+      <p class="season-badge">
+        <i aria-hidden="true"></i>
+        {Object.entries(ui.seasons).map(([season, name]) => <span data-season={season}>{name}</span>)}
+      </p>
       <div class="relative select-none" data-animate="rise">
         <span
           aria-hidden="true"

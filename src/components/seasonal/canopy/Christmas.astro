@@ -1,0 +1,31 @@
+---
+import Leaf from '../Leaf.astro';
+
+const swags = [0, 200, 400, 600, 800, 1000];
+const bulbs = ['#ef4444', '#fbbf24', '#38bdf8', '#f472b6', '#a78bfa'];
+// Points along each swag's curve.
+const along = [[25, 30], [62, 55], [100, 63], [138, 55], [175, 30]];
+---
+
+<svg viewBox="0 0 1200 180" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+  {swags.map((start, s) => (
+    <g transform={`translate(${start} 0)`}>
+      <path d="M0 8Q100 112 200 8" fill="none" stroke="#166534" stroke-width="20" stroke-linecap="round" />
+      <path d="M0 8Q100 112 200 8" fill="none" stroke="#15803d" stroke-width="32" stroke-dasharray="3 7" />
+      {along.map(([x, y], i) => (
+        <g class="canopy-glow" style={`--beat: ${1.2 + ((i + s) % 4) * 0.4}s`}>
+          <circle cx={x} cy={y! + 14} r="13" fill={bulbs[(i + s) % bulbs.length]} opacity="0.3" />
+          <circle cx={x} cy={y! + 14} r="6" fill={bulbs[(i + s) % bulbs.length]} />
+        </g>
+      ))}
+      <Leaf season="christmas" x={0} y={18} size={52} fill="#dc2626" />
+    </g>
+  ))}
+  {[100, 300, 500, 700, 900, 1100].map((x, i) => (
+    <g class="canopy-sway" style={`--beat: ${4 + (i % 3)}s`}>
+      <path d={`M${x} 66v${i % 2 ? 58 : 34}`} stroke="#a16207" stroke-width="2" />
+      <circle cx={x} cy={i % 2 ? 142 : 118} r="19" fill={i % 2 ? '#b91c1c' : '#d97706'} />
+      <circle cx={x - 7} cy={i % 2 ? 135 : 111} r="5" fill="#fff" opacity="0.6" />
+    </g>
+  ))}
+</svg>

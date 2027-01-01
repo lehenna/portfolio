@@ -1,0 +1,29 @@
+---
+import Leaf from '../Leaf.astro';
+
+// [x, y, size, turn]
+const blossoms = [
+  [40, 62, 44, 0], [105, 44, 30, 40], [170, 82, 52, 12], [250, 58, 28, 70], [300, 96, 38, 5],
+  [372, 40, 26, 22], [452, 52, 20, 51], [700, 30, 22, 0], [792, 50, 32, 33], [862, 74, 46, 8],
+  [940, 46, 28, 62], [1002, 92, 56, 20], [1076, 58, 34, 44], [1150, 104, 48, 3], [1188, 40, 38, 15],
+];
+const petals = [[215, 150], [420, 112], [560, 70], [660, 128], [905, 142], [1055, 160]];
+---
+
+<svg viewBox="0 0 1200 180" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+  <g fill="none" stroke="#8d5a4a" stroke-linecap="round">
+    <path d="M-10 8C90 40 170 30 250 58S380 44 470 52M130 35C150 65 190 85 300 96M60 24c-20 20-20 30-20 40" stroke-width="7" />
+    <path d="M1210 14C1110 50 1040 30 940 46S780 40 690 28M1070 38c10 30 40 58 80 66M960 44c10 25 20 40 42 48M860 44v30" stroke-width="7" />
+  </g>
+  {blossoms.map(([x, y, size, turn], i) => (
+    <g class="canopy-sway" style={`--beat: ${4 + (i % 4)}s`}>
+      <Leaf season="spring" x={x!} y={y!} size={size!} turn={turn} fill={i % 3 === 0 ? '#f472b6' : '#f9a8d4'} />
+      <circle cx={x} cy={y} r={size! / 10} fill="#be185d" />
+    </g>
+  ))}
+  {petals.map(([x, y], i) => (
+    <g class="canopy-bob" style={`--beat: ${3 + (i % 3)}s`}>
+      <ellipse cx={x} cy={y} rx="7" ry="4" fill="#f9a8d4" transform={`rotate(${i * 47} ${x} ${y})`} />
+    </g>
+  ))}
+</svg>

@@ -1,0 +1,25 @@
+---
+import Leaf from '../Leaf.astro';
+
+// [x, y, size, turn]
+const fronds = [
+  [20, 30, 150, 145], [110, 12, 120, 185], [200, 26, 90, 205], [285, 4, 70, 170],
+  [1190, 40, 160, 215], [1095, 10, 120, 175], [1000, 24, 84, 150],
+];
+const rays = Array.from({ length: 16 }, (_, i) => i * 22.5);
+---
+
+<svg viewBox="0 0 1200 180" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+  <g class="canopy-spin">
+    {rays.map((turn) => <path d="M596 -24h8l-4 190z" fill="#f59e0b" opacity="0.55" transform={`rotate(${turn} 600 -10)`} />)}
+    <circle cx="600" cy="-10" r="190" fill="none" />
+  </g>
+  <circle cx="600" cy="-10" r="82" fill="#fbbf24" />
+  <circle cx="600" cy="-10" r="62" fill="#fde68a" />
+  {fronds.map(([x, y, size, turn], i) => (
+    <g class="canopy-sway" style={`--beat: ${5 + (i % 3)}s`}>
+      <Leaf season="summer" x={x!} y={y!} size={size!} turn={turn} fill={i % 2 ? '#16a34a' : '#0f766e'} />
+    </g>
+  ))}
+  <path d="M340 150q25-18 50 0t50 0t50 0M760 138q25-18 50 0t50 0t50 0" fill="none" stroke="#06b6d4" stroke-width="7" stroke-linecap="round" />
+</svg>

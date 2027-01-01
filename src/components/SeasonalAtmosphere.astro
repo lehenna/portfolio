@@ -1,7 +1,7 @@
 ---
 /**
  * Seasonal atmosphere behind the content.
- * Preview: ?atmosphere=spring|summer|autumn|halloween|christmas|winter
+ * Preview: ?atmosphere=spring|summer|autumn|halloween|christmas|winter|none
  */
 import SeasonalProps from './seasonal/SeasonalProps.astro';
 ---
@@ -9,7 +9,6 @@ import SeasonalProps from './seasonal/SeasonalProps.astro';
 <div
   id="seasonal-atmosphere"
   class="seasonal-atmosphere"
-  data-atmosphere=""
   aria-hidden="true"
 >
   <div class="seasonal-tint"></div>
@@ -19,7 +18,7 @@ import SeasonalProps from './seasonal/SeasonalProps.astro';
 </div>
 
 <script>
-  import { applyAtmosphere } from '../lib/season/index';
+  import { initAtmosphere } from '../lib/season';
 
-  applyAtmosphere();
+  initAtmosphere();
 </script>

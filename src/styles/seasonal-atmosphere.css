@@ -1,5 +1,10 @@
-﻿.seasonal-atmosphere {
+.seasonal-atmosphere {
     pointer-events: none;
+  }
+
+  .seasonal-atmosphere.is-paused *,
+  .is-paused * {
+    animation-play-state: paused !important;
   }
 
   .seasonal-atmosphere.is-ready .seasonal-tint,
@@ -45,15 +50,15 @@
   .prop-tree {
     position: absolute;
     bottom: 0;
-    width: min(28vw, 230px);
+    width: min(28vw, 250px);
     height: auto;
-    opacity: 0.48;
+    opacity: 0.7;
     transform-origin: 50% 100%;
     color: currentColor;
   }
 
   html.dark .prop-tree {
-    opacity: 0.4;
+    opacity: 0.55;
   }
 
   .prop-tree--left {
@@ -207,7 +212,6 @@
     position: absolute;
     border-radius: 9999px;
     background: rgba(255, 255, 255, 0.55);
-    filter: blur(1px);
     opacity: 0.55;
     animation: cloud-drift 28s linear infinite;
   }
@@ -341,7 +345,6 @@
     border-radius: 9999px;
     background:
       radial-gradient(circle at 50% 50%, rgba(254, 243, 199, 0.95) 0%, rgba(251, 191, 36, 0.45) 38%, transparent 68%);
-    filter: blur(2px);
     animation: sun-breathe 8s ease-in-out infinite;
   }
 
@@ -357,7 +360,6 @@
     aspect-ratio: 1;
     border-radius: 9999px;
     background: radial-gradient(circle, rgba(249, 115, 22, 0.45), transparent 68%);
-    filter: blur(8px);
     animation: glow-pulse 4s ease-in-out infinite;
   }
 
@@ -386,199 +388,86 @@
     display: none;
   }
 
-  /* —— Spring —— */
-  .seasonal-atmosphere[data-atmosphere='spring'] .seasonal-tint {
+  /* Tint, ground and particles come from the season tokens (seasons.css). */
+  .seasonal-tint {
     background:
-      radial-gradient(ellipse 75% 55% at 12% 0%, rgba(255, 162, 199, 0.38), transparent 62%),
-      radial-gradient(ellipse 65% 50% at 92% 8%, rgba(255, 200, 220, 0.28), transparent 58%),
-      radial-gradient(ellipse 50% 40% at 50% 100%, rgba(254, 226, 226, 0.2), transparent 55%);
+      radial-gradient(ellipse 80% 60% at 8% 0%, color-mix(in oklab, var(--season-glow-a, transparent) var(--season-glow, 45%), transparent), transparent 65%),
+      radial-gradient(ellipse 70% 55% at 96% 10%, color-mix(in oklab, var(--season-glow-b, transparent) var(--season-glow, 45%), transparent), transparent 62%),
+      radial-gradient(ellipse 90% 45% at 50% 100%, color-mix(in oklab, var(--season-glow-a, transparent) var(--season-glow, 45%), transparent), transparent 60%);
   }
 
-  html.dark .seasonal-atmosphere[data-atmosphere='spring'] .seasonal-tint {
-    background:
-      radial-gradient(ellipse 75% 55% at 12% 0%, rgba(244, 114, 182, 0.22), transparent 62%),
-      radial-gradient(ellipse 65% 50% at 92% 8%, rgba(251, 182, 206, 0.16), transparent 58%);
+  .prop-ground {
+    background: radial-gradient(ellipse at center, color-mix(in oklab, var(--season-ground, transparent) 70%, transparent), transparent 70%);
   }
 
-  .seasonal-atmosphere[data-atmosphere='spring'] .prop-ground {
+  /* The left side is where the hero text is: its trees stay faint so it reads cleanly. */
+  :root .seasonal-atmosphere :is(.prop-xmas--left, .prop-tree--left, .prop-tree--mid-left, .prop-spooky--left) {
+    opacity: 0.28;
+  }
+
+  .seasonal-particle {
+    background: var(--leaf, var(--season-particle));
+    mask: var(--season-leaf) center / contain no-repeat;
+  }
+
+  :root[data-atmosphere='spring'] :is(.prop-ground, .prop-tree, .prop-bush) {
     display: block;
-    background: radial-gradient(ellipse at center, rgba(244, 114, 182, 0.28), transparent 70%);
+    color: #e0759a;
   }
 
-  .seasonal-atmosphere[data-atmosphere='spring'] .prop-tree,
-  .seasonal-atmosphere[data-atmosphere='spring'] .prop-bush {
-    display: block;
-    color: #e091a8;
-  }
-
-  html.dark .seasonal-atmosphere[data-atmosphere='spring'] .prop-tree,
-  html.dark .seasonal-atmosphere[data-atmosphere='spring'] .prop-bush {
-    color: #f9a8c4;
-  }
-
-  .seasonal-atmosphere[data-atmosphere='spring'] .seasonal-particle {
-    border-radius: 62% 38% 62% 38%;
-    background: linear-gradient(135deg, #ffd0e0, #ff8fb8 50%, #ec4899);
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.35) inset,
-      0 2px 6px rgba(236, 72, 153, 0.25);
+  :root[data-atmosphere='spring'] .seasonal-particle {
     animation-name: sakura-fall;
   }
 
-  /* —— Summer —— */
-  .seasonal-atmosphere[data-atmosphere='summer'] .seasonal-tint {
-    background:
-      radial-gradient(ellipse 85% 60% at 88% -8%, rgba(251, 191, 36, 0.36), transparent 58%),
-      radial-gradient(ellipse 55% 45% at 8% 100%, rgba(56, 189, 248, 0.16), transparent 52%),
-      linear-gradient(180deg, rgba(254, 243, 199, 0.12), transparent 35%);
-  }
-
-  html.dark .seasonal-atmosphere[data-atmosphere='summer'] .seasonal-tint {
-    background:
-      radial-gradient(ellipse 85% 60% at 88% -8%, rgba(251, 191, 36, 0.2), transparent 58%),
-      radial-gradient(ellipse 55% 45% at 8% 100%, rgba(56, 189, 248, 0.1), transparent 52%);
-  }
-
-  .seasonal-atmosphere[data-atmosphere='summer'] .prop-sun,
-  .seasonal-atmosphere[data-atmosphere='summer'] .prop-sun-rays,
-  .seasonal-atmosphere[data-atmosphere='summer'] .prop-cloud,
-  .seasonal-atmosphere[data-atmosphere='summer'] .prop-ground,
-  .seasonal-atmosphere[data-atmosphere='summer'] .prop-bush {
+  :root[data-atmosphere='summer'] :is(.prop-sun, .prop-sun-rays, .prop-cloud, .prop-ground, .prop-bush, .prop-tree) {
     display: block;
   }
 
-  .seasonal-atmosphere[data-atmosphere='summer'] .prop-ground {
-    background: radial-gradient(ellipse at center, rgba(74, 222, 128, 0.22), transparent 70%);
+  :root[data-atmosphere='summer'] :is(.prop-tree, .prop-bush) {
+    color: #16a34a;
   }
 
-  .seasonal-atmosphere[data-atmosphere='summer'] .prop-bush {
-    color: #4ade80;
-  }
-
-  html.dark .seasonal-atmosphere[data-atmosphere='summer'] .prop-bush {
-    color: #86efac;
-  }
-
-  .seasonal-atmosphere[data-atmosphere='summer'] .prop-tree {
-    display: block;
-    color: #22c55e;
-  }
-
-  html.dark .seasonal-atmosphere[data-atmosphere='summer'] .prop-tree {
-    color: #4ade80;
-  }
-
-  .seasonal-atmosphere[data-atmosphere='summer'] .seasonal-particle {
+  :root[data-atmosphere='summer'] .seasonal-particle {
     border-radius: 9999px;
-    background: radial-gradient(circle, rgba(255, 251, 235, 0.95), rgba(251, 191, 36, 0.25));
-    box-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+    background: radial-gradient(circle, #fff7d6 10%, #f59e0b 45%, transparent 72%);
+    mask: none;
     animation-name: mote-drift;
   }
 
-  /* —— Autumn —— */
-  .seasonal-atmosphere[data-atmosphere='autumn'] .seasonal-tint {
-    background:
-      radial-gradient(ellipse 70% 50% at 18% 0%, rgba(251, 146, 60, 0.3), transparent 58%),
-      radial-gradient(ellipse 60% 45% at 95% 12%, rgba(220, 38, 38, 0.16), transparent 52%),
-      radial-gradient(ellipse 50% 40% at 40% 100%, rgba(180, 83, 9, 0.12), transparent 55%);
-  }
-
-  html.dark .seasonal-atmosphere[data-atmosphere='autumn'] .seasonal-tint {
-    background:
-      radial-gradient(ellipse 70% 50% at 18% 0%, rgba(251, 146, 60, 0.18), transparent 58%),
-      radial-gradient(ellipse 60% 45% at 95% 12%, rgba(248, 113, 113, 0.12), transparent 52%);
-  }
-
-  .seasonal-atmosphere[data-atmosphere='autumn'] .prop-ground,
-  .seasonal-atmosphere[data-atmosphere='autumn'] .prop-tree,
-  .seasonal-atmosphere[data-atmosphere='autumn'] .prop-bush {
+  :root[data-atmosphere='autumn'] :is(.prop-ground, .prop-tree, .prop-bush) {
     display: block;
     color: #c2410c;
   }
 
-  .seasonal-atmosphere[data-atmosphere='autumn'] .prop-ground {
-    background: radial-gradient(ellipse at center, rgba(234, 88, 12, 0.28), transparent 70%);
-  }
-
-  html.dark .seasonal-atmosphere[data-atmosphere='autumn'] .prop-tree,
-  html.dark .seasonal-atmosphere[data-atmosphere='autumn'] .prop-bush {
-    color: #fb923c;
-  }
-
-  .seasonal-atmosphere[data-atmosphere='autumn'] .seasonal-particle {
-    clip-path: polygon(50% 0%, 82% 32%, 100% 52%, 72% 100%, 28% 100%, 0% 52%, 18% 32%);
-    background: var(--leaf, #ea580c);
-    box-shadow: 0 2px 4px rgba(124, 45, 18, 0.25);
+  :root[data-atmosphere='autumn'] .seasonal-particle {
     animation-name: leaf-fall;
   }
 
-  /* —— Halloween —— */
-  .seasonal-atmosphere[data-atmosphere='halloween'] .seasonal-tint {
-    background:
-      radial-gradient(ellipse 75% 55% at 50% 100%, rgba(154, 52, 18, 0.28), transparent 58%),
-      radial-gradient(ellipse 55% 45% at 8% 8%, rgba(88, 28, 135, 0.22), transparent 52%),
-      radial-gradient(ellipse 45% 40% at 92% 18%, rgba(234, 88, 12, 0.2), transparent 52%);
-  }
-
-  html.dark .seasonal-atmosphere[data-atmosphere='halloween'] .seasonal-tint {
-    background:
-      radial-gradient(ellipse 75% 55% at 50% 100%, rgba(249, 115, 22, 0.18), transparent 58%),
-      radial-gradient(ellipse 55% 45% at 8% 8%, rgba(168, 85, 247, 0.18), transparent 52%),
-      radial-gradient(ellipse 45% 40% at 92% 18%, rgba(251, 146, 60, 0.14), transparent 52%);
-  }
-
-  .seasonal-atmosphere[data-atmosphere='halloween'] .prop-pumpkin-glow,
-  .seasonal-atmosphere[data-atmosphere='halloween'] .prop-spooky,
-  .seasonal-atmosphere[data-atmosphere='halloween'] .prop-pumpkin,
-  .seasonal-atmosphere[data-atmosphere='halloween'] .prop-moon,
-  .seasonal-atmosphere[data-atmosphere='halloween'] .prop-ground {
+  :root[data-atmosphere='halloween'] :is(.prop-pumpkin-glow, .prop-spooky, .prop-pumpkin, .prop-ground) {
     display: block;
   }
 
-  .seasonal-atmosphere[data-atmosphere='halloween'] .prop-ground {
-    background: radial-gradient(ellipse at center, rgba(88, 28, 135, 0.28), transparent 70%);
-  }
-
-  .seasonal-atmosphere[data-atmosphere='halloween'] .seasonal-particle {
-    width: var(--size, 18px);
-    height: calc(var(--size, 18px) * 0.42);
-    border-radius: 50%;
-    background: #312e81;
-    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.2);
-    opacity: 0.55;
+  :root[data-atmosphere='halloween'] .seasonal-particle {
+    mask-image: var(--shape-bat);
     animation-name: bat-glide;
   }
 
-  html.dark .seasonal-atmosphere[data-atmosphere='halloween'] .seasonal-particle {
-    background: #c4b5fd;
-    opacity: 0.45;
-  }
-
-  /* —— Christmas —— */
-  .seasonal-atmosphere[data-atmosphere='christmas'] .seasonal-tint {
-    background:
-      radial-gradient(ellipse 65% 45% at 12% 0%, rgba(220, 38, 38, 0.18), transparent 55%),
-      radial-gradient(ellipse 60% 45% at 88% 0%, rgba(22, 163, 74, 0.16), transparent 55%),
-      radial-gradient(ellipse 80% 55% at 50% 100%, rgba(147, 197, 253, 0.22), transparent 58%);
-  }
-
-  html.dark .seasonal-atmosphere[data-atmosphere='christmas'] .seasonal-tint {
-    background:
-      radial-gradient(ellipse 65% 45% at 12% 0%, rgba(248, 113, 113, 0.14), transparent 55%),
-      radial-gradient(ellipse 60% 45% at 88% 0%, rgba(74, 222, 128, 0.12), transparent 55%),
-      radial-gradient(ellipse 80% 55% at 50% 100%, rgba(147, 197, 253, 0.12), transparent 58%);
-  }
-
-  .seasonal-atmosphere[data-atmosphere='christmas'] .prop-xmas {
+  :root[data-atmosphere='christmas'] :is(.prop-xmas, .seasonal-lights, .prop-ground) {
     display: block;
   }
 
-  .seasonal-atmosphere[data-atmosphere='christmas'] .seasonal-lights {
+  :root[data-atmosphere='christmas'] .seasonal-particle,
+  :root[data-atmosphere='winter'] .seasonal-particle {
+    mask-image: var(--leaf-winter);
+    animation-name: snow-fall;
+  }
+
+  :root[data-atmosphere='winter'] :is(.prop-xmas, .prop-ground) {
     display: block;
   }
 
   /* Lights only near the trees and sides, never over the navbar */
-  .seasonal-atmosphere[data-atmosphere='christmas'] .seasonal-light {
+  .seasonal-light {
     position: absolute;
     top: var(--y, 70%);
     left: var(--x, 8%);
@@ -588,68 +477,8 @@
     background: var(--color, #fbbf24);
     box-shadow:
       0 0 6px var(--color, #fbbf24),
-      0 0 16px color-mix(in srgb, var(--color, #fbbf24) 60%, transparent);
+      0 0 18px color-mix(in srgb, var(--color, #fbbf24) 60%, transparent);
     animation: bulb-twinkle var(--twinkle, 2.4s) ease-in-out var(--delay, 0s) infinite;
-    opacity: 0.85;
-  }
-
-  /* Light theme snow: dark slate flakes (real contrast on paper) */
-  .seasonal-atmosphere[data-atmosphere='christmas'] .seasonal-particle,
-  .seasonal-atmosphere[data-atmosphere='winter'] .seasonal-particle {
-    border-radius: 9999px;
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    opacity: 1 !important;
-    animation-name: snow-fall;
-  }
-
-  .seasonal-atmosphere[data-atmosphere='christmas'] .seasonal-particle::before,
-  .seasonal-atmosphere[data-atmosphere='winter'] .seasonal-particle::before {
-    content: '❄';
-    position: absolute;
-    inset: 50% auto auto 50%;
-    translate: -50% -50%;
-    font-size: calc(var(--size, 14px) * 1.15);
-    line-height: 1;
-    color: #475569;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
-    filter: drop-shadow(0 1px 1px rgba(15, 23, 42, 0.18));
-  }
-
-  html.dark .seasonal-atmosphere[data-atmosphere='christmas'] .seasonal-particle::before,
-  html.dark .seasonal-atmosphere[data-atmosphere='winter'] .seasonal-particle::before {
-    color: #f8fafc;
-    text-shadow:
-      0 0 6px rgba(255, 255, 255, 0.9),
-      0 0 14px rgba(186, 230, 253, 0.65);
-    filter: none;
-  }
-
-  /* —— Winter —— */
-  .seasonal-atmosphere[data-atmosphere='winter'] .seasonal-tint {
-    background:
-      radial-gradient(ellipse 75% 50% at 50% 0%, rgba(147, 197, 253, 0.35), transparent 58%),
-      radial-gradient(ellipse 55% 45% at 100% 80%, rgba(148, 163, 184, 0.18), transparent 52%);
-  }
-
-  html.dark .seasonal-atmosphere[data-atmosphere='winter'] .seasonal-tint {
-    background:
-      radial-gradient(ellipse 75% 50% at 50% 0%, rgba(125, 211, 252, 0.16), transparent 58%),
-      radial-gradient(ellipse 55% 45% at 100% 80%, rgba(148, 163, 184, 0.1), transparent 52%);
-  }
-
-  .seasonal-atmosphere[data-atmosphere='winter'] .prop-xmas,
-  .seasonal-atmosphere[data-atmosphere='winter'] .prop-ground {
-    display: block;
-  }
-
-  .seasonal-atmosphere[data-atmosphere='winter'] .prop-ground {
-    background: radial-gradient(ellipse at center, rgba(226, 232, 240, 0.55), transparent 70%);
-  }
-
-  html.dark .seasonal-atmosphere[data-atmosphere='winter'] .prop-ground {
-    background: radial-gradient(ellipse at center, rgba(148, 163, 184, 0.22), transparent 70%);
   }
 
   @keyframes tree-sway-left {
@@ -839,4 +668,8 @@
     .seasonal-atmosphere .seasonal-particle {
       display: none;
     }
+  }
+
+  :root[data-motion='minimal'] :is(.seasonal-atmosphere, [data-season-canopy]) * {
+    animation: none !important;
   }

@@ -1,0 +1,54 @@
+---
+import ChoiceItem from '@sillarui/astro/ChoiceItem.astro';
+import Icon from '@sillarui/astro/Icon.astro';
+import PopoverContent from '@sillarui/astro/PopoverContent.astro';
+import PopoverRoot from '@sillarui/astro/PopoverRoot.astro';
+import PopoverTrigger from '@sillarui/astro/PopoverTrigger.astro';
+import RadioGroupRoot from '@sillarui/astro/RadioGroupRoot.astro';
+import SegmentedRoot from '@sillarui/astro/SegmentedRoot.astro';
+import { ATMOSPHERE_IDS } from '../lib/season/meta';
+import { getPortfolioData, type Lang } from '../data/portfolio';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const { ui } = getPortfolioData(lang);
+const themes = [
+  { value: 'system', label: ui.themeSystem },
+  { value: 'light', label: ui.themeLight },
+  { value: 'dark', label: ui.themeDark },
+];
+const ambiances = [
+  { value: 'auto', label: ui.ambianceAuto },
+  ...ATMOSPHERE_IDS.map((id) => ({ value: id, label: ui.seasons[id] })),
+  { value: 'none', label: ui.ambianceNone },
+];
+---
+
+<!--
+  Theme: Sillar UI saves and applies it (data-sl="preferences", data-pref).
+  Ambiance: the season runtime listens to the "ambiance" radios.
+-->
+<PopoverRoot>
+  <PopoverTrigger
+    target="appearance-menu"
+    aria-label={ui.appearance}
+    class="h-8 gap-1 border border-slate-300 bg-white px-2 text-slate-700 transition-colors hover:border-slate-900 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-white dark:hover:text-white"
+  >
+    <span class="appearance-mark" aria-hidden="true"></span>
+    <Icon name="chevronDown" size={14} />
+  </PopoverTrigger>
+  <PopoverContent id="appearance-menu" aria-label={ui.appearance} class="appearance-panel">
+    <div data-sl="preferences" class="flex flex-col gap-1.5">
+      <p class="appearance-title" aria-hidden="true">{ui.theme}</p>
+      <SegmentedRoot legend={ui.theme}>
+        {themes.map(({ value, label }) => <ChoiceItem name="theme" value={value} label={label} data-pref="theme" />)}
+      </SegmentedRoot>
+    </div>
+    <RadioGroupRoot legend={ui.ambiance} class="appearance-ambiance">
+      {ambiances.map(({ value, label }) => <ChoiceItem name="ambiance" value={value} label={label} />)}
+    </RadioGroupRoot>
+  </PopoverContent>
+</PopoverRoot>

@@ -1,0 +1,193 @@
+/*
+ * The season is the protagonist: each one redefines the site's tokens (accent, paper, night,
+ * neutral hue), so every component changes with it. Without a season ("none") the base
+ * palette of global.css applies.
+ */
+:root[data-atmosphere='spring'] {
+  --season-hue: 350;
+  --season-chroma: 1;
+  --color-lena: #be185d;
+  --color-lena-soft: #f9a8d4;
+  --color-steel: #c25e86;
+  --color-paper: #fdf0f6;
+  --color-night: #1d0f19;
+  --season-glow-a: #f472b6;
+  --season-glow-b: #fbcfe8;
+  --season-ground: #f472b6;
+  --season-particle: #ec6aa0;
+}
+
+:root[data-atmosphere='summer'] {
+  --season-hue: 200;
+  --season-chroma: 1.1;
+  --color-lena: #0f766e;
+  --color-lena-soft: #5eead4;
+  --color-steel: #d97706;
+  --color-paper: #fff7dd;
+  --color-night: #05201f;
+  --season-glow-a: #fbbf24;
+  --season-glow-b: #22d3ee;
+  --season-ground: #4ade80;
+  --season-particle: #f59e0b;
+}
+
+:root[data-atmosphere='autumn'] {
+  --season-hue: 55;
+  --season-chroma: 1;
+  --color-lena: #a8460a;
+  --color-lena-soft: #fdba74;
+  --color-steel: #b91c1c;
+  --color-paper: #fbf0e1;
+  --color-night: #1e1109;
+  --season-glow-a: #f97316;
+  --season-glow-b: #dc2626;
+  --season-ground: #ea580c;
+  --season-particle: #ea580c;
+}
+
+:root[data-atmosphere='halloween'] {
+  --season-hue: 300;
+  --season-chroma: 1.25;
+  --color-lena: #7e22ce;
+  --color-lena-soft: #fb923c;
+  --color-steel: #ea580c;
+  --color-paper: #f3ecfb;
+  --color-night: #120920;
+  --season-glow-a: #9333ea;
+  --season-glow-b: #f97316;
+  --season-ground: #7e22ce;
+  --season-particle: #3b0764;
+}
+
+:root[data-atmosphere='christmas'] {
+  --season-hue: 155;
+  --season-chroma: 1.05;
+  --color-lena: #b91c1c;
+  --color-lena-soft: #fca5a5;
+  --color-steel: #15803d;
+  --color-paper: #eff8f0;
+  --color-night: #07190f;
+  --season-glow-a: #dc2626;
+  --season-glow-b: #16a34a;
+  --season-ground: #bfdbfe;
+  --season-particle: #3b6ea5;
+}
+
+:root[data-atmosphere='winter'] {
+  --season-hue: 238;
+  --season-chroma: 1.2;
+  --color-lena: #0369a1;
+  --color-lena-soft: #7dd3fc;
+  --color-steel: #64748b;
+  --color-paper: #ecf6fd;
+  --color-night: #07121f;
+  --season-glow-a: #60a5fa;
+  --season-glow-b: #a5f3fc;
+  --season-ground: #cbd5e1;
+  --season-particle: #3b6ea5;
+}
+
+:root.dark[data-atmosphere] {
+  --season-glow: 28%;
+}
+
+:root.dark[data-atmosphere='halloween'] { --season-particle: #c4b5fd; }
+:root.dark:is([data-atmosphere='christmas'], [data-atmosphere='winter']) { --season-particle: #f1f5f9; }
+
+:root[data-atmosphere]:not([data-atmosphere='none']) {
+  --season-on: 1;
+
+  /* Tailwind's slate lightness, in the season's hue: contrast stays, the color changes. */
+  --color-slate-50: oklch(98.4% calc(0.012 * var(--season-chroma)) var(--season-hue));
+  --color-slate-100: oklch(96.8% calc(0.02 * var(--season-chroma)) var(--season-hue));
+  --color-slate-200: oklch(92.9% calc(0.032 * var(--season-chroma)) var(--season-hue));
+  --color-slate-300: oklch(86.9% calc(0.048 * var(--season-chroma)) var(--season-hue));
+  --color-slate-400: oklch(68% calc(0.06 * var(--season-chroma)) var(--season-hue));
+  --color-slate-500: oklch(53% calc(0.064 * var(--season-chroma)) var(--season-hue));
+  --color-slate-600: oklch(44% calc(0.062 * var(--season-chroma)) var(--season-hue));
+  --color-slate-700: oklch(37% calc(0.06 * var(--season-chroma)) var(--season-hue));
+  --color-slate-800: oklch(29% calc(0.052 * var(--season-chroma)) var(--season-hue));
+  --color-slate-900: oklch(21% calc(0.045 * var(--season-chroma)) var(--season-hue));
+  --color-slate-950: oklch(14% calc(0.032 * var(--season-chroma)) var(--season-hue));
+
+  /* Sections let the atmosphere through. */
+  & main > :is(section, div):not(#home) {
+    background-color: color-mix(in oklab, color-mix(in oklab, var(--color-lena) 6%, var(--sl-color-surface)) 82%, transparent);
+    border-bottom-color: color-mix(in oklab, var(--color-lena) 45%, transparent);
+  }
+
+  /* The stack marquee becomes a solid band of the season. */
+  & main > div[aria-hidden='true'] {
+    background-color: var(--color-lena);
+    color: #fff;
+  }
+
+  &.dark main > div[aria-hidden='true'] {
+    background-color: var(--color-lena-soft);
+    color: var(--color-night);
+  }
+
+  & header {
+    border-bottom: 3px solid var(--color-lena);
+  }
+
+  & :is([data-project-card], .off-card, .season-card) {
+    position: relative;
+    border-color: color-mix(in oklab, var(--color-lena) 55%, transparent);
+    border-top: 5px solid var(--color-lena);
+  }
+
+  & :is([data-project-card], .off-card, .season-card)::after {
+    content: "";
+    position: absolute;
+    right: -0.75rem;
+    bottom: -0.75rem;
+    width: 5rem;
+    height: 5rem;
+    pointer-events: none;
+    background: var(--color-lena);
+    mask: var(--season-leaf) center / contain no-repeat;
+    opacity: 0.14;
+    rotate: -18deg;
+  }
+
+  /* Title motif: a row of the season's leaf instead of the ashlar blocks. */
+  & .motif::after {
+    width: 9rem;
+    height: 1.5rem;
+    background: var(--color-lena);
+    mask: var(--season-leaf) left center / 1.5rem 1.5rem repeat-x;
+  }
+
+  &.dark .motif::after,
+  &.dark :is([data-project-card], .off-card, .season-card)::after {
+    background: var(--color-lena-soft);
+  }
+
+  &.dark :is([data-project-card], .off-card, .season-card) {
+    border-top-color: var(--color-lena-soft);
+  }
+
+  & .season-mark {
+    width: 1.5rem;
+    height: 1.5rem;
+    mask: var(--season-leaf) center / contain no-repeat;
+  }
+
+  & .text-outline {
+    -webkit-text-stroke-color: color-mix(in oklab, var(--color-lena) 65%, transparent);
+  }
+
+  & .bg-grid {
+    background-color: var(--color-paper);
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--color-lena) 10%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-lena) 10%, transparent) 1px, transparent 1px),
+      linear-gradient(to right, color-mix(in oklab, var(--color-lena) 16%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-lena) 16%, transparent) 1px, transparent 1px);
+  }
+
+  &.dark .bg-grid {
+    background-color: var(--color-night);
+  }
+}
