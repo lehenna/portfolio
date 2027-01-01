@@ -120,3 +120,8 @@ html.dark .text-outline {
     scroll-behavior: auto;
   }
 }
+
+/* Con un proyecto abierto, el botón de volver arriba quedaría encima del diálogo. */
+body:has(#project-modal[aria-hidden="false"]) .sl-back-to-top {
+  display: none;
+}

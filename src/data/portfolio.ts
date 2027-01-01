@@ -4,10 +4,17 @@ import {
   type ExperienceItem,
   type Lang,
   type MetricItem,
+  type ProjectItem,
   type TestimonialItem,
 } from './config';
 
-export type { CertificationItem, ExperienceItem, Lang, MetricItem, TestimonialItem };
+export type { CertificationItem, ExperienceItem, Lang, MetricItem, ProjectItem, TestimonialItem };
+
+/** El proyecto con sus textos en el idioma pedido; lo que no se traduce queda igual. */
+export function localizeProject(project: ProjectItem, lang: Lang): ProjectItem {
+  if (lang !== 'en') return project;
+  return { ...project, ...project.en };
+}
 
 const mergeUniqueSkills = (primary: readonly string[], projectTags: string[]) => {
   const seen = new Set<string>();
