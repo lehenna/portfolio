@@ -1,5 +1,5 @@
 /*
- * El tema del portfolio expresado en tokens de Sillar. Los tokens siguen a mi
+ * El tema del portfolio expresado en tokens de Sillar UI. Los tokens siguen a mi
  * paleta, no al revés.
  */
 :root {
@@ -33,7 +33,7 @@
 }
 
 /*
- * Aspecto de las piezas de Sillar. En la capa "components" ganan a Sillar y
+ * Aspecto de las piezas de Sillar UI. En la capa "components" ganan a Sillar UI y
  * siguen perdiendo frente a las utilidades de cada elemento.
  */
 @layer components {

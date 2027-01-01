@@ -12,10 +12,10 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@lehenna/astro": "^1.1.0",
-    "@lehenna/core": "^1.1.0",
-    "@lehenna/styles": "^1.1.0",
-    "@lehenna/tokens": "^1.1.0",
+    "@sillarui/astro": "^1.5.0",
+    "@sillarui/core": "^1.5.0",
+    "@sillarui/styles": "^1.5.0",
+    "@sillarui/tokens": "^1.5.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.1",
     "tailwindcss": "^4.3.5"
