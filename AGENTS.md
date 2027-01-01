@@ -43,10 +43,10 @@ navbar (`SoundSettings.astro`).
 
 ## Theme
 
-- **Concept and motif:** not defined yet; the owner decides them. Do not invent one in a change.
+- **Concept:** a workshop notebook that changes with the seasons.
+- **Motif:** the leaf of the season. The season takes the leading role in the page, without getting in the way of reading.
 - **Palette:** ink and paper with a blue accent (`--color-lena`), in `src/styles/global.css`, mapped to Sillar in
   `src/styles/sillar-theme.css`; light and dark.
-- **Atmosphere:** decoration follows the season and never gets in the way of reading.
 - A theme never changes the wording of errors, confirmations or security messages.
 
 ## Differences from the base
