@@ -3,6 +3,13 @@ export type Lang = 'es' | 'en';
 export type ProjectLayout = 'featured' | 'split' | 'compact' | 'minimal';
 
 /** El expediente de un proyecto: por qué existe, qué costó y cómo se resolvió. */
+export interface OffRecordItem {
+  kind: 'rhythm' | 'books' | 'music' | 'character';
+  label: string;
+  value: string;
+  note: string;
+}
+
 export interface ProjectStory {
   why: string;
   challenge: string;
@@ -558,7 +565,7 @@ export const portfolioConfig = {
         locationBadge: 'MÉXICO',
         roles: ['Full Stack Developer', 'Resuelvo cosas con código', 'Quiero saber el porqué', 'Jugador de osu!'],
         pitch:
-          'Empecé en pandemia, para que los negocios de gente cercana no dejaran de vender. Desde entonces, si algo nos complica la vida, le escribo código: plataformas web, APIs y tiempo real.',
+          'Construyo plataformas web, APIs y soluciones en tiempo real. Me gusta tomar lo que hoy se hace a mano, o a medias, y convertirlo en algo que simplemente funciona.',
         ctaProjects: 'VER PROYECTOS',
         ctaContact: 'CONTACTO',
         imageAlt: 'Ilustración de personaje en el portfolio de LEHENNA',
@@ -568,10 +575,8 @@ export const portfolioConfig = {
         tag: 'PROFILE // MANIFESTO',
         title: '¿Y si lo resolvemos con código?',
         paragraphs: [
-          'Hola, soy Alexis González, aunque casi todo lo firmo como Lehenna. Tengo 21 años, soy de México y egresé de Ingeniería en Sistemas.',
-          'Empecé a los 15, en pandemia. De pronto todo era digital y mucha gente conocida, con negocios pequeños o por su cuenta, no podía seguir vendiendo. Les hice chatbots sencillos de WhatsApp, landings para que les escribieran o llamaran y, lo más complejo de entonces, un sistema de citas para un barbero.',
-          'Luego mi mamá necesitó juntar los expedientes de sus alumnos. Me ofrecí a ayudar a la escuela: un formulario donde los padres subían los documentos, y de ahí yo renombraba archivos y sacaba los datos para armar cada expediente.',
-          'Y no me basta con que funcione: quiero saber por qué. Desplegaba en Heroku sin entender qué pasaba debajo, así que contraté un VPS y un dominio. Ahí conocí DNS, SSL y Let’s Encrypt, y terminé de entender Git.',
+          'Soy Alexis González, Lehenna en casi todo. Hago software que le quita trabajo a la gente: desde sistemas de citas para negocios pequeños hasta el panel con el que despliego en mis propios servidores.',
+          'No me basta con que algo funcione, necesito entender por qué. Esa curiosidad me llevó de mis primeros chatbots a administrar servidores y a construir mis propias herramientas.',
         ],
         principles: [
           { label: 'ENFOQUE', value: 'Entender el porqué antes que el cómo' },
@@ -583,13 +588,15 @@ export const portfolioConfig = {
       },
       offRecord: {
         code: 'ARCHIVO PERSONAL // FUERA DE SERVICIO',
-        title: 'Cuando no estoy programando',
+        title: 'Cuando cierro el editor',
+        intro: 'Lo que juego, leo y escucho también dice cómo soy: me engancha lo que tiene ritmo, historia y alguien dejando todo en ello.',
+        game: { play: 'Pulsar el círculo', hint: 'Tócalo y vuelve a tocar cuando el aro llegue al borde.', great: '¡300!', good: '100', miss: 'Fallo', combo: 'Combo' },
         items: [
-          { label: 'LEO', value: 'Manga y novelas ligeras', note: 'Me encanta el anime, pero leer me gana.' },
-          { label: 'JUEGO', value: 'osu! y juegos de ritmo', note: 'Sobre todo lo competitivo: los torneos me pueden.' },
-          { label: 'ESCUCHO', value: 'J-Pop, más que nada', note: 'Sigo a Ado desde sus covers. Valoro el canto y el empeño.' },
-          { label: 'PERSONAJE', value: 'Vladilena Milize', note: 'De 86. Sí, es quien te recibió arriba.' },
-        ],
+          { kind: 'rhythm', label: 'PARTIDA EN CURSO', value: 'osu! y juegos de ritmo', note: 'Lo competitivo me puede: sigo torneos, los juego y hasta les construyo herramientas.' },
+          { kind: 'books', label: 'EN EL ESTANTE', value: 'Manga y novelas ligeras', note: 'El anime me encanta, pero leer me gana: ahí las historias van sin prisa.' },
+          { kind: 'music', label: 'EN REPETICIÓN', value: 'J-Pop, con Ado al frente', note: 'La sigo desde sus covers. Más que el género, me atrapan el canto y las ganas de quien interpreta.' },
+          { kind: 'character', label: 'PERSONAJE FAVORITO', value: 'Vladilena Milize', note: 'De 86 (Eighty Six). No es casualidad que te recibiera al entrar.' },
+        ] as OffRecordItem[],
       },
       dossier: {
         code: '02 / EXPERIENCIA & STACK',
@@ -626,7 +633,7 @@ export const portfolioConfig = {
             period: '2020',
             role: 'PRIMEROS PASOS (15 años)',
             summary:
-              'Pandemia: chatbots de WhatsApp, landings y un sistema de citas para un barbero, para que negocios cercanos siguieran vendiendo.',
+              'Chatbots de WhatsApp, landings y un sistema de citas para que negocios cercanos pudieran vender en línea.',
           },
         ] as ExperienceItem[],
         metrics: [
@@ -686,7 +693,7 @@ export const portfolioConfig = {
         locationBadge: 'MEXICO',
         roles: ['Full Stack Developer', 'I fix things with code', 'I need to know why', 'osu! player'],
         pitch:
-          'I started during the pandemic, so the small businesses of people close to me could keep selling. Since then, if something makes life harder, I write code for it: web platforms, APIs and real time.',
+          'I build web platforms, APIs and real-time solutions. I like taking what is done by hand, or only halfway, and turning it into something that simply works.',
         ctaProjects: 'VIEW PROJECTS',
         ctaContact: 'CONTACT',
         imageAlt: 'Character illustration in LEHENNA portfolio',
@@ -696,10 +703,8 @@ export const portfolioConfig = {
         tag: 'PROFILE // MANIFESTO',
         title: 'What if we solve it with code?',
         paragraphs: [
-          "Hi, I'm Alexis González, though I sign almost everything as Lehenna. I'm 21, from Mexico, and a Systems Engineering graduate.",
-          'I started at 15, during the pandemic. Suddenly everything was digital and many people I knew, running small businesses or working on their own, could not keep selling. I built them simple WhatsApp chatbots, landing pages so customers could message or call and, the most complex back then, an appointment system for a barber.',
-          "Then my mom needed to collect her students' files. I offered to help the school: a form where parents uploaded the documents, and from there I renamed the files and pulled the data to put each record together.",
-          "And it is not enough for me that something works: I want to know why. I was deploying on Heroku without understanding what happened underneath, so I got a VPS and a domain. That is where I met DNS, SSL and Let's Encrypt, and finally understood Git.",
+          "I'm Alexis González, Lehenna almost everywhere. I make software that takes work off people's hands: from appointment systems for small businesses to the panel I deploy my own servers with.",
+          'It is not enough for me that something works, I need to understand why. That curiosity took me from my first chatbots to running servers and building my own tools.',
         ],
         principles: [
           { label: 'MINDSET', value: 'Understand the why before the how' },
@@ -711,13 +716,15 @@ export const portfolioConfig = {
       },
       offRecord: {
         code: 'PERSONAL FILE // OFF DUTY',
-        title: 'When I am not coding',
+        title: 'When I close the editor',
+        intro: 'What I play, read and listen to says something about me too: I get hooked on things with rhythm, a story, and someone giving it their all.',
+        game: { play: 'Hit the circle', hint: 'Tap it, then tap again when the ring reaches the edge.', great: '300!', good: '100', miss: 'Miss', combo: 'Combo' },
         items: [
-          { label: 'READING', value: 'Manga and light novels', note: 'I love anime, but reading wins.' },
-          { label: 'PLAYING', value: 'osu! and rhythm games', note: 'Mostly competitive ones: tournaments get me.' },
-          { label: 'LISTENING', value: 'J-Pop, mostly', note: 'Following Ado since the covers. I value the singing and the effort.' },
-          { label: 'CHARACTER', value: 'Vladilena Milize', note: 'From 86. Yes, that is who greeted you up top.' },
-        ],
+          { kind: 'rhythm', label: 'NOW PLAYING', value: 'osu! and rhythm games', note: 'Competition gets me: I follow tournaments, play them and even build tools for them.' },
+          { kind: 'books', label: 'ON THE SHELF', value: 'Manga and light novels', note: 'I love anime, but reading wins: stories there take their time.' },
+          { kind: 'music', label: 'ON REPEAT', value: 'J-Pop, led by Ado', note: 'Following since the covers. More than the genre, it is the singing and the effort that catch me.' },
+          { kind: 'character', label: 'FAVORITE CHARACTER', value: 'Vladilena Milize', note: 'From 86 (Eighty Six). No coincidence that she greeted you at the door.' },
+        ] as OffRecordItem[],
       },
       dossier: {
         code: '02 / EXPERIENCE & STACK',
@@ -754,7 +761,7 @@ export const portfolioConfig = {
             period: '2020',
             role: 'FIRST STEPS (Age 15)',
             summary:
-              'Pandemic: WhatsApp chatbots, landing pages and a barber appointment system, so nearby businesses could keep selling.',
+              'WhatsApp chatbots, landing pages and an appointment system so nearby businesses could sell online.',
           },
         ] as ExperienceItem[],
         metrics: [
