@@ -50,6 +50,7 @@ Follow Sillar UI's [UI rules](https://github.com/lehenna/sillarui/blob/main/docs
 
 - A project's screenshot, link and description match what its repository publishes today. Check its README before editing them.
 - Take screenshots from the live website or its demo, never with real data.
+- A replaced screenshot gets a new file name, so no browser keeps showing the old one.
 
 ## Commits and branches
 
