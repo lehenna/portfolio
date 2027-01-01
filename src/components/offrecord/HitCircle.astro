@@ -1,0 +1,26 @@
+---
+interface Props {
+  labels: { play: string; hint: string; great: string; good: string; miss: string; combo: string };
+}
+
+const { labels } = Astro.props;
+---
+
+<!-- Un círculo propio al estilo de los juegos de ritmo. No se mueve hasta que alguien juega. -->
+<div class="rhythm" data-rhythm data-great={labels.great} data-good={labels.good} data-miss={labels.miss}>
+  <button type="button" class="rhythm-circle" aria-label={labels.play} data-hit>
+    <span class="rhythm-ring" aria-hidden="true" data-ring></span>
+    <span aria-hidden="true">1</span>
+  </button>
+  <p class="font-mono text-xs text-slate-500 dark:text-slate-400">{labels.hint}</p>
+  <p class="flex gap-3 font-mono text-sm font-bold text-slate-900 dark:text-white" aria-live="polite">
+    <span data-judgement></span>
+    <span class="text-lena dark:text-lena-soft">{labels.combo} <span data-combo>0</span>x</span>
+  </p>
+</div>
+
+<script>
+  import { initRhythm } from '../../lib/rhythm';
+
+  document.querySelectorAll<HTMLElement>('[data-rhythm]').forEach(initRhythm);
+</script>

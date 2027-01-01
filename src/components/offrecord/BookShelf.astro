@@ -1,0 +1,15 @@
+---
+const spines = [
+  { height: '72%', color: '#4f81e8' },
+  { height: '90%', color: '#6e83a1' },
+  { height: '64%', color: '#e0679a' },
+  { height: '100%', color: '#8b5cf6' },
+  { height: '80%', color: '#7aa7ff' },
+  { height: '68%', color: '#d9a441' },
+  { height: '94%', color: '#35925f' },
+];
+---
+
+<div class="shelf" aria-hidden="true">
+  {spines.map((spine) => <i style={`height: ${spine.height}; background: ${spine.color}`} />)}
+</div>
