@@ -1,8 +1,8 @@
 ---
-import BackToTop from '@lehenna/astro/BackToTop.astro';
-import ThemeScript from '@lehenna/astro/ThemeScript.astro';
+import BackToTop from '@sillarui/astro/BackToTop.astro';
+import ThemeScript from '@sillarui/astro/ThemeScript.astro';
 import '../styles/global.css';
-import CustomCursor from '@lehenna/astro/CustomCursor.astro';
+import CustomCursor from '@sillarui/astro/CustomCursor.astro';
 import SeasonalAtmosphere from '../components/SeasonalAtmosphere.astro';
 import { getPortfolioData, type Lang } from '../data/portfolio';
 
@@ -30,7 +30,7 @@ const { meta, backToTop } = getPortfolioData(lang);
     />
     <title>{meta.title}</title>
 
-    <!-- Pasa la elección guardada en localStorage a la cookie que lee Sillar, una sola vez. -->
+    <!-- Pasa la elección guardada en localStorage a la cookie que lee Sillar UI, una sola vez. -->
     <script is:inline>
       (() => {
         try {
@@ -60,10 +60,10 @@ const { meta, backToTop } = getPortfolioData(lang);
     <CustomCursor />
 
     <script>
-      import '@lehenna/core/auto';
-      import { configureFeedback } from '@lehenna/core/feedback';
+      import '@sillarui/core/auto';
+      import { configureFeedback } from '@sillarui/core/feedback';
 
-      // El sitio es silencioso: sin los sonidos ni el ripple que Sillar trae encendidos.
+      // El sitio es silencioso: sin los sonidos ni el ripple que Sillar UI trae encendidos.
       configureFeedback({ sounds: false, ripple: false });
     </script>
   </body>

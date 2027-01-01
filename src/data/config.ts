@@ -245,7 +245,7 @@ export const portfolioConfig = {
       imageAlt: 'Catálogo de componentes de Sillar',
       highlights: [
         '166 componentes con renderizado en servidor primero',
-        'Paquetes @lehenna/* en npm: tokens, estilos, preferencias, i18n y sesiones',
+        'Paquetes @sillarui/* en npm: tokens, estilos, preferencias, i18n y sesiones',
       ],
       en: {
         title: 'SILLAR (DEV KIT)',
@@ -255,7 +255,7 @@ export const portfolioConfig = {
         status: 'Open Source',
         highlights: [
           '166 components, server rendering first',
-          '@lehenna/* packages on npm: tokens, styles, preferences, i18n, and sessions',
+          '@sillarui/* packages on npm: tokens, styles, preferences, i18n, and sessions',
         ],
       },
       repo: 'https://github.com/lehenna/sillar',

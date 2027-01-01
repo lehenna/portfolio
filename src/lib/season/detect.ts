@@ -1,4 +1,4 @@
-import { detectSeason } from '@lehenna/core';
+import { detectSeason } from '@sillarui/core';
 import { ATMOSPHERE_IDS } from './meta';
 import type { AtmosphereId } from './types';
 
@@ -6,7 +6,7 @@ export function isAtmosphereId(value: string | null | undefined): value is Atmos
   return ATMOSPHERE_IDS.includes(value as AtmosphereId);
 }
 
-/** Las fechas de cada atmósfera son las reglas por omisión de Sillar. */
+/** Las fechas de cada atmósfera son las reglas por omisión de Sillar UI. */
 export function detectAtmosphere(date: Date = new Date()): AtmosphereId {
   return (detectSeason(date) as AtmosphereId | undefined) ?? 'winter';
 }

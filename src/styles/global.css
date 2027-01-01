@@ -1,12 +1,12 @@
-/* Orden de capas: las utilidades de Tailwind ganan sobre Sillar. */
-@layer theme, base, sillar, components, utilities;
+/* Orden de capas: las utilidades de Tailwind ganan sobre Sillar UI. */
+@layer theme, base, sillarui, components, utilities;
 
 @import "tailwindcss";
-/* Solo las partes de Sillar que usa el sitio. */
-@import "@lehenna/tokens/tokens.css";
-@import "@lehenna/styles/parts/base.css";
-@import "@lehenna/styles/parts/actions.css";
-@import "@lehenna/styles/parts/effects.css";
+/* Solo las partes de Sillar UI que usa el sitio. */
+@import "@sillarui/tokens/tokens.css";
+@import "@sillarui/styles/parts/base.css";
+@import "@sillarui/styles/parts/actions.css";
+@import "@sillarui/styles/parts/effects.css";
 @import "./sillar-theme.css";
 @import "./seasonal-atmosphere.css";
 @custom-variant dark (&:where(.dark, .dark *));
