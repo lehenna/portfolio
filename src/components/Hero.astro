@@ -3,6 +3,7 @@ import Button from '@sillarui/astro/Button.astro';
 import Typewriter from '@sillarui/astro/Typewriter.astro';
 import { getPortfolioData, type Lang } from '../data/portfolio';
 import BrandIcon from './BrandIcon.astro';
+import HeroPortrait from './HeroPortrait.astro';
 
 interface Props {
   lang?: Lang;
@@ -91,14 +92,7 @@ const { profile, hero } = getPortfolioData(lang);
     </div>
 
     <div class="relative flex justify-center lg:col-span-6 lg:justify-end" data-animate="right" style="--sl-distance: 48px; --sl-duration: 0.9s">
-      <img
-        src="/vladilena-milize.png"
-        alt={hero.imageAlt}
-        width="1570"
-        height="2070"
-        loading="eager"
-        class="relative z-10 h-auto w-full max-w-[360px] object-contain object-bottom sm:max-w-[440px] lg:max-w-[480px]"
-      />
+      <HeroPortrait alt={hero.imageAlt} file={hero.portraitFile} caption={hero.portraitCaption} />
     </div>
   </div>
 </section>

@@ -1,0 +1,27 @@
+---
+interface Props {
+  alt: string;
+  file: string;
+  caption: string;
+}
+
+const { alt, file, caption } = Astro.props;
+const src = '/vladilena-milize.png';
+---
+
+<!-- La ilustración como ficha de expediente: en los tonos del sitio y a color al pasar el puntero. -->
+<figure class="hero-file">
+  <div class="hero-file-sheet" aria-hidden="true">
+    <span class="hero-file-tag">{file}</span>
+  </div>
+
+  <div class="hero-file-art">
+    <img src={src} alt={alt} width="1570" height="2070" loading="eager" />
+    <div class="hero-file-tint" aria-hidden="true">
+      <img src={src} alt="" width="1570" height="2070" />
+      <span></span>
+    </div>
+  </div>
+
+  <figcaption class="hero-file-caption">{caption}</figcaption>
+</figure>

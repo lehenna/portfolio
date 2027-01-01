@@ -568,14 +568,16 @@ export const portfolioConfig = {
           'Construyo plataformas web, APIs y soluciones en tiempo real. Me gusta tomar lo que hoy se hace a mano, o a medias, y convertirlo en algo que simplemente funciona.',
         ctaProjects: 'VER PROYECTOS',
         ctaContact: 'CONTACTO',
-        imageAlt: 'Ilustración de personaje en el portfolio de LEHENNA',
+        imageAlt: 'Ilustración de Vladilena Milize, del anime 86',
+        portraitFile: 'EXPEDIENTE // 86',
+        portraitCaption: 'VLADILENA MILIZE · PERSONAJE FAVORITO',
       },
       bio: {
         code: '01 / ¿POR QUÉ CÓDIGO?',
         tag: 'PROFILE // MANIFESTO',
         title: '¿Y si lo resolvemos con código?',
         paragraphs: [
-          'Soy Alexis González, Lehenna en casi todo. Hago software que le quita trabajo a la gente: desde sistemas de citas para negocios pequeños hasta el panel con el que despliego en mis propios servidores.',
+          'Soy Alexis González, Lehenna en casi todo. Me gusta hacer software que le haga el día más fácil a la gente: desde sistemas de citas para negocios pequeños hasta el panel con el que despliego en mis propios servidores.',
           'No me basta con que algo funcione, necesito entender por qué. Esa curiosidad me llevó de mis primeros chatbots a administrar servidores y a construir mis propias herramientas.',
         ],
         principles: [
@@ -696,14 +698,16 @@ export const portfolioConfig = {
           'I build web platforms, APIs and real-time solutions. I like taking what is done by hand, or only halfway, and turning it into something that simply works.',
         ctaProjects: 'VIEW PROJECTS',
         ctaContact: 'CONTACT',
-        imageAlt: 'Character illustration in LEHENNA portfolio',
+        imageAlt: 'Illustration of Vladilena Milize, from the anime 86',
+        portraitFile: 'FILE // 86',
+        portraitCaption: 'VLADILENA MILIZE · FAVORITE CHARACTER',
       },
       bio: {
         code: '01 / WHY CODE?',
         tag: 'PROFILE // MANIFESTO',
         title: 'What if we solve it with code?',
         paragraphs: [
-          "I'm Alexis González, Lehenna almost everywhere. I make software that takes work off people's hands: from appointment systems for small businesses to the panel I deploy my own servers with.",
+          "I'm Alexis González, Lehenna almost everywhere. I like making software that makes people's day easier: from appointment systems for small businesses to the panel I deploy my own servers with.",
           'It is not enough for me that something works, I need to understand why. That curiosity took me from my first chatbots to running servers and building my own tools.',
         ],
         principles: [

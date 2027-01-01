@@ -1,0 +1,108 @@
+/* Retrato del inicio (ver HeroPortrait.astro). */
+.hero-file {
+  position: relative;
+  width: 100%;
+  max-width: 27rem;
+  margin: 0;
+}
+
+/* La hoja empieza más abajo que el personaje, que asoma por arriba. */
+.hero-file-sheet {
+  position: absolute;
+  inset: 14% 0 0;
+  border: 2px solid var(--sl-color-border);
+  border-bottom: 0;
+  border-radius: 1.25rem 1.25rem 0 0;
+  background-color: color-mix(in oklab, var(--sl-color-accent) 7%, var(--sl-color-surface));
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--sl-color-accent) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--sl-color-accent) 16%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Marcas de encuadre, como en un plano. */
+.hero-file-sheet::before,
+.hero-file-sheet::after {
+  content: "";
+  position: absolute;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 3px solid var(--sl-color-accent);
+}
+
+.hero-file-sheet::before {
+  top: 0.75rem;
+  left: 0.75rem;
+  border-width: 3px 0 0 3px;
+}
+
+.hero-file-sheet::after {
+  top: 0.75rem;
+  right: 0.75rem;
+  border-width: 3px 3px 0 0;
+}
+
+.hero-file-tag {
+  position: absolute;
+  top: 2.5rem;
+  left: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--sl-color-accent);
+  writing-mode: vertical-rl;
+}
+
+.hero-file-art {
+  position: relative;
+}
+
+.hero-file-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Copia en gris teñida con el acento; se desvanece para dejar ver los colores. */
+.hero-file-tint {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  transition: opacity 0.4s;
+}
+
+.hero-file-tint img {
+  filter: grayscale(1) contrast(1.05);
+}
+
+.hero-file-tint span {
+  position: absolute;
+  inset: 0;
+  background: var(--sl-color-accent);
+  mask: url("/vladilena-milize.png") center / 100% 100% no-repeat;
+  mix-blend-mode: color;
+  opacity: 0.55;
+}
+
+.hero-file:hover .hero-file-tint {
+  opacity: 0;
+}
+
+.hero-file-caption {
+  position: relative;
+  padding: 0.6rem 1rem;
+  background: var(--sl-color-primary);
+  color: var(--sl-color-on-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-file-tint {
+    transition: none;
+  }
+}
