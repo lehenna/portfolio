@@ -2,7 +2,7 @@
 
 ```text
 STATUS  // personal portfolio
-STACK   // Astro · TypeScript · Tailwind · Sillar
+STACK   // Astro · TypeScript · Tailwind · Sillar UI
 FOCUS   // código simple, sistemas que aguantan
 ORIGIN  // México
 ```
@@ -55,7 +55,7 @@ src/
 ├── layouts/
 ├── lib/season/          # detección + runtime de atmósfera
 ├── pages/               # / y /en
-└── styles/              # global + tema de Sillar + seasonal-atmosphere
+└── styles/              # global + tema de Sillar UI + seasonal-atmosphere
 ```
 
 Edita textos, proyectos y redes en **`src/data/config.ts`**.  
@@ -63,13 +63,13 @@ No hardcodees copy en los componentes si puedes evitarlo.
 
 ---
 
-## Sillar
+## Sillar UI
 
 Los botones, los filtros, el tema claro/oscuro, el botón de volver arriba y la aparición al hacer scroll
-vienen de [Sillar](https://github.com/lehenna/sillar) (`@lehenna/*`). Mi paleta se expresa en sus tokens en
+vienen de [Sillar UI](https://github.com/lehenna/sillarui) (`@sillarui/*`). Mi paleta se expresa en sus tokens en
 `src/styles/sillar-theme.css`.
 
-Se importa cada componente por su archivo (`@lehenna/astro/Button.astro`): el índice del paquete mete en la
+Se importa cada componente por su archivo (`@sillarui/astro/Button.astro`): el índice del paquete mete en la
 página los scripts de todos los componentes.
 
 ---
